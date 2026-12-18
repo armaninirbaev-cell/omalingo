@@ -147,6 +147,11 @@ function WordOrder({ question, tokens, locked, submitting, onSubmit }: {
 }
 
 /** Device text-to-speech (free, on-device). A transcript is always available as an accessible alternative. */
+// expo-speech multiplies these by the platform's default rate (iOS: AVSpeechUtteranceDefaultSpeechRate).
+// The slow rate is set well apart from normal so the difference is clearly audible even on short phrases.
+const NORMAL_RATE = 1;
+const SLOW_RATE = 0.4;
+
 function ListenPanel({ text, lang }: { text: string; lang: string }) {
   const { t } = useTranslation();
   const [showText, setShowText] = useState(false);
@@ -154,7 +159,7 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
   const speak = async (rate: number) => {
     try {
       await ensurePlaybackAudio();
-      void Speech.stop();
+      await Speech.stop();
       Speech.speak(text, { language: lang, rate, onError: () => setTtsFailed(true) });
     } catch {
       setTtsFailed(true);
@@ -163,8 +168,8 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
   return (
     <View style={styles.listen}>
       <View style={styles.row}>
-        <Button title={`🔊 ${t('lesson.listen')}`} onPress={() => { void speak(0.9); }} style={styles.flex} />
-        <Button kind="secondary" title={`🐢 ${t('lesson.listenSlow')}`} onPress={() => { void speak(0.5); }} style={styles.flex} />
+        <Button title={`🔊 ${t('lesson.listen')}`} onPress={() => { void speak(NORMAL_RATE); }} style={styles.flex} />
+        <Button kind="secondary" title={`🐢 ${t('lesson.listenSlow')}`} onPress={() => { void speak(SLOW_RATE); }} style={styles.flex} />
       </View>
       {ttsFailed ? <AppText color={colors.errorText}>{t('lesson.ttsUnavailable')}</AppText> : null}
       {showText || ttsFailed
