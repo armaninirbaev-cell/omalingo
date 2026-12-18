@@ -56,6 +56,10 @@ describe('ExerciseView', () => {
     await fireEvent.press(screen.getByRole('button', { name: /Прослушать/ }));
     await waitFor(() => expect(speak).toHaveBeenCalledWith('Good morning', expect.objectContaining({ language: 'en-US' })));
     expect(setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ playsInSilentMode: true, allowsRecording: false }));
+    speak.mockClear();
+    await fireEvent.press(screen.getByRole('button', { name: /Медленнее/ }));
+    await waitFor(() => expect(speak).toHaveBeenCalledTimes(2));
+    expect(speak.mock.calls.map((c) => c[0])).toEqual(['Good', 'morning']);
   });
 
   it('unsupported type (speaking) shows an honest message instead of a fake exercise', async () => {

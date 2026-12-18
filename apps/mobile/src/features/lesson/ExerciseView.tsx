@@ -160,7 +160,10 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
     try {
       await ensurePlaybackAudio();
       await Speech.stop();
-      Speech.speak(text, { language: lang, rate, onError: () => setTtsFailed(true) });
+      // Some iOS voices barely change speed with `rate`, so slow mode also speaks word by word
+      // (queued utterances), which leaves an audible pause between words with any voice.
+      const parts = rate === SLOW_RATE ? text.split(/\s+/).filter(Boolean) : [text];
+      for (const part of parts) Speech.speak(part, { language: lang, rate, onError: () => setTtsFailed(true) });
     } catch {
       setTtsFailed(true);
     }
