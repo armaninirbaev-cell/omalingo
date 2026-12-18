@@ -45,7 +45,7 @@ async function main() {
   let page: Page | null = null;
   try {
     // Learner-only account gets no access.
-    let ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    let ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
     console.log('1. Non-staff account');
     await login(page, learnerEmail);
@@ -54,7 +54,7 @@ async function main() {
     await ctx.close();
 
     console.log('2. Editor creates a draft, edits it and submits for review');
-    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
     await login(page, editorEmail);
     await page.goto(`${ADMIN_URL}/content`);
@@ -82,7 +82,7 @@ async function main() {
     await ctx.close();
 
     console.log('3. Reviewer publishes');
-    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
     await login(page, reviewerEmail);
     await page.goto(lessonUrl);
@@ -103,7 +103,7 @@ async function main() {
 
     console.log('5. Editor builds a new course: course → level → lesson → exercise → preview');
     const courseTitle = `Kazakh A1 test ${run}`;
-    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
     await login(page, editorEmail);
     await page.goto(`${ADMIN_URL}/content`);
@@ -147,7 +147,7 @@ async function main() {
     await ctx.close();
 
     console.log('6. Reviewer publishes lesson → level → course (empty content is refused)');
-    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
     await login(page, reviewerEmail);
     await page.goto(`${ADMIN_URL}/content`);
