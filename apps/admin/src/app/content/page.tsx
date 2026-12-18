@@ -26,7 +26,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
   const isAdmin = hasRole(ctx, 'admin');
   const [{ data: courses }, { data: languages }] = await Promise.all([
     ctx.supabase.from('courses')
-      .select('id, title, cefr, status, is_seed, target_language_code, levels(id, title, description, world_code, sort_order, status, lessons(id, sort_order, published_version_id, lesson_versions!lesson_versions_lesson_id_fkey(id, version, title, status)))')
+      .select('id, title, cefr, status, is_seed, target_language_code, levels(id, title, description, world_code, sort_order, status, lessons(id, sort_order, published_version_id, lesson_versions!lesson_versions_lesson_id_fkey(id, version, title, status, source)))')
       .order('created_at'),
     ctx.supabase.from('languages').select('code, name_en, status').order('sort_order'),
   ]);
@@ -36,6 +36,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
       <h1>Контент</h1>
       <p className="muted">Курс → уровни (каждый привязан к миру) → уроки (миссии) → задания. Ученики видят только опубликованное.
         Редактор создаёт черновики, рецензент публикует, администратор архивирует и меняет опубликованное.</p>
+      {canEdit ? <p><Link href="/content/import">Импорт уроков из файла (в том числе созданных с ИИ)</Link></p> : null}
       {ok ? <p className="ok" role="status">{ok}</p> : null}
       {err ? <p className="error" role="alert">{err}</p> : null}
 
@@ -112,7 +113,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                         return (
                           <tr key={l.id}>
                             <td>{l.sort_order}</td>
-                            <td>{(wip ?? pub)?.title}</td>
+                            <td>{(wip ?? pub)?.title}{(wip ?? pub)?.source === 'ai_generated' ? <> <span className="badge" title="Урок создан с помощью ИИ">ИИ</span></> : null}</td>
                             <td>{pub ? <span className="badge published">v{pub.version}</span> : <span className="muted">—</span>}</td>
                             <td>{wip ? <span className={`badge ${wip.status}`}>v{wip.version} · {wip.status}</span> : <span className="muted">—</span>}</td>
                             <td className="row">

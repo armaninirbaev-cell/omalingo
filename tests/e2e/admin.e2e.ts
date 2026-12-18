@@ -170,6 +170,43 @@ async function main() {
     assert(!(await rc.getByRole('button', { name: /В архив/ }).count()), 'reviewer cannot archive');
     await page.screenshot({ path: `${SHOTS}/24-admin-course-published.png`, fullPage: true });
     await ctx.close();
+
+    console.log('7. Editor imports AI-drafted lessons from a file');
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
+    page = await ctx.newPage();
+    await login(page, editorEmail);
+    await page.goto(`${ADMIN_URL}/content`);
+    await page.getByRole('link', { name: /Импорт уроков из файла/ }).click();
+    await page.getByRole('heading', { name: 'Импорт уроков' }).waitFor();
+    const imp = page.getByRole('form', { name: 'Импорт уроков' });
+    await imp.getByLabel('Уровень, куда добавить уроки').selectOption({ label: `${courseTitle} (kk · A1) → NOVA · Salem` });
+    const bad = { format: 'omalingo.lessons.v1', lessons: [{ title: 'Numbers', objective: 'Считать до трёх', exercises: [
+      { type: 'multiple_choice', skill: 'vocabulary', prompt: { question: 'Бір = ?', options: [{ id: 'a', text: 'One' }, { id: 'b', text: 'Two' }] }, answers: ['c'] },
+      { type: 'word_order', skill: 'grammar', prompt: { question: 'Соберите', tokens: ['бір', 'екі', 'үш'] }, answers: ['бір екі үш'] },
+      { type: 'text_input', skill: 'writing', prompt: { question: 'Напишите «два»' }, answers: ['екі'] },
+    ] }] };
+    await imp.getByLabel(/вставьте JSON/).fill(JSON.stringify(bad));
+    await imp.getByRole('button', { name: 'Проверить' }).click();
+    await page.getByText(/урок 1 → задание 1: правильный ответ «c»/).waitFor();
+    assert(true, 'a wrong answer id is reported with lesson and exercise numbers');
+    bad.lessons[0]!.exercises[0]!.answers = ['a'];
+    await imp.getByLabel(/вставьте JSON/).fill(JSON.stringify(bad));
+    await imp.getByRole('button', { name: 'Проверить' }).click();
+    await page.getByText(/Ошибок нет: 1 урок\(ов\), 3 заданий/).waitFor();
+    assert((await imp.getByLabel(/вставьте JSON/).inputValue()).includes('Numbers'), 'pasted JSON stays in the field after a check');
+    await imp.getByRole('button', { name: 'Импортировать как черновики' }).click();
+    await page.getByText(/Импортировано: 1 урок/).waitFor();
+    assert(true, 'valid file is imported as drafts');
+    await page.screenshot({ path: `${SHOTS}/25-admin-import.png`, fullPage: true });
+    await imp.getByRole('link', { name: 'Предпросмотр' }).click();
+    await page.getByRole('heading', { name: 'Бір = ?' }).waitFor();
+    assert(true, 'imported lesson opens in preview');
+    await page.goto(`${ADMIN_URL}/content`);
+    const rcImp = page.getByRole('region', { name: `Курс ${courseTitle}` });
+    const row = rcImp.getByRole('row', { name: /Numbers/ });
+    assert(await row.getByText('ИИ').count(), 'imported lesson is marked as AI-made in the content list');
+    assert(await row.getByText(/v1 · draft/).count(), 'imported lesson is a draft');
+    await ctx.close();
     console.log('\nADMIN E2E PASSED');
   } catch (e) {
     if (page) await page.screenshot({ path: `${SHOTS}/zz-admin-failure.png`, fullPage: true }).catch(() => undefined);

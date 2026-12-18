@@ -40,6 +40,7 @@
 | `track_event` | все | только разрешённые клиентские события |
 | `delete_my_account('DELETE')` | ученик | каскадное удаление, отзыв сессий, удаление обезличенной аналитики; автор в `audit_logs` обнуляется (000009) |
 | `create_lesson`, `create_lesson_draft`, `submit_for_review` | content_editor/admin | аудит; новый урок получает CEFR курса |
+| `import_lessons(level, lessons, source)` | content_editor/admin | уроки из файла как черновики, одной транзакцией; `source` = `ai_generated`/`manual`; аудит (000010) |
 | `publish_lesson_version`, `return_to_draft` | reviewer/admin | проверка целостности (есть задания, у каждого есть ключ, нет speaking), архивирование прошлой версии, аудит |
 | `create_course`, `update_course`, `create_level`, `update_level`, `move_level` | content_editor/admin | редактор меняет только черновики, администратор — всё; проверка названий; аудит |
 | `set_course_status`, `set_level_status` | reviewer/admin (архив — admin) | нельзя опубликовать пустое, нельзя оставить опубликованный курс без уровней или доступный язык без курса; аудит |

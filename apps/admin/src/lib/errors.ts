@@ -14,6 +14,10 @@ const MESSAGES: Record<string, string> = {
   course_needs_content: 'Нельзя снять последний опубликованный уровень у опубликованного курса.',
   language_needs_course: 'Язык доступен ученикам, а это его единственный курс. Сначала переведите язык в «скоро».',
   no_published_course: 'У языка нет опубликованного курса.',
+  level_archived: 'Уровень в архиве: в него нельзя добавлять уроки.',
+  invalid_source: 'Укажите, как созданы уроки.',
+  invalid_import: 'Файл с уроками не прошёл проверку на сервере. Нажмите «Проверить», чтобы увидеть ошибки.',
+  exercise_type_not_supported: 'Этот тип задания пока не поддерживается.',
 };
 
 export function contentErrorMessage(raw: string | null | undefined): string {

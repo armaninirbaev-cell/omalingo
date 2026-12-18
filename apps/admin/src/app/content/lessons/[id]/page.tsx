@@ -32,6 +32,7 @@ export default async function LessonEditor({ params, searchParams }: { params: P
     <>
       <p className="row"><Link href="/content">← Контент</Link><Link href={`/content/lessons/${id}/preview${current ? `?v=${current.id}` : ''}`}>Предпросмотр урока</Link></p>
       <h1>{current?.title ?? 'Урок'} <span className="muted">· {level?.world_code} · {level?.title}</span></h1>
+      {current?.source === 'ai_generated' ? <p className="muted"><span className="badge">ИИ</span> Урок создан с помощью ИИ: перед публикацией проверьте ответы и переводы в предпросмотре.</p> : null}
       {ok ? <p className="ok" role="status">{ok}</p> : null}
       {err ? <p className="error" role="alert">{err}</p> : null}
 

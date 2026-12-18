@@ -72,7 +72,7 @@ async function main() {
     await ap.getByLabel('Пароль').fill('Staff-pass-123');
     await ap.getByRole('button', { name: 'Войти' }).click();
     await ap.waitForURL(`${ADMIN_URL}/`);
-    for (const path of ['/', '/content', '/languages', '/analytics', '/audit']) {
+    for (const path of ['/', '/content', '/content/import', '/languages', '/analytics', '/audit']) {
       await ap.goto(`${ADMIN_URL}${path}`);
       all.push(...await scan(ap, `admin ${path}`));
     }
