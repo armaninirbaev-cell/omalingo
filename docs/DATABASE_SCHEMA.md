@@ -30,7 +30,7 @@
 ## Серверные операции (RPC, SECURITY DEFINER)
 | Функция | Кто | Гарантии |
 |---|---|---|
-| `complete_onboarding`, `set_active_language` | ученик | язык должен быть `available` и иметь опубликованный курс |
+| `complete_onboarding`, `set_active_language` | ученик | язык должен быть `available` и иметь опубликованный курс; `set_active_language` требует пройденного онбординга, создаёт языковой профиль один раз (`added`), пишет `language_added`, не трогает XP/кошелёк |
 | `get_journey`, `get_home` | ученик | собирают карту/главную; состояние замков вычисляется на сервере |
 | `start_lesson(lesson, client_key)` | ученик | проверка открытия миссии; идемпотентно по `client_key` |
 | `submit_answer` | ученик | проверка на сервере; первый ответ фиксируется |

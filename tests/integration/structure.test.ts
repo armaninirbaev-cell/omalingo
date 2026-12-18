@@ -41,6 +41,8 @@ beforeAll(async () => {
   editor = await user('st-editor', 'content_editor');
   reviewer = await user('st-reviewer', 'reviewer');
   owner = await user('st-admin', 'admin');
+  // Re-runnability: retire Spanish courses from earlier runs (integrity checks count published courses).
+  await admin.from('courses').update({ status: 'archived' }).eq('target_language_code', 'es');
 });
 
 afterAll(async () => {

@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { LanguagesCard } from '@/features/languages/LanguagesCard';
 import { api } from '@/lib/api';
 import { qk, useHome } from '@/lib/queries';
 import { useAuth } from '@/providers/AuthProvider';
@@ -68,14 +69,7 @@ export default function Profile() {
         <AppText variant="caption" color={colors.textMuted}>{t('profile.statsNote')}</AppText>
       </Card>
 
-      <Card>
-        <AppText variant="heading">{t('profile.languages')}</AppText>
-        {h.languages.map((l) => (
-          <AppText key={l.code}>
-            {l.code.toUpperCase()} · {l.cefr ? t('profile.cefr', { level: l.cefr }) : t('profile.cefrNotAssessed')} · {l.xp} XP
-          </AppText>
-        ))}
-      </Card>
+      <LanguagesCard home={h} />
 
       <Button kind="secondary" title={t('profile.settings')} onPress={() => router.push('/settings')} />
     </Screen>

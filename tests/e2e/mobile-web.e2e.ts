@@ -133,6 +133,11 @@ async function main() {
     await page.getByText('Уровень CEFR не определён', { exact: false }).waitFor();
     assert(true, 'profile: CEFR not assessed (never derived from XP)');
     assert(await page.getByText('Миссии: 1 / 3').isVisible(), 'profile shows progress towards SCOUT');
+    const enChip = page.getByRole('radio', { name: /English \(EN\), изучаете сейчас/ });
+    await enChip.waitFor();
+    assert((await enChip.getAttribute("aria-checked")) === "true", 'profile: English is the active language profile');
+    const kk = page.getByRole('radio', { name: /\(KK\), скоро/ });
+    assert(await kk.isDisabled(), 'profile: unfinished languages are shown as "coming soon" and cannot be started');
     await shot(page, '11-profile');
 
     console.log('6. Restart keeps progress');

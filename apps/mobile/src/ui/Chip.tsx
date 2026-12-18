@@ -8,7 +8,10 @@ export function Chip({ label, selected, onPress, disabled, sublabel }: { label: 
   return (
     <Pressable
       accessibilityRole="radio"
-      accessibilityState={{ selected, disabled: !!disabled }}
+      accessibilityState={{ selected, checked: selected, disabled: !!disabled }}
+      // aria-* mirrors the state for react-native-web (screen readers in the browser build).
+      aria-checked={selected}
+      aria-disabled={!!disabled}
       accessibilityLabel={sublabel ? `${label}, ${sublabel}` : label}
       onPress={onPress}
       disabled={disabled}

@@ -44,6 +44,13 @@ export const api = {
     return data ?? [];
   },
 
+  /** Adds the language profile if needed and makes it active. Account XP, wallet and hero are shared. */
+  async setActiveLanguage(code: string): Promise<{ added: boolean }> {
+    const { data, error } = await supabase.rpc('set_active_language', { p_language: code });
+    if (error) throw new Error(error.message);
+    return { added: Boolean((data as { added?: boolean } | null)?.added) };
+  },
+
   async evolutionRules() {
     const { data, error } = await supabase.from('evolution_rules').select('*').order('sort_order');
     if (error) throw new Error(error.message);
