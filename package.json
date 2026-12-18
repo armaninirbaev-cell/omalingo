@@ -12,6 +12,8 @@
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
     "test:integration": "pnpm --filter @omalingo/integration-tests run test",
     "e2e:mobile": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types mobile-web.e2e.ts",
+    "e2e:session": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types session.e2e.ts",
+    "e2e:a11y": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types a11y.e2e.ts",
     "e2e:admin": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types admin.e2e.ts",
     "db:reset": "supabase db reset",
     "build:admin": "pnpm --filter admin run build",

@@ -8,6 +8,7 @@ import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Field } from '@/ui/Field';
 import { Screen } from '@/ui/Screen';
+import { SessionNotice } from '@/ui/SessionNotice';
 import { InlineError } from '@/ui/StatusView';
 
 export default function SignIn() {
@@ -29,6 +30,7 @@ export default function SignIn() {
 
   return (
     <Screen>
+      <SessionNotice />
       <AppText variant="title" accessibilityRole="header">{t('auth.signIn')}</AppText>
       <Field label={t('auth.email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" textContentType="emailAddress" />
       <Field label={t('auth.password')} value={password} onChangeText={setPassword} secureTextEntry autoComplete="current-password" textContentType="password" />

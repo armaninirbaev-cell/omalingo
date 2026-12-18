@@ -1,7 +1,7 @@
 import { UI_LOCALES } from '@/i18n'; // also initialises i18next
 
 import { colors } from '@omalingo/design-tokens';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -12,6 +12,7 @@ import { View } from 'react-native';
 import { api } from '@/lib/api';
 import { isConfigured } from '@/lib/env';
 import { useHome } from '@/lib/queries';
+import { verifySessionAfterError } from '@/lib/session';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { AppText } from '@/ui/AppText';
 import { OfflineBanner } from '@/ui/OfflineBanner';
@@ -19,8 +20,12 @@ import { ErrorView, LoadingView } from '@/ui/StatusView';
 
 void SplashScreen.preventAutoHideAsync();
 
+// Any failed request triggers a (deduplicated) check with the auth server: a dead session signs out
+// locally with a notice instead of leaving the user on an endless "Retry" screen.
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
+  queryCache: new QueryCache({ onError: () => { void verifySessionAfterError(); } }),
+  mutationCache: new MutationCache({ onError: () => { void verifySessionAfterError(); } }),
 });
 
 const theme = {
@@ -61,6 +66,7 @@ function Gate() {
 
   useEffect(() => {
     if (signedIn) void api.track('app_open');
+    else queryClient.clear(); // never show one account's cached data to the next
   }, [signedIn]);
 
   if (initializing || (signedIn && home.isLoading)) {

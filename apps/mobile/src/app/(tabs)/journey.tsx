@@ -27,8 +27,9 @@ export default function Journey() {
       <ProgressBar value={p.completed} max={p.total} label={t('journey.progress', { completed: p.completed, total: p.total })} />
 
       {j.data.worlds.map((w) => (
-        <Card key={w.code} style={{ borderColor: worldColors[w.code], opacity: w.levels.length ? 1 : 0.6 }}>
-          <AppText variant="heading" color={worldColors[w.code]} accessibilityRole="header">{w.code}</AppText>
+        // Locked worlds are dimmed with muted colours that still meet WCAG AA, not with opacity.
+        <Card key={w.code} style={{ borderColor: w.levels.length ? worldColors[w.code] : colors.border }}>
+          <AppText variant="heading" color={w.levels.length ? worldColors[w.code] : colors.textMuted} accessibilityRole="header">{w.code}</AppText>
           <AppText variant="caption" color={colors.textMuted}>{t(`worlds.${w.code}`)}</AppText>
           {w.levels.length === 0 ? <AppText variant="caption" color={colors.textMuted}>🔒 {t('journey.worldLocked')}</AppText> : null}
           {w.levels.map((lv) => (
@@ -48,22 +49,28 @@ function LessonRow({ lesson }: { lesson: LessonNode }) {
   const locked = lesson.state === 'locked';
   const icon = lesson.state === 'completed' ? '✓' : locked ? '🔒' : '▶';
   const stateLabel = t(`journey.${lesson.state}`);
+  // The accessible name repeats the visible text exactly (WCAG 2.5.3 "label in name").
+  const details = [
+    stateLabel,
+    lesson.best_score != null ? t('journey.best', { pct: Math.round(lesson.best_score * 100) }) : null,
+    lesson.state !== 'completed' ? `+${lesson.xp_reward} XP` : t('journey.replay'),
+  ].filter(Boolean).join(' · ');
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: locked }}
-      accessibilityLabel={`${lesson.title}, ${stateLabel}`}
+      aria-disabled={locked}
+      accessibilityLabel={`${lesson.title}, ${details}`}
       accessibilityHint={locked ? t('journey.lockedHint') : undefined}
       disabled={locked}
       onPress={() => router.push(`/lesson/${lesson.id}`)}
-      style={({ pressed }) => [styles.row, lesson.state === 'available' && styles.available, pressed && { opacity: 0.8 }, locked && { opacity: 0.55 }]}>
-      <AppText variant="heading" style={{ width: 28 }}>{icon}</AppText>
+      style={({ pressed }) => [styles.row, lesson.state === 'available' && styles.available, locked && styles.locked, pressed && { opacity: 0.8 }]}>
+      <AppText variant="heading" style={{ width: 28 }} aria-hidden importantForAccessibility="no">{icon}</AppText>
       <View style={{ flex: 1 }}>
-        <AppText variant="label">{lesson.title}</AppText>
-        <AppText variant="caption" color={colors.textMuted}>
-          {stateLabel}
-          {lesson.best_score != null ? ` · ${t('journey.best', { pct: Math.round(lesson.best_score * 100) })}` : ''}
-          {lesson.state !== 'completed' ? ` · +${lesson.xp_reward} XP` : ` · ${t('journey.replay')}`}
+        {/* One text node with a line break so assistive tech reads "title, details" as separate words. */}
+        <AppText variant="label">
+          {lesson.title}{'\n'}
+          <AppText variant="caption" color={colors.textMuted}>{details}</AppText>
         </AppText>
       </View>
     </Pressable>
@@ -76,4 +83,5 @@ const styles = StyleSheet.create({
     padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surfaceHigh,
   },
   available: { borderWidth: 2, borderColor: colors.accent },
+  locked: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' },
 });

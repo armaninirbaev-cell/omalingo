@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 
+import { dismissSessionNotice, onSessionEnded } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 
 interface AuthState {
@@ -21,7 +22,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(data.session);
       setInitializing(false);
     }, () => mounted && setInitializing(false));
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => setSession(s));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, s) => {
+      if (event === 'SIGNED_OUT') onSessionEnded();
+      if (event === 'SIGNED_IN') dismissSessionNotice();
+      setSession(s);
+    });
     return () => {
       mounted = false;
       sub.subscription.unsubscribe();

@@ -8,7 +8,7 @@ import { UI_LOCALES } from '@/i18n';
 import { api } from '@/lib/api';
 import { deviceTimeZone } from '@/lib/device';
 import { useHome } from '@/lib/queries';
-import { supabase } from '@/lib/supabase';
+import { signOutByUser } from '@/lib/session';
 import { useAuth } from '@/providers/AuthProvider';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
@@ -96,7 +96,7 @@ export default function Settings() {
         <AppText color={colors.textMuted}>{t('settings.privacyBody')}</AppText>
       </Card>
 
-      <Button kind="secondary" title={t('auth.signOut')} onPress={() => { qc.clear(); void supabase.auth.signOut(); }} />
+      <Button kind="secondary" title={t('auth.signOut')} onPress={() => { qc.clear(); void signOutByUser(); }} />
 
       <Card style={{ borderColor: colors.error }}>
         {!showDelete ? (
@@ -114,7 +114,7 @@ export default function Settings() {
                   try {
                     await api.deleteAccount();
                     qc.clear();
-                    await supabase.auth.signOut({ scope: 'local' });
+                    await signOutByUser('local');
                   } catch (e) {
                     setError(e);
                     setBusy(null);

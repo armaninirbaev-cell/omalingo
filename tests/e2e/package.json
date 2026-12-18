@@ -13,5 +13,9 @@
     "playwright-core": "1.66.1",
     "serve": "14.2.5"
   },
-  "devDependencies": { "typescript": "~6.0.3", "@types/node": "^22" }
+  "devDependencies": {
+    "@types/node": "^22",
+    "axe-core": "4.14.1",
+    "typescript": "~6.0.3"
+  }
 }

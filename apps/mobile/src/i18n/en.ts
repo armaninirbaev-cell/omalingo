@@ -16,6 +16,7 @@ const en: Resources = {
     welcomeTagline: 'Learn. Speak. Evolve.',
     welcomeBody: 'One account, one hero — a snow leopard — and many languages. Learn, complete missions and grow your leopard.',
     signUp: 'Create account', signIn: 'Sign in', signOut: 'Sign out',
+    sessionExpired: 'Your session ended or the account is no longer available. Please sign in again — your progress is stored on the server.',
     email: 'Email', password: 'Password', passwordHint: 'At least 8 characters',
     haveAccount: 'Have an account? Sign in', noAccount: 'No account? Create one',
     forgot: 'Forgot password?', resetTitle: 'Reset password',
