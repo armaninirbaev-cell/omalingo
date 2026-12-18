@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { ensurePlaybackAudio } from '@/lib/audio';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
@@ -150,9 +151,10 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
   const { t } = useTranslation();
   const [showText, setShowText] = useState(false);
   const [ttsFailed, setTtsFailed] = useState(false);
-  const speak = (rate: number) => {
+  const speak = async (rate: number) => {
     try {
-      Speech.stop();
+      await ensurePlaybackAudio();
+      void Speech.stop();
       Speech.speak(text, { language: lang, rate, onError: () => setTtsFailed(true) });
     } catch {
       setTtsFailed(true);
@@ -161,8 +163,8 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
   return (
     <View style={styles.listen}>
       <View style={styles.row}>
-        <Button title={`🔊 ${t('lesson.listen')}`} onPress={() => speak(0.9)} style={styles.flex} />
-        <Button kind="secondary" title={`🐢 ${t('lesson.listenSlow')}`} onPress={() => speak(0.5)} style={styles.flex} />
+        <Button title={`🔊 ${t('lesson.listen')}`} onPress={() => { void speak(0.9); }} style={styles.flex} />
+        <Button kind="secondary" title={`🐢 ${t('lesson.listenSlow')}`} onPress={() => { void speak(0.5); }} style={styles.flex} />
       </View>
       {ttsFailed ? <AppText color={colors.errorText}>{t('lesson.ttsUnavailable')}</AppText> : null}
       {showText || ttsFailed

@@ -1,7 +1,9 @@
 import i18n from '@/i18n';
 
 import type { Exercise } from '@omalingo/domain';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { setAudioModeAsync } from 'expo-audio';
+import * as Speech from 'expo-speech';
 
 
 import { ExerciseView } from './ExerciseView';
@@ -45,6 +47,15 @@ describe('ExerciseView', () => {
     await render(<ExerciseView exercise={ex} locked={false} submitting={false} onSubmit={jest.fn()} />);
     await fireEvent.press(screen.getByRole('button', { name: 'Показать текст' }));
     expect(screen.getByText('Текст: Good morning')).toBeTruthy();
+  });
+
+  it('listening: plays even with the iPhone silent switch on (playback audio mode), never asks for the mic', async () => {
+    const speak = jest.spyOn(Speech, 'speak').mockImplementation(() => undefined);
+    const ex: Exercise = { ...base, type: 'listening_choice', skill: 'listening', prompt: { question: 'Послушайте', audio_text: 'Good morning', audio_lang: 'en-US', options: [{ id: 'a', text: 'Доброе утро' }, { id: 'b', text: 'Ночь' }] } };
+    await render(<ExerciseView exercise={ex} locked={false} submitting={false} onSubmit={jest.fn()} />);
+    await fireEvent.press(screen.getByRole('button', { name: /Прослушать/ }));
+    await waitFor(() => expect(speak).toHaveBeenCalledWith('Good morning', expect.objectContaining({ language: 'en-US' })));
+    expect(setAudioModeAsync).toHaveBeenCalledWith(expect.objectContaining({ playsInSilentMode: true, allowsRecording: false }));
   });
 
   it('unsupported type (speaking) shows an honest message instead of a fake exercise', async () => {

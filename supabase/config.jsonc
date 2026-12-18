@@ -282,8 +282,12 @@
       //   "sender_name": "Admin"
       // },
 
-      // OMALINGO: recovery email carries a 6-digit code entered in the mobile app.
+      // OMALINGO: recovery and sign-up confirmation emails carry a 6-digit code entered in the mobile app (no deep links).
       "template": {
+        "confirmation": {
+          "subject": "OMALINGO: код подтверждения / confirmation code",
+          "content_path": "./supabase/templates/confirmation.html"
+        },
         "recovery": {
           "subject": "OMALINGO: код восстановления / recovery code",
           "content_path": "./supabase/templates/recovery.html"
