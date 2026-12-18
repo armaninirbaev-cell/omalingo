@@ -318,6 +318,8 @@ describe('admin content workflow (draft → review → publish)', () => {
   let editor: Awaited<ReturnType<typeof newUser>>;
   let reviewer: Awaited<ReturnType<typeof newUser>>;
   let draftId = '';
+  let baseVersion = 0;
+  let draftVersion = 0;
 
   beforeAll(async () => {
     editor = await newUser('editor');
@@ -326,6 +328,8 @@ describe('admin content workflow (draft → review → publish)', () => {
       { user_id: editor.id, role: 'content_editor' },
       { user_id: reviewer.id, role: 'reviewer' },
     ]);
+    // Re-runnability: archive unfinished drafts left by an earlier interrupted run.
+    await admin.from('lesson_versions').update({ status: 'archived' }).eq('lesson_id', lessonIds[0]!).in('status', ['draft', 'review']);
   });
 
   it('learners cannot create drafts', async () => {
@@ -333,10 +337,14 @@ describe('admin content workflow (draft → review → publish)', () => {
   });
 
   it('editor creates a draft copy with exercises and keys, edits it and submits for review', async () => {
+    const cur = startLessonResponse.parse(await rpc(A.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: `att_base_${run}` }));
+    baseVersion = cur.lesson.version;
     draftId = await rpc<string>(editor.client, 'create_lesson_draft', { p_lesson_id: lessonIds[0] });
-    const upd = await editor.client.from('lesson_versions').update({ title: 'Hello! (v2)' }).eq('id', draftId).select('title, version');
+    const upd = await editor.client.from('lesson_versions').update({ title: `Hello! (${run})` }).eq('id', draftId).select('title, version');
     expect(upd.error).toBeNull();
-    expect(upd.data?.[0]).toMatchObject({ title: 'Hello! (v2)', version: 2 });
+    expect(upd.data?.[0]?.title).toBe(`Hello! (${run})`);
+    draftVersion = upd.data![0]!.version as number;
+    expect(draftVersion).toBeGreaterThan(baseVersion);
     const { data: ex } = await editor.client.from('exercises').select('id').eq('lesson_version_id', draftId);
     expect(ex!.length).toBeGreaterThan(0);
     const { data: keys } = await editor.client.from('exercise_keys').select('exercise_id').in('exercise_id', ex!.map((e) => e.id));
@@ -350,14 +358,14 @@ describe('admin content workflow (draft → review → publish)', () => {
   it('editor cannot publish; reviewer can; learner receives the published version', async () => {
     await expect(rpc(editor.client, 'publish_lesson_version', { p_version_id: draftId })).rejects.toThrow(/forbidden/);
     const before = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_before_publish' }));
-    expect(before.lesson.version).toBe(1);
+    expect(before.lesson.version).toBe(baseVersion);
     await rpc(reviewer.client, 'publish_lesson_version', { p_version_id: draftId });
     const after = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_after_publish' }));
-    expect(after.lesson.version).toBe(2);
-    expect(after.lesson.title).toBe('Hello! (v2)');
+    expect(after.lesson.version).toBe(draftVersion);
+    expect(after.lesson.title).toBe(`Hello! (${run})`);
     // in-flight attempt keeps its original version
     const resumed = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_before_publish' }));
-    expect(resumed.lesson.version).toBe(1);
+    expect(resumed.lesson.version).toBe(baseVersion);
     const { data: audit } = await admin.from('audit_logs').select('action').eq('entity_id', draftId);
     expect(audit!.map((a) => a.action)).toEqual(expect.arrayContaining(['submit_for_review', 'publish']));
   });
