@@ -2,13 +2,19 @@
   "name": "omalingo",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "pnpm -r --parallel run typecheck",
     "lint": "pnpm -r --parallel run lint",
-    "test": "pnpm -r run test",
+    "test": "pnpm --filter @omalingo/domain --filter @omalingo/design-tokens --filter mobile --filter admin run test",
     "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
-    "test:integration": "pnpm --filter @omalingo/integration-tests test",
-    "db:reset": "supabase db reset"
+    "test:integration": "pnpm --filter @omalingo/integration-tests run test",
+    "e2e:mobile": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types mobile-web.e2e.ts",
+    "e2e:admin": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types admin.e2e.ts",
+    "db:reset": "supabase db reset",
+    "build:admin": "pnpm --filter admin run build",
+    "export:mobile": "pnpm --filter mobile run export"
   }
 }

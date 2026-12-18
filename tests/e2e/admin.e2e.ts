@@ -1,0 +1,113 @@
+/**
+ * E2E for the admin panel (spec §14 acceptance: "Администратор публикует урок, клиент получает опубликованную версию").
+ * Requires: local Supabase stack, `next start` of apps/admin on $ADMIN_URL (default http://localhost:3000).
+ * Staff accounts are created here with the service role (local only) — in real environments roles are granted by the owner.
+ */
+import { createClient } from '@supabase/supabase-js';
+import { execSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { chromium, type Page } from 'playwright-core';
+
+const ADMIN_URL = process.env.ADMIN_URL ?? 'http://localhost:3000';
+const SHOTS = process.env.SHOTS_DIR ?? '/tmp/e2e-shots';
+const CHROME = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
+const st = JSON.parse(execSync('supabase status -o json', { cwd: '../..', stdio: ['ignore', 'pipe', 'ignore'] }).toString());
+const admin = createClient(st.API_URL, st.SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const run = Date.now().toString(36);
+
+function assert(cond: unknown, msg: string): asserts cond {
+  if (!cond) throw new Error(`ASSERTION FAILED: ${msg}`);
+  console.log(`  ✓ ${msg}`);
+}
+
+async function staff(tag: string, role: string | null) {
+  const email = `${tag}.${run}@staff.omalingo.local`;
+  const { data, error } = await admin.auth.admin.createUser({ email, password: 'Staff-pass-123', email_confirm: true });
+  if (error) throw error;
+  if (role) await admin.from('staff_roles').insert({ user_id: data.user.id, role });
+  return email;
+}
+
+async function login(page: Page, email: string) {
+  await page.goto(`${ADMIN_URL}/login`);
+  await page.getByLabel('Эл. почта').fill(email);
+  await page.getByLabel('Пароль').fill('Staff-pass-123');
+  await page.getByRole('button', { name: 'Войти' }).click();
+  await page.waitForURL(`${ADMIN_URL}/`);
+}
+
+async function main() {
+  mkdirSync(SHOTS, { recursive: true });
+  const editorEmail = await staff('editor', 'content_editor');
+  const reviewerEmail = await staff('reviewer', 'reviewer');
+  const learnerEmail = await staff('learner', null);
+  const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] });
+  let page: Page | null = null;
+  try {
+    // Learner-only account gets no access.
+    let ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    page = await ctx.newPage();
+    console.log('1. Non-staff account');
+    await login(page, learnerEmail);
+    await page.getByRole('heading', { name: 'Нет доступа' }).waitFor();
+    assert(true, 'non-staff user sees "no access"');
+    await ctx.close();
+
+    console.log('2. Editor creates a draft, edits it and submits for review');
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    page = await ctx.newPage();
+    await login(page, editorEmail);
+    await page.goto(`${ADMIN_URL}/content`);
+    await page.getByText('NOVA · NOVA I · First words').waitFor();
+    await page.screenshot({ path: `${SHOTS}/20-admin-content.png`, fullPage: true });
+    await page.getByRole('link', { name: 'Открыть' }).first().click();
+    await page.getByRole('button', { name: 'Создать новый черновик' }).click();
+    await page.getByText('Создан новый черновик').waitFor();
+    const newTitle = `Hello! (${run})`;
+    await page.getByLabel('Название', { exact: true }).fill(newTitle);
+    await page.getByRole('button', { name: 'Сохранить', exact: true }).click();
+    await page.getByText('Сохранено').waitFor();
+    // Invalid exercise is rejected with a readable error.
+    const fresh = page.locator('details[open]').last();
+    await fresh.getByLabel('Вопрос / инструкция').fill('Choose');
+    await fresh.getByLabel(/Правильные ответы/).fill('zzz');
+    await fresh.getByRole('button', { name: 'Сохранить задание' }).click();
+    await page.getByText(/must be an option id/).waitFor();
+    assert(true, 'invalid exercise rejected with a readable error');
+    await page.getByRole('button', { name: 'Отправить на проверку' }).click();
+    await page.getByText('Ожидает рецензента (reviewer).').waitFor();
+    assert(!(await page.getByRole('button', { name: 'Опубликовать' }).count()), 'editor cannot publish');
+    await page.screenshot({ path: `${SHOTS}/21-admin-lesson-review.png`, fullPage: true });
+    const lessonUrl = page.url().split('?')[0]!;
+    await ctx.close();
+
+    console.log('3. Reviewer publishes');
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    page = await ctx.newPage();
+    await login(page, reviewerEmail);
+    await page.goto(lessonUrl);
+    await page.getByRole('button', { name: 'Опубликовать' }).click();
+    await page.getByText(/Опубликовано: ученики получат/).waitFor();
+    assert(true, 'reviewer published the version');
+    await page.screenshot({ path: `${SHOTS}/22-admin-published.png`, fullPage: true });
+    await ctx.close();
+
+    console.log('4. Learner receives the published version');
+    const lessonId = lessonUrl.split('/').pop()!;
+    const learner = createClient(st.API_URL, st.ANON_KEY, { auth: { persistSession: false } });
+    await learner.auth.signInWithPassword({ email: learnerEmail, password: 'Staff-pass-123' });
+    await learner.rpc('complete_onboarding', { p_language: 'en', p_display_name: 'L', p_avatar_name: 'B', p_timezone: 'UTC' });
+    const { data, error } = await learner.rpc('start_lesson', { p_lesson_id: lessonId, p_client_key: `att_admin_e2e_${run}` });
+    if (error) throw error;
+    assert((data as { lesson: { title: string } }).lesson.title === newTitle, `learner gets "${newTitle}"`);
+    console.log('\nADMIN E2E PASSED');
+  } catch (e) {
+    if (page) await page.screenshot({ path: `${SHOTS}/zz-admin-failure.png`, fullPage: true }).catch(() => undefined);
+    console.error(e);
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+  }
+}
+
+await main();
