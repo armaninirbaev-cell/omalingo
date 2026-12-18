@@ -1,0 +1,39 @@
+# Запуск на телефоне (тестовая сборка, не публикация)
+
+Цель: владелец продукта открывает приложение на своём телефоне. Это **не** публикация в магазины.
+
+## Что нужно от владельца
+1. Бесплатный проект Supabase (`omalingo-dev`, тариф Free). Пароль базы хранится только у владельца.
+2. Android: бесплатный аккаунт Expo. iPhone: Expo Go с поддержкой SDK 58 **или** Apple Developer Program ($99/год, только с согласия владельца).
+
+Секреты (пароль базы, service role key, токены) **никогда** не вставляются в чат и не коммитятся.
+Публичные значения (URL проекта и anon/publishable key) защищены RLS и попадают в приложение.
+
+## Шаги (выполняются на Mac владельца, вход в аккаунты — в браузере)
+```bash
+# 1. Сервер: схема, справочники и SEED-уроки
+supabase login                       # браузер
+supabase link --project-ref <ref>    # ref из адреса проекта; пароль базы вводит владелец
+supabase db push --include-seed      # миграции 000001–000008 + supabase/seed.sql (тестовые уроки, помечены SEED)
+supabase config push                 # настройки входа из supabase/config.jsonc (шаблон письма с кодом восстановления)
+
+# 2. Публичные настройки приложения (Project Settings → API в панели Supabase)
+#    EAS environment "preview": EXPO_PUBLIC_SUPABASE_URL и EXPO_PUBLIC_SUPABASE_ANON_KEY (visibility: plaintext)
+cd apps/mobile
+npx eas-cli login                    # браузер
+npx eas-cli init                     # привязка проекта к аккаунту Expo
+npx eas-cli env:create --environment preview --name EXPO_PUBLIC_SUPABASE_URL --value <url> --visibility plaintext
+npx eas-cli env:create --environment preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value <anon key> --visibility plaintext
+
+# 3. Android: APK для установки напрямую (бесплатный план EAS)
+npx eas-cli build --platform android --profile preview
+# По готовности EAS даёт ссылку и QR-код: открыть на телефоне, разрешить установку, запустить OMALINGO.
+```
+
+## Решения по умолчанию для dev-проекта (обратимые)
+- Идентификатор приложения `com.omalingo.dev` — только для тестовых сборок. Идентификатор для магазинов — OPEN (владелец).
+- Подтверждение e-mail при регистрации: в `config.jsonc` выключено (как локально). Для staging/production включить; приложение уже показывает «Проверьте почту», если сессии после регистрации нет.
+- AI-наставник выключен (`ai_config.enabled = false`), Edge Function не разворачивается до выбора провайдера; приложение честно показывает «недоступен».
+
+## Админ-панель
+Локально: `pnpm --filter admin dev` с `NEXT_PUBLIC_SUPABASE_*` из того же проекта. Первую роль owner выдаёт владелец (см. DATABASE_SCHEMA.md → «Как выдать первую роль владельца»). Публичный хостинг админки — только после согласования.
