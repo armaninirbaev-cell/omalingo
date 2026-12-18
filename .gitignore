@@ -1,0 +1,27 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+dist/
+build/
+coverage/
+.turbo/
+# Expo
+.expo/
+apps/mobile/ios/
+apps/mobile/android/
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+# Next.js
+.next/
+out/
+next-env.d.ts
+# Supabase
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env

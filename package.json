@@ -1,0 +1,14 @@
+{
+  "name": "omalingo",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "lint": "pnpm -r --parallel run lint",
+    "test": "pnpm -r run test",
+    "check": "pnpm run lint && pnpm run typecheck && pnpm run test",
+    "test:integration": "pnpm --filter @omalingo/integration-tests test",
+    "db:reset": "supabase db reset"
+  }
+}
