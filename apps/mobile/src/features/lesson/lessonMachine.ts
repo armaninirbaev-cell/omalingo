@@ -1,24 +1,25 @@
-import type { CompleteLessonResponse, Exercise, SubmitAnswerResponse } from '@omalingo/domain';
+import type { Exercise, SubmitAnswerResponse } from '@omalingo/domain';
 
-export type LessonState =
+/** Shared by lessons and mistakes review; R is the server's completion result. */
+export type LessonState<R = unknown> =
   | { phase: 'answering'; index: number }
   | { phase: 'feedback'; index: number; feedback: SubmitAnswerResponse }
   | { phase: 'ready_to_complete' }
-  | { phase: 'result'; result: CompleteLessonResponse };
+  | { phase: 'result'; result: R };
 
-export type LessonAction =
+export type LessonAction<R = unknown> =
   | { type: 'answered'; feedback: SubmitAnswerResponse }
   | { type: 'next' }
-  | { type: 'completed'; result: CompleteLessonResponse };
+  | { type: 'completed'; result: R };
 
 /** Resume an attempt: jump to the first unanswered exercise (server remembers answers). */
-export function initialLessonState(exercises: readonly Exercise[]): LessonState {
+export function initialLessonState<R>(exercises: readonly Exercise[]): LessonState<R> {
   const idx = exercises.findIndex((e) => !e.answered);
   return idx === -1 ? { phase: 'ready_to_complete' } : { phase: 'answering', index: idx };
 }
 
-export function lessonReducer(exercises: readonly Exercise[]) {
-  return (state: LessonState, action: LessonAction): LessonState => {
+export function lessonReducer<R>(exercises: readonly Exercise[]) {
+  return (state: LessonState<R>, action: LessonAction<R>): LessonState<R> => {
     switch (action.type) {
       case 'answered':
         if (state.phase !== 'answering') return state;

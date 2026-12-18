@@ -23,6 +23,8 @@
 | `ai_config`, `ai_usage` | Выключатель AI, лимиты, учёт запросов/токенов/стоимости (без текстов) | чтение конфигурации / своё использование |
 | `analytics_events` | События с версией схемы и псевдонимным id (salted SHA-256) | нет прямого доступа |
 | `staff_roles`, `audit_logs` | RBAC персонала и журнал действий | свои роли / admin |
+| `user_mistakes` | Ошибки ученика по заданиям (open/resolved), заполняется триггером на `exercise_attempts` | владелец: чтение |
+| `review_sessions`, `review_answers` | Сессии повторения ошибок и ответы в них | владелец: чтение |
 | `private.settings` | Соль для псевдонимизации | недоступно клиентам |
 
 ## Серверные операции (RPC, SECURITY DEFINER)
@@ -34,6 +36,7 @@
 | `submit_answer` | ученик | проверка на сервере; первый ответ фиксируется |
 | `complete_lesson` | ученик | блокировка строки (FOR UPDATE), однократная награда, streak, эволюция, аналитика — в одной транзакции |
 | `claim_mission_reward` | ученик | проверка выполнения и уникальности за локальный день |
+| `get_review_summary`, `start_review`, `submit_review_answer`, `complete_review` | ученик | только опубликованные/архивные версии, ответы проверяются на сервере, XP за повторение начисляется однократно (ключ `review:<id>:xp`), серия обновляется |
 | `track_event` | все | только разрешённые клиентские события |
 | `delete_my_account('DELETE')` | ученик | каскадное удаление, отзыв сессий |
 | `create_lesson`, `create_lesson_draft`, `submit_for_review` | content_editor/admin | аудит |

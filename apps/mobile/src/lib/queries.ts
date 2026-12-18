@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { type QueryClient, useQuery } from '@tanstack/react-query';
 
 import { useAuth } from '@/providers/AuthProvider';
 
@@ -10,6 +10,7 @@ export const qk = {
   languages: ['languages'] as const,
   evolution: ['evolution-rules'] as const,
   lessonsCount: (uid?: string) => ['lessons-count', uid] as const,
+  reviewSummary: (uid?: string, lang?: string | null) => ['review-summary', uid, lang] as const,
 };
 
 export function useHome() {
@@ -24,4 +25,18 @@ export function useJourney(language?: string | null) {
     queryFn: () => api.journey(language ?? undefined),
     enabled: !!session,
   });
+}
+
+export function useReviewSummary(language?: string | null) {
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: qk.reviewSummary(session?.user.id, language ?? null),
+    queryFn: () => api.reviewSummary(language ?? undefined),
+    enabled: !!session,
+  });
+}
+
+/** After any graded practice, server-derived screens must refetch. */
+export async function invalidateProgress(qc: QueryClient): Promise<void> {
+  await Promise.all(['home', 'journey', 'lessons-count', 'review-summary'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 }

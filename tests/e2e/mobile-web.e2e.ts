@@ -29,10 +29,10 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${SHOTS}/${name}.png` });
 }
 
-async function firstLessonKeys() {
+async function lessonKeys(lessonOrder = 1) {
   const { data: lesson } = await admin
     .from('lessons').select('id, published_version_id, levels!inner(sort_order)')
-    .eq('levels.sort_order', 1).eq('sort_order', 1).single();
+    .eq('levels.sort_order', 1).eq('sort_order', lessonOrder).single();
   const { data: exercises } = await admin
     .from('exercises').select('id, type, prompt, sort_order, exercise_keys(accepted_answers)')
     .eq('lesson_version_id', lesson!.published_version_id).order('sort_order');
@@ -41,6 +41,20 @@ async function firstLessonKeys() {
     prompt: e.prompt as { options?: Array<{ id: string; text: string }> },
     answer: String(((e.exercise_keys as unknown as { accepted_answers: string[] }).accepted_answers)[0]),
   }));
+}
+
+async function answerExercise(page: Page, ex: Awaited<ReturnType<typeof lessonKeys>>[number], correct: boolean) {
+  if (ex.type === 'multiple_choice' || ex.type === 'listening_choice') {
+    const opt = ex.prompt.options!.find((o) => (correct ? o.id === ex.answer : o.id !== ex.answer))!;
+    await page.getByRole('radio', { name: opt.text, exact: true }).click();
+  } else if (ex.type === 'word_order') {
+    const words = ex.answer.split(' ');
+    for (const w of correct ? words : words.reverse()) await page.getByRole('button', { name: w, exact: true }).click();
+  } else {
+    await page.getByLabel('Введите ответ').fill(correct ? ex.answer : 'wrong answer');
+  }
+  await page.getByRole('button', { name: 'Проверить' }).click();
+  await page.getByText(correct ? '✓ Верно!' : '✕ Неверно').waitFor();
 }
 
 async function main() {
@@ -86,20 +100,11 @@ async function main() {
     await page.getByRole('button', { name: 'Начать миссию' }).click();
 
     console.log('4. First mission (server-graded)');
-    const keys = await firstLessonKeys();
+    const keys = await lessonKeys(1);
     for (const [i, ex] of keys.entries()) {
       await page.getByText(`Задание ${i + 1} из ${keys.length}`).first().waitFor();
-      if (ex.type === 'multiple_choice' || ex.type === 'listening_choice') {
-        const text = ex.prompt.options!.find((o) => o.id === ex.answer)!.text;
-        await page.getByRole('radio', { name: text }).click();
-      } else if (ex.type === 'word_order') {
-        for (const w of ex.answer.split(' ')) await page.getByRole('button', { name: w, exact: true }).click();
-      } else {
-        await page.getByLabel('Введите ответ').fill(ex.answer);
-      }
       if (i === 0) await shot(page, '05-exercise');
-      await page.getByRole('button', { name: 'Проверить' }).click();
-      await page.getByText('✓ Верно!').waitFor();
+      await answerExercise(page, ex, true);
       if (i === 0) await shot(page, '06-feedback');
       await page.getByRole('button', { name: 'Далее' }).click();
     }
@@ -135,7 +140,45 @@ async function main() {
     await page.getByText('✦ 15 XP', { exact: true }).first().waitFor();
     assert(true, 'after reload: still signed in, 15 XP (10 lesson + 5 mission) persisted');
 
-    console.log('7. AI tutor is honest when unavailable');
+    console.log('7. Mistakes review');
+    await page.getByRole('tab', { name: /Главная/ }).click();
+    await page.getByRole('button', { name: 'Начать миссию' }).click();
+    const keys2 = await lessonKeys(2);
+    for (const [i, ex] of keys2.entries()) {
+      await page.getByText(`Задание ${i + 1} из ${keys2.length}`).first().waitFor();
+      await answerExercise(page, ex, i !== 0); // first answer wrong on purpose
+      await page.getByRole('button', { name: 'Далее' }).click();
+    }
+    await page.getByRole('button', { name: 'Завершить' }).click();
+    await page.getByText('Миссия пройдена!').waitFor();
+    assert(await page.getByText(/добавлены в «Работу над ошибками»/).isVisible(), 'result explains mistakes were saved for review');
+    await page.getByRole('button', { name: 'К карте' }).click();
+    await page.getByText('1 задание ждёт повторения').waitFor();
+    assert(true, 'home shows 1 mistake to review');
+    await shot(page, '13-home-review-card');
+    await page.getByRole('button', { name: 'Повторить', exact: true }).click();
+    await page.getByText('Работа над ошибками · Задание 1 из 1').waitFor();
+    await answerExercise(page, keys2[0]!, true);
+    await page.getByRole('button', { name: 'Далее' }).click();
+    await page.getByRole('button', { name: 'Завершить' }).click();
+    await page.getByText('Повторение завершено').waitFor();
+    assert(await page.getByText('Все ошибки исправлены! 🎉').isVisible(), 'review fixed the mistake');
+    assert(await page.getByText('+1 XP за исправленные ошибки').isVisible(), 'review rewards +1 XP');
+    await shot(page, '14-review-result');
+    await page.getByRole('button', { name: 'На главную' }).click();
+    await page.getByText('Привет, Арман!').waitFor();
+    assert((await page.getByText('1 задание ждёт повторения').count()) === 0, 'review card disappears when nothing to review');
+
+    console.log('8. Offline indicator');
+    await context.setOffline(true);
+    await page.getByText(/Нет подключения к интернету/).waitFor();
+    assert(true, 'offline banner shown');
+    await shot(page, '15-offline');
+    await context.setOffline(false);
+    await page.getByText(/Нет подключения к интернету/).waitFor({ state: 'detached' });
+    assert(true, 'offline banner hidden when back online');
+
+    console.log('9. AI tutor is honest when unavailable');
     await page.getByRole('tab', { name: /Omarito/ }).click();
     await page.getByLabel(/Например/).fill('What does hello mean?');
     await page.getByRole('button', { name: 'Отправить' }).click();

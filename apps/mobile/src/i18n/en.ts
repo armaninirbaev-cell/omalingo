@@ -3,6 +3,7 @@ import type { Resources } from './ru';
 const en: Resources = {
   common: {
     continue: 'Continue', back: 'Back', cancel: 'Cancel', retry: 'Retry', save: 'Save', close: 'Close',
+    offline: 'No internet connection. Your progress is saved once you are back online — please retry.',
     loading: 'Loading…', saved: 'Saved', seedBadge: 'Test content', placeholderBadge: 'Placeholder art',
     xp: 'XP', lingo: 'Lingo', streakDays_one: '{{count}} day', streakDays_few: '{{count}} days', streakDays_many: '{{count}} days', streakDays_other: '{{count}} days',
   },
@@ -71,6 +72,14 @@ const en: Resources = {
     streakExtended: 'Streak extended: {{count}}', evolved: 'Your leopard evolved: {{stage}}!',
     toMap: 'Back to map', tryAgain: 'Try again',
   },
+  review: {
+    title: 'Mistakes review', cardTitle: 'Review mistakes', cardBody_one: '{{count}} exercise to review', cardBody_few: '{{count}} exercises to review', cardBody_many: '{{count}} exercises to review', cardBody_other: '{{count}} exercises to review',
+    start: 'Review', intro: 'Exercises you got wrong. A correct answer removes the exercise from the list.',
+    resultTitle: 'Review complete', resultBody: '{{correct}} of {{total}} fixed', reward: '+{{xp}} XP for fixed mistakes',
+    remaining_one: '{{count}} mistake left', remaining_few: '{{count}} mistakes left', remaining_many: '{{count}} mistakes left', remaining_other: '{{count}} mistakes left',
+    allClear: 'All mistakes fixed! 🎉', again: 'Review more', toHome: 'Home',
+    addedNote: 'Exercises with mistakes were added to "Mistakes review" on Home.',
+  },
   missions: {
     title: 'Daily missions', subtitle: 'Reset at midnight in your time zone',
     daily_one_lesson: 'Complete 1 mission', daily_three_lessons: 'Complete 3 missions', daily_perfect: 'Complete a mission with no mistakes',
@@ -108,6 +117,7 @@ const en: Resources = {
     privacy: 'Conversation text is not stored on the server.',
   },
   errors: {
+    no_mistakes_to_review: 'No mistakes to review.', exercise_not_found: 'Exercise not found.',
     generic: 'Something went wrong. Please try again.', network: 'Cannot reach the server. Check your connection.',
     not_authenticated: 'Session expired. Please sign in again.', invalid_credentials: 'Wrong email or password.',
     weak_password: 'Password is too weak.', email_taken: 'This email is already registered.', invalid_code: 'The code is wrong or expired.',

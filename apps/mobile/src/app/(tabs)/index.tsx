@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useHome, useJourney } from '@/lib/queries';
+import { useHome, useJourney, useReviewSummary } from '@/lib/queries';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
@@ -19,7 +19,8 @@ export default function Home() {
   const { t } = useTranslation();
   const home = useHome();
   const journey = useJourney(home.data?.profile.active_language);
-  const refresh = () => { void home.refetch(); void journey.refetch(); };
+  const review = useReviewSummary(home.data?.profile.active_language);
+  const refresh = () => { void home.refetch(); void journey.refetch(); void review.refetch(); };
 
   if (home.isLoading || journey.isLoading) return <Screen><LoadingView /></Screen>;
   if (home.isError) return <Screen><ErrorView error={home.error} onRetry={refresh} /></Screen>;
@@ -56,6 +57,14 @@ export default function Home() {
       ) : (
         <Card><AppText>{t('home.allDone')}</AppText></Card>
       )}
+
+      {review.data && review.data.open_mistakes > 0 ? (
+        <Card style={{ borderColor: colors.errorText }}>
+          <AppText variant="heading">↺ {t('review.cardTitle')}</AppText>
+          <AppText color={colors.textMuted}>{t('review.cardBody', { count: review.data.open_mistakes })}</AppText>
+          <Button kind="secondary" title={t('review.start')} onPress={() => router.push('/review')} />
+        </Card>
+      ) : null}
 
       <Card>
         <AppText variant="heading">{t('home.todayPlan')}</AppText>

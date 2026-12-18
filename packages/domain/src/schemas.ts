@@ -186,3 +186,30 @@ export const aiTutorResponse = z.object({
   limit: z.number().int().optional(),
 });
 export type AiTutorResponse = z.infer<typeof aiTutorResponse>;
+
+// ------------------------------------------------------------ mistakes review
+export const reviewSummaryResponse = z.object({
+  language: z.string().nullable(),
+  open_mistakes: z.number().int(),
+  resolved_mistakes: z.number().int(),
+});
+export type ReviewSummary = z.infer<typeof reviewSummaryResponse>;
+
+export const startReviewResponse = z.object({
+  session_id: z.uuid(),
+  status: z.enum(['in_progress', 'completed', 'abandoned']),
+  exercises: z.array(exerciseSchema),
+});
+export type StartReviewResponse = z.infer<typeof startReviewResponse>;
+
+export const completeReviewResponse = z.object({
+  session_id: z.uuid(),
+  correct: z.number().int(),
+  total: z.number().int(),
+  xp_awarded: z.number().int(),
+  streak: z.number().int(),
+  streak_extended: z.boolean(),
+  open_mistakes: z.number().int(),
+  wallet: z.object({ xp: z.number(), lingo: z.number() }),
+});
+export type CompleteReviewResponse = z.infer<typeof completeReviewResponse>;

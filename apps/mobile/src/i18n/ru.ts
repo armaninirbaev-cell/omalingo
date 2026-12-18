@@ -1,6 +1,7 @@
 const ru = {
   common: {
     continue: 'Продолжить', back: 'Назад', cancel: 'Отмена', retry: 'Повторить', save: 'Сохранить', close: 'Закрыть',
+    offline: 'Нет подключения к интернету. Прогресс сохранится, когда связь появится — повторите действие.',
     loading: 'Загрузка…', saved: 'Сохранено', seedBadge: 'Тестовый контент', placeholderBadge: 'Временное изображение',
     xp: 'XP', lingo: 'Lingo', streakDays_one: '{{count}} день', streakDays_few: '{{count}} дня', streakDays_many: '{{count}} дней', streakDays_other: '{{count}} дня',
   },
@@ -69,6 +70,14 @@ const ru = {
     streakExtended: 'Серия продлена: {{count}}', evolved: 'Ваш барс эволюционировал: {{stage}}!',
     toMap: 'К карте', tryAgain: 'Ещё раз',
   },
+  review: {
+    title: 'Работа над ошибками', cardTitle: 'Повторить ошибки', cardBody_one: '{{count}} задание ждёт повторения', cardBody_few: '{{count}} задания ждут повторения', cardBody_many: '{{count}} заданий ждут повторения', cardBody_other: '{{count}} задания ждут повторения',
+    start: 'Повторить', intro: 'Задания, в которых вы ошиблись. Верный ответ убирает задание из списка.',
+    resultTitle: 'Повторение завершено', resultBody: 'Исправлено {{correct}} из {{total}}', reward: '+{{xp}} XP за исправленные ошибки',
+    remaining_one: 'Осталась {{count}} ошибка', remaining_few: 'Осталось {{count}} ошибки', remaining_many: 'Осталось {{count}} ошибок', remaining_other: 'Осталось {{count}} ошибки',
+    allClear: 'Все ошибки исправлены! 🎉', again: 'Повторить ещё', toHome: 'На главную',
+    addedNote: 'Задания с ошибками добавлены в «Работу над ошибками» на главной.',
+  },
   missions: {
     title: 'Ежедневные миссии', subtitle: 'Обновляются в полночь по вашему времени',
     daily_one_lesson: 'Пройти 1 миссию', daily_three_lessons: 'Пройти 3 миссии', daily_perfect: 'Пройти миссию без ошибок',
@@ -106,6 +115,7 @@ const ru = {
     privacy: 'Текст разговора не сохраняется на сервере.',
   },
   errors: {
+    no_mistakes_to_review: 'Нет ошибок для повторения.', exercise_not_found: 'Задание не найдено.',
     generic: 'Что-то пошло не так. Попробуйте ещё раз.', network: 'Нет соединения с сервером. Проверьте интернет.',
     not_authenticated: 'Сессия истекла. Войдите снова.', invalid_credentials: 'Неверная почта или пароль.',
     weak_password: 'Пароль слишком простой.', email_taken: 'Этот адрес уже зарегистрирован.', invalid_code: 'Код неверный или устарел.',

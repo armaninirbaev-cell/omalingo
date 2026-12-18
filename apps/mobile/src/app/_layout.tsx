@@ -14,6 +14,7 @@ import { isConfigured } from '@/lib/env';
 import { useHome } from '@/lib/queries';
 import { AuthProvider, useAuth } from '@/providers/AuthProvider';
 import { AppText } from '@/ui/AppText';
+import { OfflineBanner } from '@/ui/OfflineBanner';
 import { ErrorView, LoadingView } from '@/ui/StatusView';
 
 void SplashScreen.preventAutoHideAsync();
@@ -33,6 +34,7 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <StatusBar style="light" />
+          <OfflineBanner />
           {isConfigured ? <Gate /> : <NotConfigured />}
         </AuthProvider>
       </QueryClientProvider>
@@ -79,6 +81,7 @@ function Gate() {
       <Stack.Protected guard={signedIn && onboarded}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+        <Stack.Screen name="review" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={{ headerShown: true, title: '' }} />
       </Stack.Protected>
     </Stack>

@@ -1,6 +1,7 @@
 import {
   claimMissionResponse, completeLessonResponse, homeResponse, journeyResponse, startLessonResponse, submitAnswerResponse,
   aiTutorResponse, type AiTutorRequest, type ExerciseAnswer,
+  completeReviewResponse, reviewSummaryResponse, startReviewResponse,
 } from '@omalingo/domain';
 import type { z } from 'zod';
 
@@ -20,6 +21,11 @@ export const api = {
   submitAnswer: (attemptId: string, exerciseId: string, answer: ExerciseAnswer) =>
     call('submit_answer', { p_attempt_id: attemptId, p_exercise_id: exerciseId, p_answer: answer }, submitAnswerResponse),
   completeLesson: (attemptId: string) => call('complete_lesson', { p_attempt_id: attemptId }, completeLessonResponse),
+  reviewSummary: (language?: string) => call('get_review_summary', language ? { p_language: language } : {}, reviewSummaryResponse),
+  startReview: (clientKey: string) => call('start_review', { p_client_key: clientKey }, startReviewResponse),
+  submitReviewAnswer: (sessionId: string, exerciseId: string, answer: ExerciseAnswer) =>
+    call('submit_review_answer', { p_session_id: sessionId, p_exercise_id: exerciseId, p_answer: answer }, submitAnswerResponse),
+  completeReview: (sessionId: string) => call('complete_review', { p_session_id: sessionId }, completeReviewResponse),
   claimMission: (code: string) => call('claim_mission_reward', { p_mission_code: code }, claimMissionResponse),
 
   async completeOnboarding(input: {
