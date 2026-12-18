@@ -1,0 +1,51 @@
+# DATABASE_SCHEMA
+
+Источник истины — миграции в [`supabase/migrations`](../supabase/migrations). Postgres 17 (Supabase). Идентичность — `auth.users`; пароли хранит Supabase Auth.
+
+## Таблицы
+| Таблица | Назначение | Доступ клиента (RLS) |
+|---|---|---|
+| `languages` | Языки, статус `available / coming_soon / hidden` | чтение всем |
+| `profiles` | locale интерфейса, часовой пояс, онбординг, активный язык | владелец: чтение; правка только `display_name, ui_locale, timezone, learning_goal, daily_goal_minutes` |
+| `worlds` | 8 миров (фиксированный порядок) | чтение |
+| `courses` → `levels` → `lessons` → `lesson_versions` → `exercises` | Учебная программа с версиями и статусами draft/review/published/archived | ученик: только published; персонал: всё; правка только черновиков редакторами |
+| `exercise_keys` | Правильные ответы и объяснения | **ученикам недоступно**; editor/reviewer/admin |
+| `language_profiles` | user × язык: CEFR (null = не оценён), источник CEFR, XP по языку, очки навыков | владелец: чтение |
+| `lesson_attempts`, `exercise_attempts` | Попытки, ответы, результат | владелец: чтение |
+| `user_lesson_progress` | Пройденные миссии, лучший результат | владелец: чтение |
+| `avatars` | Единственный барс пользователя: имя, стадия, ассет (placeholder) | владелец: чтение, смена имени |
+| `evolution_rules` | Пороги стадий (`is_placeholder = true`) | чтение |
+| `wallets` | Балансы XP / Lingo / Tickets (CHECK ≥ 0) | владелец: чтение |
+| `transactions` | Неизменяемый журнал начислений, уникальный `idempotency_key` | владелец: чтение; UPDATE запрещён триггером даже для service role |
+| `economy_config` | Порог прохождения, XP за повтор (PROPOSED) | чтение |
+| `streaks`, `daily_activity` | Серия и активность по **локальной дате пользователя** | владелец: чтение |
+| `mission_defs`, `user_mission_claims` | Ежедневные задания и уникальные получения награды | чтение / владелец |
+| `ai_config`, `ai_usage` | Выключатель AI, лимиты, учёт запросов/токенов/стоимости (без текстов) | чтение конфигурации / своё использование |
+| `analytics_events` | События с версией схемы и псевдонимным id (salted SHA-256) | нет прямого доступа |
+| `staff_roles`, `audit_logs` | RBAC персонала и журнал действий | свои роли / admin |
+| `private.settings` | Соль для псевдонимизации | недоступно клиентам |
+
+## Серверные операции (RPC, SECURITY DEFINER)
+| Функция | Кто | Гарантии |
+|---|---|---|
+| `complete_onboarding`, `set_active_language` | ученик | язык должен быть `available` и иметь опубликованный курс |
+| `get_journey`, `get_home` | ученик | собирают карту/главную; состояние замков вычисляется на сервере |
+| `start_lesson(lesson, client_key)` | ученик | проверка открытия миссии; идемпотентно по `client_key` |
+| `submit_answer` | ученик | проверка на сервере; первый ответ фиксируется |
+| `complete_lesson` | ученик | блокировка строки (FOR UPDATE), однократная награда, streak, эволюция, аналитика — в одной транзакции |
+| `claim_mission_reward` | ученик | проверка выполнения и уникальности за локальный день |
+| `track_event` | все | только разрешённые клиентские события |
+| `delete_my_account('DELETE')` | ученик | каскадное удаление, отзыв сессий |
+| `create_lesson`, `create_lesson_draft`, `submit_for_review` | content_editor/admin | аудит |
+| `publish_lesson_version`, `return_to_draft` | reviewer/admin | проверка целостности (есть задания, у каждого есть ключ, нет speaking), архивирование прошлой версии, аудит |
+| `set_language_status` | admin | `available` только при опубликованном курсе |
+| `grant_staff_role` | owner | нельзя выдать роль себе |
+| `analytics_summary` | admin/analyst | только агрегаты |
+| `ai_reserve_request`, `ai_record_usage` | только service role (Edge Function) | дневной лимит, размер ввода, общий бюджет, выключатель |
+
+## Как выдать первую роль владельца (локально/staging)
+Роль нельзя выдать из приложения. Выполнить в SQL-консоли проекта:
+```sql
+insert into public.staff_roles(user_id, role)
+select id, 'owner' from auth.users where email = '<email владельца>';
+```
