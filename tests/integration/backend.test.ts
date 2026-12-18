@@ -402,13 +402,45 @@ describe('answer normalisation parity (SQL vs TS)', () => {
 describe('account deletion', () => {
   it('requires explicit confirmation and removes all user data', async () => {
     await expect(rpc(B.client, 'delete_my_account', { p_confirm: 'yes' })).rejects.toThrow(/confirmation_required/);
+    const marker = `del-${run}`;
+    await rpc(B.client, 'track_event', { p_name: 'app_open', p_props: { platform: marker } });
     await rpc(B.client, 'delete_my_account', { p_confirm: 'DELETE' });
-    for (const table of ['wallets', 'lesson_attempts', 'language_profiles', 'streaks', 'avatars', 'transactions']) {
+    const analytics = await admin.from('analytics_events').select('id', { count: 'exact', head: true }).eq('props->>platform', marker);
+    expect(analytics.count, 'pseudonymous analytics of the deleted account').toBe(0);
+    for (const table of ['wallets', 'lesson_attempts', 'exercise_attempts', 'language_profiles', 'streaks', 'avatars',
+      'transactions', 'daily_activity', 'user_mission_claims', 'user_lesson_progress', 'user_mistakes', 'review_sessions', 'ai_usage', 'staff_roles']) {
       const { count } = await admin.from(table).select('*', { count: 'exact', head: true }).eq('user_id', B.id);
       expect(count, table).toBe(0);
     }
     const relog = await createClient(env.url, env.anon, { auth: { persistSession: false } })
       .auth.signInWithPassword({ email: B.email, password: B.password });
     expect(relog.error).toBeTruthy();
+  });
+
+  it('staff with audit history can delete their account; the audit entry stays, anonymised', async () => {
+    const S = await newUser('staffdel');
+    expect((await admin.from('staff_roles').insert({ user_id: S.id, role: 'content_editor' })).error).toBeNull();
+    const ins = await admin.from('audit_logs').insert({ actor_id: S.id, action: 'probe_delete', entity_type: 'test', entity_id: run })
+      .select('id').single();
+    expect(ins.error).toBeNull();
+    await rpc(S.client, 'delete_my_account', { p_confirm: 'DELETE' });
+    const row = await admin.from('audit_logs').select('actor_id, action').eq('id', ins.data!.id).single();
+    expect(row.data).toEqual({ actor_id: null, action: 'probe_delete' });
+    const roles = await admin.from('staff_roles').select('*', { count: 'exact', head: true }).eq('user_id', S.id);
+    expect(roles.count).toBe(0);
+  });
+
+  it('audit log stays append-only outside account deletion', async () => {
+    const { data } = await admin.from('audit_logs').select('id').limit(1).single();
+    const upd = await admin.from('audit_logs').update({ action: 'tampered' }).eq('id', data!.id);
+    expect(upd.error?.message).toMatch(/append-only/);
+    const nulling = await admin.from('audit_logs').update({ actor_id: null }).eq('id', data!.id);
+    expect(nulling.error?.message).toMatch(/append-only/);
+  });
+
+  it('the owner cannot delete themselves', async () => {
+    const O = await newUser('ownerdel');
+    expect((await admin.from('staff_roles').insert({ user_id: O.id, role: 'owner' })).error).toBeNull();
+    await expect(rpc(O.client, 'delete_my_account', { p_confirm: 'DELETE' })).rejects.toThrow(/owner_cannot_self_delete/);
   });
 });

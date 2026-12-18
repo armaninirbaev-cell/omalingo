@@ -1,6 +1,7 @@
 /**
  * Session lifecycle E2E on the WEB build of the mobile app (TEST_PLAN P6 checklist: "истечение сессии").
  * 1) user signs out from settings → welcome screen, no notice;
+ * 1b) user deletes their own account from settings (confirmation, cancel, data removed);
  * 2) account deleted elsewhere while the app holds a valid token → signed out with a notice (no endless "Retry");
  * 3) refresh token revoked → signed out with a notice.
  * 4) server outage at app start → readable error + Retry, recovers without reinstall;
@@ -62,6 +63,31 @@ async function main() {
     await page.getByRole('button', { name: 'Выйти' }).click();
     await page.getByRole('button', { name: /Войти|Sign in/ }).waitFor();
     assert(!(await page.getByText(NOTICE).count()), 'no "session expired" notice after a sign-out the user asked for');
+    await ctx.close();
+
+    console.log('1b. User deletes their own account');
+    ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    page = await ctx.newPage();
+    const del = await learner();
+    await openSignedIn(page, del.session);
+    await page.getByRole('tab', { name: /Профиль/ }).click();
+    await page.getByRole('button', { name: 'Настройки' }).click();
+    await page.getByRole('button', { name: 'Удалить аккаунт' }).click();
+    await page.getByText('Удалить аккаунт навсегда?').waitFor();
+    const confirmBtn = page.getByRole('button', { name: 'Удалить навсегда' });
+    assert(await confirmBtn.isDisabled(), 'delete stays disabled until DELETE is typed');
+    await page.getByRole('button', { name: 'Отмена' }).click();
+    assert(!(await page.getByText('Удалить аккаунт навсегда?').count()), 'cancel closes the confirmation');
+    await page.getByRole('button', { name: 'Удалить аккаунт' }).click();
+    await page.getByLabel('DELETE').fill('DELETE');
+    await page.screenshot({ path: `${SHOTS}/31-delete-confirm.png` });
+    await page.getByRole('button', { name: 'Удалить навсегда' }).click();
+    await page.getByRole('button', { name: /Войти|Sign in/ }).waitFor({ timeout: 15000 });
+    assert(!(await page.getByText(NOTICE).count()), 'after self-deletion: welcome screen, no "session expired" notice');
+    const left = await admin.from('wallets').select('*', { count: 'exact', head: true }).eq('user_id', del.id);
+    assert(left.count === 0, 'server data of the deleted account is gone');
+    const gone = await admin.auth.admin.getUserById(del.id);
+    assert(gone.error || !gone.data.user, 'auth user removed');
     await ctx.close();
 
     console.log('2. Account deleted elsewhere');
