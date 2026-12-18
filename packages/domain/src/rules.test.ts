@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  isAcceptedTextAnswer, journeyProgress, missionClaimable, newClientKey, nextStageRequirements, normalizeAnswer, shuffled,
+  isAcceptedTextAnswer, previewGrade, journeyProgress, missionClaimable, newClientKey, nextStageRequirements, normalizeAnswer, shuffled,
   type EvolutionRule,
 } from './rules';
 import { journeyResponse, promptSchemaByType } from './schemas';
@@ -87,5 +87,22 @@ describe('schemas', () => {
   });
   it('rejects unknown world codes', () => {
     expect(journeyResponse.safeParse({ language: 'en', course: null, worlds: [{ code: 'ATLANTIS', sort_order: 1, levels: [] }] }).success).toBe(false);
+  });
+});
+
+describe('previewGrade (mirror of SQL private.grade, admin preview only)', () => {
+  it('grades choice by option id', () => {
+    expect(previewGrade('multiple_choice', { choice: 'b' }, ['b'])).toBe(true);
+    expect(previewGrade('listening_choice', { choice: 'a' }, ['b'])).toBe(false);
+  });
+  it('normalises text and word order like the server', () => {
+    expect(previewGrade('text_input', { text: '  I AM Arman! ' }, ['I am Arman'])).toBe(true);
+    expect(previewGrade('text_input', { text: '   ' }, [''])).toBe(false);
+    expect(previewGrade('word_order', { tokens: ['Nice', 'to', 'meet', 'you'] }, ['nice to meet you.'])).toBe(true);
+    expect(previewGrade('word_order', { tokens: ['you', 'meet'] }, ['meet you'])).toBe(false);
+  });
+  it('never accepts mismatched answer shapes or unsupported types', () => {
+    expect(previewGrade('text_input', { choice: 'a' }, ['a'])).toBe(false);
+    expect(previewGrade('speaking', { text: 'hello' }, ['hello'])).toBe(false);
   });
 });

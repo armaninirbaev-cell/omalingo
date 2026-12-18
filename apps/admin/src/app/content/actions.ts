@@ -4,20 +4,69 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 import { requireUser } from '@/lib/auth';
+import { contentErrorMessage } from '@/lib/errors';
 import { buildExercise, type ExerciseFormInput } from '@/lib/exerciseForm';
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? '');
 const back = (lessonId: string, q: string): never => redirect(`/content/lessons/${lessonId}?${q}`);
-const fail = (lessonId: string, msg: string): never => back(lessonId, `err=${encodeURIComponent(msg)}`);
+const fail = (lessonId: string, msg: string): never => back(lessonId, `err=${encodeURIComponent(contentErrorMessage(msg))}`);
 const done = (lessonId: string, msg: string): never => { revalidatePath(`/content/lessons/${lessonId}`); return back(lessonId, `ok=${encodeURIComponent(msg)}`); };
 
 export async function createLesson(form: FormData) {
   const { supabase } = await requireUser();
   const { data, error } = await supabase.rpc('create_lesson', {
-    p_level_id: s(form, 'level_id'), p_title: s(form, 'title').trim() || 'New lesson', p_objective: s(form, 'objective').trim() || 'Objective',
+    p_level_id: s(form, 'level_id'), p_title: s(form, 'title'), p_objective: s(form, 'objective'),
   });
-  if (error) redirect(`/content?err=${encodeURIComponent(error.message)}`);
+  if (error) contentFail(error.message);
   redirect(`/content/lessons/${data}`);
+}
+
+// ------------------------------------------------------------ course structure
+function contentFail(msg: string): never {
+  redirect(`/content?err=${encodeURIComponent(contentErrorMessage(msg))}`);
+}
+function contentDone(msg: string): never {
+  revalidatePath('/content');
+  redirect(`/content?ok=${encodeURIComponent(msg)}`);
+}
+
+async function structureRpc(fn: string, args: Record<string, unknown>, okMsg: string): Promise<never> {
+  const { supabase } = await requireUser();
+  const { error } = await supabase.rpc(fn, args);
+  if (error) contentFail(error.message);
+  return contentDone(okMsg);
+}
+
+export async function createCourse(form: FormData) {
+  await structureRpc('create_course', { p_language: s(form, 'language'), p_cefr: s(form, 'cefr'), p_title: s(form, 'title') }, 'Курс создан (черновик)');
+}
+
+export async function updateCourse(form: FormData) {
+  await structureRpc('update_course', { p_course_id: s(form, 'course_id'), p_title: s(form, 'title'), p_cefr: s(form, 'cefr') }, 'Курс сохранён');
+}
+
+export async function setCourseStatus(form: FormData) {
+  await structureRpc('set_course_status', { p_course_id: s(form, 'course_id'), p_status: s(form, 'status') }, 'Статус курса обновлён');
+}
+
+export async function createLevel(form: FormData) {
+  await structureRpc('create_level', {
+    p_course_id: s(form, 'course_id'), p_world: s(form, 'world'), p_title: s(form, 'title'), p_description: s(form, 'description'),
+  }, 'Уровень создан (черновик)');
+}
+
+export async function updateLevel(form: FormData) {
+  await structureRpc('update_level', {
+    p_level_id: s(form, 'level_id'), p_world: s(form, 'world'), p_title: s(form, 'title'), p_description: s(form, 'description'),
+  }, 'Уровень сохранён');
+}
+
+export async function moveLevel(form: FormData) {
+  await structureRpc('move_level', { p_level_id: s(form, 'level_id'), p_direction: Number(s(form, 'direction')) }, 'Порядок уровней обновлён');
+}
+
+export async function setLevelStatus(form: FormData) {
+  await structureRpc('set_level_status', { p_level_id: s(form, 'level_id'), p_status: s(form, 'status') }, 'Статус уровня обновлён');
 }
 
 export async function createDraft(form: FormData) {

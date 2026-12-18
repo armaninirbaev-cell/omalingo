@@ -30,7 +30,7 @@ export default async function LessonEditor({ params, searchParams }: { params: P
 
   return (
     <>
-      <p><Link href="/content">← Контент</Link></p>
+      <p className="row"><Link href="/content">← Контент</Link><Link href={`/content/lessons/${id}/preview${current ? `?v=${current.id}` : ''}`}>Предпросмотр урока</Link></p>
       <h1>{current?.title ?? 'Урок'} <span className="muted">· {level?.world_code} · {level?.title}</span></h1>
       {ok ? <p className="ok" role="status">{ok}</p> : null}
       {err ? <p className="error" role="alert">{err}</p> : null}

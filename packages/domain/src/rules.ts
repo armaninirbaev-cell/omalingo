@@ -1,5 +1,5 @@
 import { EVOLUTION_STAGES, type EvolutionStage } from './constants';
-import type { JourneyResponse, LessonNode, Mission } from './schemas';
+import type { ExerciseAnswer, JourneyResponse, LessonNode, Mission } from './schemas';
 
 /**
  * Mirror of public.normalize_answer() in SQL. Used for previews in admin only —
@@ -18,6 +18,19 @@ export function normalizeAnswer(input: string | null | undefined): string {
 export function isAcceptedTextAnswer(given: string, accepted: readonly string[]): boolean {
   const g = normalizeAnswer(given);
   return g !== '' && accepted.some((a) => normalizeAnswer(a) === g);
+}
+
+/**
+ * Mirror of private.grade() in SQL, for the admin lesson preview only.
+ * Learner answers are ALWAYS graded on the server; this never runs in the mobile app.
+ */
+export function previewGrade(type: string, answer: ExerciseAnswer, accepted: readonly string[]): boolean {
+  if (type === 'multiple_choice' || type === 'listening_choice') {
+    return 'choice' in answer && accepted.includes(answer.choice);
+  }
+  if (type === 'text_input') return 'text' in answer && isAcceptedTextAnswer(answer.text, accepted);
+  if (type === 'word_order') return 'tokens' in answer && isAcceptedTextAnswer(answer.tokens.join(' '), accepted);
+  return false;
 }
 
 export interface EvolutionRule {

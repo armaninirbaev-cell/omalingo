@@ -39,8 +39,10 @@
 | `get_review_summary`, `start_review`, `submit_review_answer`, `complete_review` | ученик | только опубликованные/архивные версии, ответы проверяются на сервере, XP за повторение начисляется однократно (ключ `review:<id>:xp`), серия обновляется |
 | `track_event` | все | только разрешённые клиентские события |
 | `delete_my_account('DELETE')` | ученик | каскадное удаление, отзыв сессий |
-| `create_lesson`, `create_lesson_draft`, `submit_for_review` | content_editor/admin | аудит |
+| `create_lesson`, `create_lesson_draft`, `submit_for_review` | content_editor/admin | аудит; новый урок получает CEFR курса |
 | `publish_lesson_version`, `return_to_draft` | reviewer/admin | проверка целостности (есть задания, у каждого есть ключ, нет speaking), архивирование прошлой версии, аудит |
+| `create_course`, `update_course`, `create_level`, `update_level`, `move_level` | content_editor/admin | редактор меняет только черновики, администратор — всё; проверка названий; аудит |
+| `set_course_status`, `set_level_status` | reviewer/admin (архив — admin) | нельзя опубликовать пустое, нельзя оставить опубликованный курс без уровней или доступный язык без курса; аудит |
 | `set_language_status` | admin | `available` только при опубликованном курсе |
 | `grant_staff_role` | owner | нельзя выдать роль себе |
 | `analytics_summary` | admin/analyst | только агрегаты |
