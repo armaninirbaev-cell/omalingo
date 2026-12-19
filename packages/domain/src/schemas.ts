@@ -246,7 +246,9 @@ export type ClaimMissionResponse = z.infer<typeof claimMissionResponse>;
 export const aiTutorRequest = z.object({
   message: z.string().min(1).max(600),
   language: z.string().min(2).max(10),
-  mode: z.enum(['explain']).default('explain'),
+  /** 'lesson' (D44): grounded in the intro of a lesson the learner opened; lesson_id is required then. */
+  mode: z.enum(['explain', 'lesson']).default('explain'),
+  lesson_id: z.uuid().optional(),
   history: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string().max(1200) })).max(10).default([]),
 });
 export type AiTutorRequest = z.infer<typeof aiTutorRequest>;
@@ -258,6 +260,7 @@ export const aiTutorResponse = z.object({
   reason: z.string().optional(),
   used: z.number().int().optional(),
   limit: z.number().int().optional(),
+  lesson_title: z.string().nullable().optional(),
 });
 export type AiTutorResponse = z.infer<typeof aiTutorResponse>;
 

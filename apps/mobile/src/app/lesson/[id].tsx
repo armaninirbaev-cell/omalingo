@@ -50,7 +50,7 @@ export default function LessonScreen() {
     return (
       <LessonIntro
         content={content} style={currentStyle} onStyle={setStyle} testMode={!!data.lesson.test_mode}
-        resumed={!!data.resumed || data.exercises.some((e) => e.answered)} onStart={() => setStarted(true)}
+        resumed={!!data.resumed || data.exercises.some((e) => e.answered)} onStart={() => setStarted(true)} lessonId={id}
       />
     );
   }
@@ -91,6 +91,10 @@ function LessonResult({ result: r, onRestart, content, style, lessonId }: {
           {r.passed && hasGame ? (
             <Button kind="secondary" title={t('fs.playGame')}
               onPress={() => router.push({ pathname: '/game/[lessonId]', params: { lessonId } })} />
+          ) : null}
+          {content ? (
+            <Button kind="secondary" title={t('fs.askOmarito')}
+              onPress={() => router.push({ pathname: '/tutor', params: { lessonId, lessonTitle: content.title?.en ?? '' } })} />
           ) : null}
           <Button kind={r.passed ? 'primary' : 'secondary'} title={t('lesson.toMap')} onPress={() => router.back()} />
         </View>

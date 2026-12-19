@@ -18,9 +18,9 @@ import { InlineError } from '@/ui/StatusView';
 const STYLE_LABEL = { classic: 'fs.styleClassic', fun: 'fs.styleFun', focus: 'fs.styleFocus' } as const;
 
 /** FIRST STEPS lesson intro: goal, new words (English + RU/KK), rule with examples, lesson style. */
-export function LessonIntro({ content, style, onStyle, testMode, resumed, onStart }: {
+export function LessonIntro({ content, style, onStyle, testMode, resumed, onStart, lessonId }: {
   content: LessonContent; style: LessonStyle; onStyle: (s: LessonStyle) => void;
-  testMode: boolean; resumed: boolean; onStart: () => void;
+  testMode: boolean; resumed: boolean; onStart: () => void; lessonId?: string;
 }) {
   const { t, i18n } = useTranslation();
   const { session } = useAuth();
@@ -75,6 +75,11 @@ export function LessonIntro({ content, style, onStyle, testMode, resumed, onStar
             </View>
           ) : null}
         </Card>
+      ) : null}
+
+      {lessonId ? (
+        <Button kind="secondary" title={t('fs.askOmarito')}
+          onPress={() => router.push({ pathname: '/tutor', params: { lessonId, lessonTitle: en(content.title) || pick(content.title, lang) } })} />
       ) : null}
 
       {content.styles?.length ? (

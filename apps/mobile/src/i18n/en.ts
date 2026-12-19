@@ -139,6 +139,9 @@ const en: Resources = {
     limited: 'Daily request limit reached ({{used}}/{{limit}}). Come back tomorrow!',
     placeholder: 'E.g. what is the difference between Hi and Hello?', send: 'Send', empty: 'Ask a question about the language you learn.',
     privacy: 'Conversation text is not stored on the server.',
+    topic: 'Lesson topic: {{title}}', topicNote: 'Omarito answers about the words and rule of this lesson.', clearTopic: 'No topic',
+    emptyLesson: 'Ask about the words or the rule of this lesson.',
+    paused: 'Omarito gives no hints during a test. Finish the test and Omarito will help again.',
   },
   fs: {
     introTitle: 'Before the lesson', goal: 'Lesson goal', words: 'New words', rule: 'Rule', examples: 'Examples',
@@ -159,7 +162,7 @@ const en: Resources = {
     mastered: '🏅 Lesson mastered', passedNotMastered: 'Lesson passed. To master it fully, do again:',
     pendingSpeaking: 'the “Say it aloud” task by voice', pendingListening: 'the listening tasks with audio',
     resultFailedBody: 'You need at least 7 of 8 closed tasks and both open tasks. Try again — mistakes help you learn.',
-    playGame: '🎮 Lesson mini-game',
+    playGame: '🎮 Lesson mini-game', askOmarito: '🐆 Ask Omarito about the lesson',
   },
   games: {
     names: {

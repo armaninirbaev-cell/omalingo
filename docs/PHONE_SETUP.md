@@ -61,6 +61,7 @@ npx eas-cli build --platform android --profile preview
    `supabase secrets set AI_PROVIDER=anthropic ANTHROPIC_MODEL=claude-haiku-5-5 AI_PRICE_IN_PER_MTOK_MICROS=100000 AI_PRICE_OUT_PER_MTOK_MICROS=500000`,
    `supabase functions deploy ai-tutor`, затем дневной бюджет в `ai_config.global_daily_budget_micros` (например, 330000 = $0.33 в день ≈ $10 в месяц).
 4. Откат: `supabase secrets set AI_PROVIDER=mock` — снова тестовый режим.
+5. Omarito в уроке (D44) требует миграцию 000021 и новую версию функции: `supabase db push --remote`, затем `supabase functions deploy ai-tutor`.
 
 Проверено: типы вызова SDK (`@anthropic-ai/sdk` 1.23.0, `tsc --strict`), модульные тесты провайдера с подставным клиентом. Локальный запуск функции в этой среде разработки не загружает npm-пакет (сертификат прокси песочницы), поэтому загрузку функции проверяем развёртыванием на Mac.
 
@@ -85,6 +86,6 @@ npx eas-cli build --platform android --profile preview
 ```
 bash scripts/first-steps-test.sh
 ```
-Скрипт обновит код ветки `mvp/foundation`, применит миграции 000011–000020 (`supabase db push --remote`; в вопросе выбрать Yes — по умолчанию стоит No), загрузит 20 уроков черновиками,
+Скрипт обновит код ветки `mvp/foundation`, применит миграции 000011–000021 (`supabase db push --remote`; в вопросе выбрать Yes — по умолчанию стоит No), загрузит 20 уроков черновиками,
 аудио, 4 ролика и картинки в закрытое хранилище, опубликует все 20 уроков в курсе для тестировщиков и сделает ваш аккаунт тестировщиком.
 Пароль вводится скрыто. Затем перезапустите приложение (`pnpm --filter mobile start`), в нём: Профиль → Настройки → «Включить тестовый курс» → карта: все 20 уроков, у уроков с роликами — «🎬 Кино», после результата урока — «🎮 Мини-игра к уроку» (картинки в L04 и L12, звуки в L02 и L15), после уроков модуля — «📝 Тест модуля N». Свободные ответы тестов проверяются в админке: «Проверка тестов».

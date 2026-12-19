@@ -1,5 +1,6 @@
 import type { AiTutorResponse } from '@omalingo/domain';
 import { colors, radius, spacing } from '@omalingo/design-tokens';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -14,14 +15,26 @@ import { Screen } from '@/ui/Screen';
 
 interface Msg { role: 'user' | 'assistant'; content: string; testMode?: boolean }
 
-/** Basic text tutor (MVP: one mode "explain"). Conversation lives only on the device. */
+/**
+ * Text tutor. Opened from a lesson it is grounded in that lesson (D44: the server loads the lesson intro,
+ * the app only passes its id). Conversation lives only on the device.
+ */
 export default function Tutor() {
   const { t } = useTranslation();
   const home = useHome();
+  const params = useLocalSearchParams<{ lessonId?: string; lessonTitle?: string }>();
+  const fromParams = () => (params.lessonId ? { id: params.lessonId, title: params.lessonTitle ?? '' } : null);
+  const [topic, setTopic] = useState<{ id: string; title: string } | null>(fromParams);
+  const [seenLesson, setSeenLesson] = useState(params.lessonId);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Msg[]>([]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState<AiTutorResponse | null>(null);
+  if (params.lessonId !== seenLesson) {
+    // Opened from another lesson: a new conversation about it (state adjusted during render, no effect).
+    setSeenLesson(params.lessonId);
+    if (params.lessonId) { setTopic(fromParams()); setMessages([]); setStatus(null); }
+  }
 
   const send = async () => {
     const text = input.trim();
@@ -31,7 +44,10 @@ export default function Tutor() {
     const history = messages.slice(-6).map(({ role, content }) => ({ role, content }));
     setMessages((m) => [...m, { role: 'user', content: text }]);
     void api.track('ai_session_started');
-    const res = await api.askTutor({ message: text, language: home.data?.profile.active_language ?? 'en', mode: 'explain', history });
+    const language = home.data?.profile.active_language ?? 'en';
+    const res = await api.askTutor(topic
+      ? { message: text, language, mode: 'lesson', lesson_id: topic.id, history }
+      : { message: text, language, mode: 'explain', history });
     setStatus(res);
     if (res.status === 'ok' && res.reply) {
       setMessages((m) => [...m, { role: 'assistant', content: res.reply!, testMode: res.is_test_mode }]);
@@ -54,10 +70,21 @@ export default function Tutor() {
       <AppText color={colors.textMuted}>{t('tutor.subtitle')}</AppText>
       <Card><AppText variant="caption" color={colors.textMuted}>ⓘ {t('tutor.disclosure')} {t('tutor.privacy')}</AppText></Card>
 
-      {status?.status === 'unavailable' || status?.status === 'error' ? <AppText accessibilityRole="alert" color={colors.errorText}>{t('tutor.unavailable')}</AppText> : null}
+      {topic ? (
+        <Card>
+          <AppText variant="heading">📘 {t('tutor.topic', { title: topic.title })}</AppText>
+          <AppText variant="caption" color={colors.textMuted}>{t('tutor.topicNote')}</AppText>
+          <Button kind="ghost" title={t('tutor.clearTopic')} onPress={() => { setTopic(null); setMessages([]); setStatus(null); router.setParams({ lessonId: undefined, lessonTitle: undefined }); }} />
+        </Card>
+      ) : null}
+
+      {status?.reason === 'assessment_in_progress'
+        ? <AppText accessibilityRole="alert" color={colors.errorText}>{t('tutor.paused')}</AppText>
+        : status?.status === 'unavailable' || status?.status === 'error'
+          ? <AppText accessibilityRole="alert" color={colors.errorText}>{t('tutor.unavailable')}</AppText> : null}
       {status?.status === 'limited' ? <AppText accessibilityRole="alert" color={colors.errorText}>{t('tutor.limited', { used: status.used ?? 0, limit: status.limit ?? 0 })}</AppText> : null}
 
-      {messages.length === 0 ? <AppText color={colors.textMuted}>{t('tutor.empty')}</AppText> : null}
+      {messages.length === 0 ? <AppText color={colors.textMuted}>{topic ? t('tutor.emptyLesson') : t('tutor.empty')}</AppText> : null}
       {messages.map((m, i) => (
         <View key={i} style={{
           alignSelf: m.role === 'user' ? 'flex-end' : 'flex-start', maxWidth: '88%', padding: spacing.md, borderRadius: radius.lg,

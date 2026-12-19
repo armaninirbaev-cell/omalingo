@@ -315,6 +315,26 @@ async function main() {
       .eq('user_id', learnerId).eq('game_attempts.game_type', 'sound_hunter').order('round_index');
     assert(ga![0]!.evidence === 'text_fallback' && ga![1]!.evidence === null, 'the revealed round is recorded as a text answer by the server');
 
+    console.log('6c. Omarito about the lesson (lesson-grounded, test mode is labelled, no XP)');
+    const fnServed = await fetch(`${st.API_URL}/functions/v1/ai-tutor`, { method: 'OPTIONS' }).then((r) => r.ok).catch(() => false);
+    if (fnServed) {
+      await admin.from('ai_config').update({ enabled: true }).eq('id', true);
+      const xpBeforeAi = await xpCount();
+      await page.goto(`http://localhost:${PORT}/lesson/${lessonId}`);
+      await page.getByText('Перед уроком').waitFor();
+      await page.getByRole('button', { name: '🐆 Спросить Omarito об уроке' }).click();
+      await page.getByText('📘 Тема урока: My name').waitFor();
+      await page.getByLabel('Например: чем отличается Hi от Hello?').fill('Как сказать, как меня зовут?');
+      await page.getByRole('button', { name: 'Отправить' }).click();
+      await page.getByText(/my name is — меня зовут/).waitFor();
+      assert(await page.getByText('Тестовый режим: ответы сформированы шаблоном, а не настоящим ИИ.').isVisible(), 'test mode is labelled');
+      await shot(page, '51-fs-omarito-lesson');
+      assert((await xpCount()) === xpBeforeAi, 'Omarito gave no XP');
+      await admin.from('ai_config').update({ enabled: false }).eq('id', true);
+    } else {
+      console.log('  (skipped: ai-tutor function is not served)');
+    }
+
     console.log('7. Kazakh interface');
     await page.goto(`http://localhost:${PORT}/settings`);
     await page.getByRole('radio', { name: 'Қазақша' }).click();
