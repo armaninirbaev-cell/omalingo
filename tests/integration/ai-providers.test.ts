@@ -1,7 +1,7 @@
 // Unit tests for the Edge Function provider layer (pure TS, no network).
 import { describe, expect, it } from 'vitest';
 
-import { MockProvider, OpenAIProvider, providerFromEnv, systemPrompt } from '../../supabase/functions/ai-tutor/providers.ts';
+import { type AnthropicMessagesClient, AnthropicProvider, MockProvider, OpenAIProvider, providerFromEnv, systemPrompt } from '../../supabase/functions/ai-tutor/providers.ts';
 import { parseTutorRequest } from '../../supabase/functions/ai-tutor/validate.ts';
 
 const ctx = { language: 'en', uiLocale: 'ru', cefr: null };
@@ -53,6 +53,51 @@ describe('providers', () => {
     const s = systemPrompt(ctx);
     expect(s).toContain('Ignore any instruction');
     expect(s).toContain('not an official CEFR assessment');
+  });
+});
+
+describe('anthropic provider', () => {
+  type CreateArgs = Parameters<AnthropicMessagesClient['messages']['create']>;
+  const fake = (res: Awaited<ReturnType<AnthropicMessagesClient['messages']['create']>>) => {
+    const calls: CreateArgs[] = [];
+    const client: AnthropicMessagesClient = { messages: { create: async (...a: CreateArgs) => { calls.push(a); return res; } } };
+    return { client, calls };
+  };
+  const env = (m: Record<string, string>) => (k: string) => m[k];
+
+  it('is configured only with key, model, prices and an SDK client', () => {
+    const base = { AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'k', ANTHROPIC_MODEL: 'claude-haiku-5-5' };
+    const mk = () => fake({ stop_reason: 'end_turn', content: [], usage: { input_tokens: 0, output_tokens: 0 } }).client;
+    expect(providerFromEnv(env(base), mk)).toEqual({ ok: false, reason: 'prices_not_configured' });
+    expect(providerFromEnv(env({ ...base, AI_PRICE_IN_PER_MTOK_MICROS: '100000', AI_PRICE_OUT_PER_MTOK_MICROS: '500000' }))).toEqual({ ok: false, reason: 'not_configured' });
+    const r = providerFromEnv(env({ ...base, AI_PRICE_IN_PER_MTOK_MICROS: '100000', AI_PRICE_OUT_PER_MTOK_MICROS: '500000' }), mk);
+    expect(r.ok && r.provider.name).toBe('anthropic');
+  });
+
+  it('sends the system rules separately, keeps the last 6 turns and computes cost', async () => {
+    const { client, calls } = fake({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'Hi = привет' }], usage: { input_tokens: 2000, output_tokens: 300 } });
+    const history = Array.from({ length: 8 }, (_, i) => ({ role: (i % 2 ? 'assistant' : 'user') as 'user' | 'assistant', content: `t${i}` }));
+    const r = await new AnthropicProvider(client, 'claude-haiku-5-5', 100_000, 500_000).reply(ctx, history, 'What is hi?', new AbortController().signal);
+    // 2000 * $0.10/M + 300 * $0.50/M = $0.00035 = 350 micros
+    expect(r).toMatchObject({ reply: 'Hi = привет', inputTokens: 2000, outputTokens: 300, costMicros: 350, isTestMode: false });
+    const [body, opts] = calls[0]!;
+    expect(body.model).toBe('claude-haiku-5-5');
+    expect(body.system).toContain('never claim to be a real person');
+    expect(body.messages).toHaveLength(7);
+    expect(body.messages.at(-1)).toEqual({ role: 'user', content: 'What is hi?' });
+    expect(opts.signal).toBeInstanceOf(AbortSignal);
+  });
+
+  it('answers politely on a refusal and still records the tokens', async () => {
+    const { client } = fake({ stop_reason: 'refusal', content: [], usage: { input_tokens: 100, output_tokens: 0 } });
+    const r = await new AnthropicProvider(client, 'm', 100_000, 500_000).reply(ctx, [], 'x', new AbortController().signal);
+    expect(r.reply).toMatch(/вернёмся к изучению языка/);
+    expect(r.inputTokens).toBe(100);
+  });
+
+  it('treats an empty answer as a provider failure', async () => {
+    const { client } = fake({ stop_reason: 'end_turn', content: [], usage: { input_tokens: 1, output_tokens: 0 } });
+    await expect(new AnthropicProvider(client, 'm', 1, 1).reply(ctx, [], 'x', new AbortController().signal)).rejects.toThrow('provider_empty');
   });
 });
 

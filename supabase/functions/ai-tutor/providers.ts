@@ -90,20 +90,92 @@ export class OpenAIProvider implements TutorProvider {
   }
 }
 
+/**
+ * Minimal shape of the official Anthropic SDK client that this provider uses.
+ * index.ts passes a real `new Anthropic({ apiKey })` (npm:@anthropic-ai/sdk); tests pass a fake.
+ * Kept structural so this file stays importable from Node tests without the Deno `npm:` specifier.
+ */
+export interface AnthropicMessagesClient {
+  messages: {
+    create(
+      body: {
+        model: string;
+        max_tokens: number;
+        system: string;
+        thinking: { type: 'disabled' };
+        output_config: { effort: 'low' };
+        messages: Array<{ role: 'user' | 'assistant'; content: string }>;
+      },
+      options: { signal: AbortSignal },
+    ): Promise<{
+      stop_reason: string | null;
+      content: Array<{ type: string; text?: string }>;
+      usage: { input_tokens: number; output_tokens: number };
+    }>;
+  };
+}
+
+/** Anthropic Claude provider (recommended model: claude-haiku-5-5). Prices must be configured explicitly. */
+export class AnthropicProvider implements TutorProvider {
+  readonly name = 'anthropic';
+  constructor(
+    private client: AnthropicMessagesClient,
+    private model: string,
+    private priceInPerMTokMicros: number,
+    private priceOutPerMTokMicros: number,
+  ) {}
+
+  async reply(ctx: TutorContext, history: ChatTurn[], message: string, signal: AbortSignal): Promise<ProviderResult> {
+    const res = await this.client.messages.create({
+      model: this.model,
+      max_tokens: 400,
+      system: systemPrompt(ctx),
+      // Short tutoring answers: no extended reasoning (cheaper, faster); allowed on Haiku 5.5 at effort high or below.
+      thinking: { type: 'disabled' },
+      output_config: { effort: 'low' },
+      messages: [...history.slice(-6), { role: 'user', content: message }],
+    }, { signal });
+    const inTok = res.usage.input_tokens;
+    const outTok = res.usage.output_tokens;
+    const costMicros = Math.ceil((inTok * this.priceInPerMTokMicros + outTok * this.priceOutPerMTokMicros) / 1_000_000);
+    if (res.stop_reason === 'refusal') {
+      // Haiku has no server-side fallback: answer politely instead of failing; tokens are still billed and recorded.
+      const reply = ctx.uiLocale.startsWith('ru')
+        ? 'С этим я помочь не могу. Давайте вернёмся к изучению языка: спросите про слово, фразу или правило.'
+        : "I can't help with that. Let's get back to learning: ask me about a word, phrase or rule.";
+      return { reply, inputTokens: inTok, outputTokens: outTok, costMicros, isTestMode: false };
+    }
+    const reply = res.content.filter((b) => b.type === 'text').map((b) => b.text ?? '').join('').trim();
+    if (!reply) throw new Error('provider_empty');
+    return { reply, inputTokens: inTok, outputTokens: outTok, costMicros, isTestMode: false };
+  }
+}
+
 export type ProviderConfig =
   | { ok: true; provider: TutorProvider }
   | { ok: false; reason: 'not_configured' | 'prices_not_configured' };
 
-export function providerFromEnv(get: (k: string) => string | undefined): ProviderConfig {
+export function providerFromEnv(
+  get: (k: string) => string | undefined,
+  makeAnthropic?: (apiKey: string) => AnthropicMessagesClient,
+): ProviderConfig {
   const kind = get('AI_PROVIDER');
   if (kind === 'mock') return { ok: true, provider: new MockProvider() };
+  const pin = Number(get('AI_PRICE_IN_PER_MTOK_MICROS') ?? 'NaN');
+  const pout = Number(get('AI_PRICE_OUT_PER_MTOK_MICROS') ?? 'NaN');
+  const pricesOk = Number.isFinite(pin) && Number.isFinite(pout) && pin > 0 && pout > 0;
+  if (kind === 'anthropic') {
+    const key = get('ANTHROPIC_API_KEY');
+    const model = get('ANTHROPIC_MODEL');
+    if (!key || !model || !makeAnthropic) return { ok: false, reason: 'not_configured' };
+    if (!pricesOk) return { ok: false, reason: 'prices_not_configured' };
+    return { ok: true, provider: new AnthropicProvider(makeAnthropic(key), model, pin, pout) };
+  }
   if (kind === 'openai') {
     const key = get('OPENAI_API_KEY');
     const model = get('OPENAI_MODEL');
-    const pin = Number(get('AI_PRICE_IN_PER_MTOK_MICROS') ?? 'NaN');
-    const pout = Number(get('AI_PRICE_OUT_PER_MTOK_MICROS') ?? 'NaN');
     if (!key || !model) return { ok: false, reason: 'not_configured' };
-    if (!Number.isFinite(pin) || !Number.isFinite(pout) || pin <= 0 || pout <= 0) return { ok: false, reason: 'prices_not_configured' };
+    if (!pricesOk) return { ok: false, reason: 'prices_not_configured' };
     return { ok: true, provider: new OpenAIProvider(key, model, pin, pout) };
   }
   return { ok: false, reason: 'not_configured' };

@@ -51,3 +51,15 @@ npx eas-cli build --platform android --profile preview
 
 ## Админ-панель
 Локально: `pnpm --filter admin dev` с `NEXT_PUBLIC_SUPABASE_*` из того же проекта. Первую роль owner выдаёт владелец (см. DATABASE_SCHEMA.md → «Как выдать первую роль владельца»). Публичный хостинг админки — только после согласования.
+
+## Как подключить настоящий ИИ для Omarito (Claude Haiku, D33)
+Всё платное — только с согласия владельца. Ключ никогда не отправляется в чат и не хранится в репозитории или приложении.
+1. Владелец создаёт аккаунт в Claude Console (platform.claude.com — это отдельный аккаунт от claude.ai), пополняет баланс и ставит **месячный лимит расходов** (например, $10).
+2. Создаёт API-ключ и сам вводит его на Mac (ввод скрыт, ключ не попадает в историю):
+   `cd ~/omalingo && read -s KEY && ~/.local/bin/supabase secrets set ANTHROPIC_API_KEY="$KEY" && unset KEY`
+3. Остальное настраивается без ключа:
+   `supabase secrets set AI_PROVIDER=anthropic ANTHROPIC_MODEL=claude-haiku-5-5 AI_PRICE_IN_PER_MTOK_MICROS=100000 AI_PRICE_OUT_PER_MTOK_MICROS=500000`,
+   `supabase functions deploy ai-tutor`, затем дневной бюджет в `ai_config.global_daily_budget_micros` (например, 330000 = $0.33 в день ≈ $10 в месяц).
+4. Откат: `supabase secrets set AI_PROVIDER=mock` — снова тестовый режим.
+
+Проверено: типы вызова SDK (`@anthropic-ai/sdk` 1.23.0, `tsc --strict`), модульные тесты провайдера с подставным клиентом. Локальный запуск функции в этой среде разработки не загружает npm-пакет (сертификат прокси песочницы), поэтому загрузку функции проверяем развёртыванием на Mac.

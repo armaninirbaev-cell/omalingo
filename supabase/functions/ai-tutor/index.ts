@@ -2,7 +2,9 @@
 // Flow: verify JWT → validate input → reserve quota (server-side limits + budget kill switch)
 //       → call provider with timeout → record usage → reply. Conversation text is NOT stored.
 // Dependency-free on purpose (plain fetch to Supabase Auth/REST) to keep cold starts small.
-import { providerFromEnv } from './providers.ts';
+import Anthropic from 'npm:@anthropic-ai/sdk@1.23.0';
+
+import { type AnthropicMessagesClient, providerFromEnv } from './providers.ts';
 import { parseTutorRequest } from './validate.ts';
 
 const cors = {
@@ -41,7 +43,8 @@ Deno.serve(async (req) => {
   const { message, language, history } = parsed.value;
 
   // 3. Provider must be configured; otherwise be honest.
-  const cfg = providerFromEnv((k) => Deno.env.get(k));
+  const cfg = providerFromEnv((k) => Deno.env.get(k),
+    (apiKey) => new Anthropic({ apiKey, maxRetries: 1 }) satisfies AnthropicMessagesClient);
   if (!cfg.ok) return json(200, { status: 'unavailable', is_test_mode: false, reason: cfg.reason });
 
   // 4. Reserve quota on the server (per-user daily limit, input size, global budget, kill switch).
