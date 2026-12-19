@@ -1,4 +1,4 @@
-import { CEFR_LEVELS, EXERCISE_TYPES, SKILLS, SUPPORTED_EXERCISE_TYPES } from '@omalingo/domain';
+import { CEFR_LEVELS, EXERCISE_TYPES, SKILLS, AUTHORING_EXERCISE_TYPES } from '@omalingo/domain';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
@@ -109,7 +109,7 @@ function ExerciseForm({ lessonId, versionId, exerciseId, editable, title, value 
         {exerciseId ? <input type="hidden" name="exercise_id" value={exerciseId} /> : null}
         <fieldset disabled={!editable} style={{ border: 0, padding: 0, display: 'grid', gap: 10 }}>
           <div className="grid2">
-            <label>Тип<select name="type" defaultValue={value.type}>{EXERCISE_TYPES.map((t) => <option key={t} value={t} disabled={!SUPPORTED_EXERCISE_TYPES.includes(t)}>{t}{SUPPORTED_EXERCISE_TYPES.includes(t) ? '' : ' (недоступно)'}</option>)}</select></label>
+            <label>Тип<select name="type" defaultValue={value.type}>{EXERCISE_TYPES.map((t) => <option key={t} value={t} disabled={!AUTHORING_EXERCISE_TYPES.includes(t)}>{t}{AUTHORING_EXERCISE_TYPES.includes(t) ? '' : ' (недоступно)'}</option>)}</select></label>
             <label>Навык<select name="skill" defaultValue={value.skill}>{SKILLS.map((s) => <option key={s}>{s}</option>)}</select></label>
           </div>
           <label>Вопрос / инструкция<input name="question" defaultValue={value.question} required maxLength={300} /></label>

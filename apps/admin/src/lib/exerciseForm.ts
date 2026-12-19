@@ -1,4 +1,4 @@
-import { EXERCISE_TYPES, type ExerciseType, normalizeAnswer, promptSchemaByType, SKILLS, type Skill, SUPPORTED_EXERCISE_TYPES } from '@omalingo/domain';
+import { EXERCISE_TYPES, type ExerciseType, normalizeAnswer, promptSchemaByType, SKILLS, type Skill, AUTHORING_EXERCISE_TYPES } from '@omalingo/domain';
 
 export interface ExerciseFormInput {
   type: string;
@@ -28,7 +28,7 @@ export function buildExercise(f: ExerciseFormInput): { ok: true; value: BuiltExe
   if (!(EXERCISE_TYPES as readonly string[]).includes(f.type)) errors.push('Unknown exercise type');
   if (!(SKILLS as readonly string[]).includes(f.skill)) errors.push('Unknown skill');
   const type = f.type as ExerciseType;
-  if (!SUPPORTED_EXERCISE_TYPES.includes(type)) errors.push(`Type "${f.type}" is not supported`);
+  if (!AUTHORING_EXERCISE_TYPES.includes(type)) errors.push(`Type "${f.type}" is not supported`);
   const accepted = lines(f.answers);
   if (accepted.length === 0) errors.push('At least one accepted answer is required');
 

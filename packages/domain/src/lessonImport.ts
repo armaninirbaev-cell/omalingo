@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-import { SKILLS, SUPPORTED_EXERCISE_TYPES, type ExerciseType } from './constants';
+import { SKILLS, AUTHORING_EXERCISE_TYPES, type ExerciseType } from './constants';
 import { normalizeAnswer } from './rules';
 import { promptSchemaByType } from './schemas';
 
@@ -15,7 +15,7 @@ export type LessonSource = (typeof LESSON_SOURCES)[number];
 export const MAX_IMPORT_LESSONS = 50;
 
 const importExercise = z.strictObject({
-  type: z.enum(SUPPORTED_EXERCISE_TYPES as [ExerciseType, ...ExerciseType[]]),
+  type: z.enum(AUTHORING_EXERCISE_TYPES as [ExerciseType, ...ExerciseType[]]),
   skill: z.enum(SKILLS),
   prompt: z.record(z.string(), z.unknown()),
   answers: z.array(z.string().trim().min(1).max(300)).min(1).max(10),

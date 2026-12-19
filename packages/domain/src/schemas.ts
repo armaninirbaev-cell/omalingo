@@ -27,7 +27,29 @@ export const speakingPrompt = z.object({
   speech_lang: z.string().min(2).max(10),
 });
 
+// FIRST STEPS learner DTOs (private.exercise_dto): localized instruction + type-specific fields, never answers.
+const localized = z.object({ ru: z.string(), kk: z.string() }).partial().refine((o) => !!(o.ru || o.kk), 'ru or kk required');
+const fsText = z.union([z.string().min(1), localized]);
+const fsItem = z.object({ id: z.string().min(1).max(16), text: fsText });
+export const singleChoiceDto = z.object({ instruction: localized, options: z.array(fsItem).min(2).max(8) });
+export const fillGapDto = singleChoiceDto.extend({ sentence: fsText });
+export const matchDto = z.object({ instruction: localized, left: z.array(fsItem).min(2).max(8), right: z.array(fsItem).min(2).max(8) });
+export const trueFalseDto = z.object({ instruction: localized, statement: fsText });
+export const tokensDto = z.object({ instruction: localized, tokens: z.array(fsItem).min(2).max(20) });
+export const writingDto = z.object({ instruction: localized, max_chars: z.number().int().positive().max(1000).optional() });
+export const openSpeakingDto = z.object({ instruction: localized, max_seconds: z.number().int().positive().max(120).optional(), text_fallback: z.boolean().optional() });
+export type LocalizedText = z.infer<typeof localized>;
+
 export const promptSchemaByType = {
+  single_choice: singleChoiceDto,
+  fill_gap: fillGapDto,
+  match: matchDto,
+  true_false: trueFalseDto,
+  order: tokensDto,
+  word_builder: tokensDto,
+  writing: writingDto,
+  dictation: writingDto,
+  picture_choice: singleChoiceDto,
   multiple_choice: multipleChoicePrompt,
   listening_choice: listeningChoicePrompt,
   text_input: textInputPrompt,
