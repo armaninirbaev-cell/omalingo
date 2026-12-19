@@ -2,7 +2,7 @@ import { type CompleteLessonResponse, type LessonContent, type LessonStyle, newC
 import { colors, spacing } from '@omalingo/design-tokens';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -10,6 +10,8 @@ import { PracticePlayer } from '@/features/lesson/PracticePlayer';
 import { api } from '@/lib/api';
 import { styleLine } from '@/lib/localized';
 import { invalidateProgress } from '@/lib/queries';
+import { playSfx } from '@/lib/sfx';
+import { Motion } from '@/ui/motion/Motion';
 import { LessonIntro } from '@/features/lesson/LessonIntro';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
@@ -83,6 +85,8 @@ function LessonResult({ result: r, onRestart, content, style, lessonId }: {
   const evolved = r.stage !== r.stage_before;
   const completeLine = content ? styleLine(content.styles, style, 'complete', i18n.language) : null;
   const hasGame = (content?.game_ids?.length ?? 0) > 0;
+  // One sound per result screen (the screen mounts once per completed attempt), only when passed.
+  useEffect(() => { if (r.passed) playSfx('SFX-COMPLETE'); }, [r.passed]);
   return (
     <Screen
       footer={
@@ -100,9 +104,13 @@ function LessonResult({ result: r, onRestart, content, style, lessonId }: {
         </View>
       }>
       <View style={{ alignItems: 'center', gap: spacing.lg, marginTop: spacing.xl }}>
-        <AppText variant="display" accessibilityRole="header" style={{ textAlign: 'center' }}>
-          {r.passed ? t('lesson.resultPassed') : t('lesson.resultFailed')}
-        </AppText>
+        {r.passed ? (
+          <Motion id="ANIM-COMPLETE" eventKey={lessonId}>
+            <AppText variant="display" accessibilityRole="header" style={{ textAlign: 'center' }}>{t('lesson.resultPassed')}</AppText>
+          </Motion>
+        ) : (
+          <AppText variant="display" accessibilityRole="header" style={{ textAlign: 'center' }}>{t('lesson.resultFailed')}</AppText>
+        )}
         <AppText variant="heading">{t('lesson.score', { correct: r.correct, total: r.total })}</AppText>
         {!r.passed ? (
           <AppText color={colors.textMuted} style={{ textAlign: 'center' }}>{t(content ? 'fs.resultFailedBody' : 'lesson.resultFailedBody')}</AppText>
@@ -123,17 +131,22 @@ function LessonResult({ result: r, onRestart, content, style, lessonId }: {
       {r.passed ? (
         <Card>
           <AppText variant="label" color={colors.textMuted}>{r.first_completion ? t('lesson.rewardFirst') : t('lesson.rewardRepeat')}</AppText>
-          <AppText variant="title" color={colors.xp}>+{r.xp_awarded} XP</AppText>
+          {/* The amount is the server's confirmed award; the animation only highlights it. */}
+          <Motion id="ANIM-XP" eventKey={lessonId} style={{ alignSelf: 'flex-start' }}>
+            <AppText variant="title" color={colors.xp}>+{r.xp_awarded} XP</AppText>
+          </Motion>
           {r.coins_awarded > 0 ? <AppText variant="title" color={colors.lingo}>+{r.coins_awarded} Lingo</AppText> : null}
           {r.streak_extended ? <AppText color={colors.streak}>🔥 {t('lesson.streakExtended', { count: r.streak })}</AppText> : null}
         </Card>
       ) : null}
       {r.correct < r.total ? <AppText color={colors.textMuted}>{t('review.addedNote')}</AppText> : null}
       {evolved ? (
-        <Card style={{ alignItems: 'center', borderColor: colors.accent }}>
-          <Leopard stage={r.stage} name="" size="sm" />
-          <AppText variant="heading" accessibilityRole="alert">{t('lesson.evolved', { stage: `${r.stage} · ${t(`stages.${r.stage}`)}` })}</AppText>
-        </Card>
+        <Motion id="ANIM-ACHIEVEMENT" eventKey={r.stage}>
+          <Card style={{ alignItems: 'center', borderColor: colors.accent }}>
+            <Leopard stage={r.stage} name="" size="sm" />
+            <AppText variant="heading" accessibilityRole="alert">{t('lesson.evolved', { stage: `${r.stage} · ${t(`stages.${r.stage}`)}` })}</AppText>
+          </Card>
+        </Motion>
       ) : null}
     </Screen>
   );

@@ -3,12 +3,14 @@ import { colors, spacing } from '@omalingo/design-tokens';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Switch, View } from 'react-native';
 
 import { UI_LOCALES } from '@/i18n';
 import { api } from '@/lib/api';
 import { deviceTimeZone } from '@/lib/device';
+import { setFeedbackPrefs, useFeedbackPrefs } from '@/lib/feedbackPrefs';
 import { invalidateProgress, useHome, useJourney } from '@/lib/queries';
+import { releaseSfx } from '@/lib/sfx';
 import { signOutByUser } from '@/lib/session';
 import { hasVoiceConsent, setVoiceConsent } from '@/lib/speechRecognition';
 import { useAuth } from '@/providers/AuthProvider';
@@ -83,6 +85,7 @@ export default function Settings() {
       </Card>
 
       <LessonStyleCard userId={uid} />
+      <MotionSoundCard />
       <TesterCard />
 
       <Card>
@@ -206,5 +209,33 @@ function TesterCard() {
       {done ? <AppText color={colors.success} accessibilityRole="alert">✓ {t('settings.testCourseSwitched')}</AppText> : null}
       <InlineError error={error} />
     </Card>
+  );
+}
+
+/** Animations and interface sounds (D45). Stored on this device; system "Reduce motion" is always respected. */
+function MotionSoundCard() {
+  const { t } = useTranslation();
+  const prefs = useFeedbackPrefs();
+  return (
+    <Card>
+      <AppText variant="heading">{t('settings.motionTitle')}</AppText>
+      <ToggleRow label={t('settings.animations')} note={t('settings.animationsNote')} value={prefs.animations}
+        onChange={(v) => { void setFeedbackPrefs({ animations: v }); }} />
+      <ToggleRow label={t('settings.sounds')} note={t('settings.soundsNote')} value={prefs.sounds}
+        onChange={(v) => { if (!v) releaseSfx(); void setFeedbackPrefs({ sounds: v }); }} />
+    </Card>
+  );
+}
+
+function ToggleRow({ label, note, value, onChange }: { label: string; note: string; value: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 48 }}>
+        <AppText style={{ flex: 1 }}>{label}</AppText>
+        <Switch value={value} onValueChange={onChange} accessibilityLabel={label}
+          trackColor={{ false: colors.surfaceHigh, true: colors.accent }} thumbColor={colors.text} />
+      </View>
+      <AppText variant="caption" color={colors.textMuted}>{note}</AppText>
+    </View>
   );
 }

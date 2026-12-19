@@ -6,8 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { api } from '@/lib/api';
+import { playSfx } from '@/lib/sfx';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
+import { Motion } from '@/ui/motion/Motion';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { Screen } from '@/ui/Screen';
 import { InlineError } from '@/ui/StatusView';
@@ -44,7 +46,10 @@ export function PracticePlayer<R>({ title, intro, exercises, submit, complete, o
     const ex = exercises[state.index]!;
     inFlight.current = true; setBusy(true); setError(null);
     try {
-      dispatch({ type: 'answered', feedback: await submit(ex.id, answer) });
+      const feedback = await submit(ex.id, answer);
+      dispatch({ type: 'answered', feedback });
+      // The sound follows the server's verdict; it is a decoration, never the source of the result.
+      playSfx(feedback.is_correct ? 'SFX-CORRECT' : 'SFX-RETRY');
     } catch (e) {
       setError(e);
       void api.track('lesson_error', { stage: 'submit' });
@@ -99,9 +104,11 @@ export function PracticePlayer<R>({ title, intro, exercises, submit, complete, o
     <Screen
       footer={fb ? (
         <View style={{ gap: spacing.sm }} accessibilityLiveRegion="assertive">
-          <AppText variant="heading" color={fb.is_correct ? colors.success : colors.errorText} accessibilityRole="alert">
-            {fb.is_correct ? `✓ ${t('lesson.correct')}` : `✕ ${t('lesson.incorrect')}`}
-          </AppText>
+          <Motion id={fb.is_correct ? 'ANIM-CORRECT' : 'ANIM-RETRY'} eventKey={ex.id} style={{ alignSelf: 'flex-start', padding: spacing.xs }}>
+            <AppText variant="heading" color={fb.is_correct ? colors.success : colors.errorText} accessibilityRole="alert">
+              {fb.is_correct ? `✓ ${t('lesson.correct')}` : `✕ ${t('lesson.incorrect')}`}
+            </AppText>
+          </Motion>
           {(fb.is_correct ? feedbackLines?.correct : feedbackLines?.retry) ? (
             <AppText>{fb.is_correct ? feedbackLines?.correct : feedbackLines?.retry}</AppText>
           ) : null}

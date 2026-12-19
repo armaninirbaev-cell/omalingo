@@ -2,7 +2,6 @@ import { flattenLessons, missionClaimable } from '@omalingo/domain';
 import { colors, worldColors } from '@omalingo/design-tokens';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
 
 import { useHome, useJourney, useReviewSummary } from '@/lib/queries';
 import { AppText } from '@/ui/AppText';
@@ -10,6 +9,7 @@ import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { CurrencyBar } from '@/ui/CurrencyBar';
 import { Leopard } from '@/ui/Leopard';
+import { Motion } from '@/ui/motion/Motion';
 import { ProgressBar } from '@/ui/ProgressBar';
 import { Screen } from '@/ui/Screen';
 import { ErrorView, LoadingView } from '@/ui/StatusView';
@@ -41,9 +41,9 @@ export default function Home() {
         {h.streak.done_today ? `✓ ${t('home.streakDoneToday')}` : t('home.streakNotYet')}
       </AppText>
 
-      <View style={{ alignItems: 'center' }}>
+      <Motion id="ANIM-ENTER" eventKey={h.avatar.stage} style={{ alignItems: 'center' }}>
         <Leopard stage={h.avatar.stage} name={h.avatar.name} />
-      </View>
+      </Motion>
 
       {next ? (
         <Card style={{ borderColor: worldColors[next.world] }}>
