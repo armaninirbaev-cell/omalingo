@@ -254,6 +254,15 @@ async function main() {
     await ctx.close();
     execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "delete from public.assessment_attempts where assessment_external_id = 'TEST-E2E-MODULE-01'; delete from private.assessments where external_id = 'TEST-E2E-MODULE-01';"`);
     console.log('9. Admin prepares the FIRST STEPS tester course with one button (no terminal)');
+    // Local stack only: detach FIRST STEPS rows left by integration tests (e.g. a rolled-back L09) so the course starts clean.
+    execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "
+      delete from public.assessment_attempts where assessment_external_id like 'TEST-PREA1-%';
+      delete from private.assessments where external_id like 'TEST-PREA1-%';
+      delete from private.content_bundles where lesson_external_id like 'EN-PREA1-%';
+      update public.exercises set external_id = null where external_id like 'EN-PREA1-%';
+      update public.lessons set external_id = null where external_id like 'EN-PREA1-%';
+      update public.levels set external_id = null where external_id like 'EN-PREA1-%';
+      update public.courses set external_id = null, status = 'archived' where external_id = 'EN-PREA1-FIRST-STEPS';"`);
     const adminEmail = await staff('fs-admin', 'admin');
     ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
     page = await ctx.newPage();
@@ -263,7 +272,7 @@ async function main() {
     await page.getByRole('button', { name: 'Подготовить тестовый курс' }).click();
     await page.locator('p.ok, p.error').first().waitFor({ timeout: 240_000 });
     assert(await page.locator('p.ok').count(), `setup finished (${await page.locator('p.ok, p.error').first().innerText()})`);
-    assert(await page.getByRole('row', { name: /Опубликовано для тестировщиков.*EN-PREA1-M02-L09, EN-PREA1-M02-L10/ }).count(), 'L09 and L10 published for testers');
+    assert(await page.getByRole('row', { name: /Опубликовано для тестировщиков.*20 из 20/ }).count(), 'all 20 lessons published for testers');
     assert(await page.getByRole('row', { name: /Вы тестировщик.*да/ }).count(), 'the admin is now a tester');
     await page.screenshot({ path: `${SHOTS}/29-admin-first-steps.png`, fullPage: true });
     await ctx.close();

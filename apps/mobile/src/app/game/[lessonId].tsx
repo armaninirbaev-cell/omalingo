@@ -35,6 +35,7 @@ export default function GameScreen() {
       key={data.attempt_id} data={data}
       submit={(round, answer) => api.submitGameRound(data.attempt_id, round, answer)}
       complete={() => api.completeGame(data.attempt_id)}
+      reveal={(round) => api.revealGameText(data.attempt_id, round).then((r) => r.text)}
       onAgain={() => setClientKey(newClientKey())}
     />
   );

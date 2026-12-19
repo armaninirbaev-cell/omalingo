@@ -2,7 +2,7 @@
  * CLI for the FIRST STEPS tester course on a DEV Supabase project (see setup.ts; the admin page does the same).
  * Run on the owner's computer; credentials come from the environment, the password is typed hidden (scripts/first-steps-test.sh).
  *   OMALINGO_SUPABASE_URL=… OMALINGO_SUPABASE_ANON_KEY=… OMALINGO_STAFF_EMAIL=… OMALINGO_STAFF_PASSWORD=… \
- *   pnpm content:test-setup -- --lesson EN-PREA1-M02-L09,EN-PREA1-M02-L10 --tester you@example.com
+ *   pnpm content:test-setup -- [--lesson EN-PREA1-M02-L09,EN-PREA1-M02-L10] --tester you@example.com   (default: all 20)
  */
 import { createClient } from '@supabase/supabase-js';
 

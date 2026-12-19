@@ -23,11 +23,13 @@ interface Props {
   data: StartGameResponse;
   submit: (round: number, answer: GameAnswer) => Promise<SubmitGameRoundResponse>;
   complete: () => Promise<CompleteGameResponse>;
+  /** Sound Hunter text fallback for a round; the server records it. */
+  reveal?: (round: number) => Promise<string>;
   onAgain: () => void;
 }
 
 /** Server-graded 2D mini-game: no engine, no timer unless the game requires one, works without sound. */
-export function GamePlayer({ data, submit, complete, onAgain }: Props) {
+export function GamePlayer({ data, submit, complete, reveal, onAgain }: Props) {
   const { t, i18n } = useTranslation();
   const { game } = data;
   const rounds = game.rounds;
@@ -115,14 +117,15 @@ export function GamePlayer({ data, submit, complete, onAgain }: Props) {
         </View>
       ) : undefined}>
       {header}
-      <RoundView key={index} type={game.type} round={round} locked={!!feedback} submitting={busy} onAnswer={(a) => { void onAnswer(a); }} />
+      <RoundView key={index} type={game.type} round={round}
+        reveal={reveal ? () => reveal(index) : undefined} locked={!!feedback} submitting={busy} onAnswer={(a) => { void onAnswer(a); }} />
       <InlineError error={error} />
     </Screen>
   );
 }
 
-function RoundView({ type, round, locked, submitting, onAnswer }: {
-  type: StartGameResponse['game']['type']; round: GameRound; locked: boolean; submitting: boolean; onAnswer: (a: GameAnswer) => void;
+function RoundView({ type, round, reveal, locked, submitting, onAnswer }: {
+  type: StartGameResponse['game']['type']; round: GameRound; reveal?: () => Promise<string>; locked: boolean; submitting: boolean; onAnswer: (a: GameAnswer) => void;
 }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
@@ -137,11 +140,11 @@ function RoundView({ type, round, locked, submitting, onAnswer }: {
     case 'quick_quiz':
       return <SingleChoice {...common} instruction={pick(round.prompt as Loc, lang)} options={(round.options ?? []) as Item[]} onSubmit={adapt} />;
     case 'sound_hunter':
-      return <SingleChoice {...common} audio={<AudioPanel media={round.media ?? []} revealed={false} />}
-        instruction={t('fs.play')} options={(round.options ?? []) as Item[]} onSubmit={adapt} />;
+      return <SingleChoice {...common} audio={<AudioPanel media={round.media ?? []} revealed={false} reveal={reveal} />}
+        instruction={t('games.listenHint')} options={(round.options ?? []) as Item[]} onSubmit={adapt} />;
     case 'guess_the_picture':
       return <SingleChoice {...common} audio={<RoundImage path={round.media?.[0]?.path} />}
-        instruction={t('games.names.guess_the_picture')} options={(round.options ?? []) as Item[]} onSubmit={adapt} />;
+        instruction={t('games.pictureHint')} options={(round.options ?? []) as Item[]} onSubmit={adapt} />;
     case 'true_false':
       return <TrueFalse {...common} instruction={t('fs.statement')} statement={pick(round.statement as Loc, lang)} onSubmit={adapt} />;
     case 'word_puzzle': case 'sentence_puzzle':

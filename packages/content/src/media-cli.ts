@@ -8,7 +8,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 
-import { loadAudioRecords, loadCinemaRecords, uploadMedia, verifyMediaFiles } from './media.ts';
+import { loadAudioRecords, loadCinemaRecords, loadImageRecords, uploadMedia, verifyMediaFiles } from './media.ts';
 
 const apply = process.argv.includes('--apply');
 const li = process.argv.indexOf('--lesson');
@@ -19,7 +19,7 @@ const env = (k: string) => {
   return v;
 };
 
-const records = [...loadAudioRecords(lessons), ...loadCinemaRecords(lessons)];
+const records = [...loadAudioRecords(lessons), ...loadCinemaRecords(lessons), ...loadImageRecords(lessons)];
 const bad = verifyMediaFiles(records);
 if (bad.length) { console.error(`✗ missing or changed files: ${bad.join(', ')}`); process.exit(1); }
 console.log(`✓ ${records.length} media files match the manifests (synthetic draft voices, not Omarito)`);

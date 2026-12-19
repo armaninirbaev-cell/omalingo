@@ -7,7 +7,7 @@
  *
  * Requirements as for mobile-web.e2e.ts (WEB_DIR export with local EXPO_PUBLIC_* values, CHROME_PATH).
  */
-import { loadAssessments, loadAudioRecords, loadCinemaRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
+import { loadAssessments, loadAudioRecords, loadCinemaRecords, loadImageRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
 import { createClient } from '@supabase/supabase-js';
 import { execSync, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -34,6 +34,10 @@ type Bundle = { lesson: { id: string; exercise_ids: string[] }; exercises: Ex[];
 const all = loadLessonBundles() as Bundle[];
 const bundle = all.find((b) => b.lesson.id === LESSON)!;
 const L10 = all.find((b) => b.lesson.id === 'EN-PREA1-M02-L10')!;
+// Games with media (D43): Sound Hunter (L02, audio) and Guess the Picture (L04, pictures).
+type GameDef = { id: string; type: string; rounds: Array<{ options: Array<{ id: string; text: string }>; correct_option_id: string }> };
+const L02 = all.find((b) => b.lesson.id === 'EN-PREA1-M01-L02')! as Bundle & { games: GameDef[] };
+const L04 = all.find((b) => b.lesson.id === 'EN-PREA1-M01-L04')! as Bundle & { games: GameDef[] };
 const M02_TEST = loadAssessments().find((t) => t.id === 'TEST-PREA1-MODULE-02')!;
 const ordered = bundle.lesson.exercise_ids.map((id) => bundle.exercises.find((e) => e.id === id)!);
 const ru = (t: unknown) => (typeof t === 'string' ? t : (t as { ru: string }).ru);
@@ -59,7 +63,8 @@ async function setupContent() {
     return r.data;
   };
   let lessonId = '';
-  for (const b of [bundle, L10]) {
+  const ids: Record<string, string> = {};
+  for (const b of [bundle, L10, L02, L04]) {
     await rpc('import_canonical_lesson', { p_bundle: b, p_dry_run: false });
     const { data: les } = await admin.from('lessons').select('id, level_id, levels(course_id)').eq('external_id', b.lesson.id).single();
     const { data: draft } = await admin.from('lesson_versions').select('id').eq('lesson_id', les!.id).eq('status', 'draft').maybeSingle();
@@ -73,8 +78,10 @@ async function setupContent() {
     const { data: co } = await admin.from('courses').select('status').eq('id', courseId).single();
     if (co!.status !== 'published') await rpc('set_course_status', { p_course_id: courseId, p_status: 'published' });
     if (b === bundle) lessonId = les!.id;
+    ids[b.lesson.id] = les!.id;
   }
-  await uploadMedia(staff, [...loadAudioRecords([LESSON]), ...loadCinemaRecords(['EN-PREA1-M02-L10'])]);
+  await uploadMedia(staff, [...loadAudioRecords([LESSON, L02.lesson.id]), ...loadCinemaRecords(['EN-PREA1-M02-L10']),
+    ...loadImageRecords([L04.lesson.id])]);
   // Module 2 test (its module is on the map); other module tests need their modules imported first.
   await rpc('import_assessment', { p_test: M02_TEST, p_dry_run: false });
 
@@ -85,7 +92,7 @@ async function setupContent() {
   const r = await learner.rpc('complete_onboarding', { p_language: 'en', p_display_name: 'Арман', p_avatar_name: 'Снежок', p_timezone: 'Asia/Almaty', p_ui_locale: 'ru' });
   if (r.error) throw new Error(r.error.message);
   await rpc('set_tester', { p_email: learnerEmail, p_enabled: true });
-  return { learnerEmail, learnerId: lu.user!.id, lessonId };
+  return { learnerEmail, learnerId: lu.user!.id, lessonId, ids };
 }
 
 async function answer(page: Page, ex: Ex, n: number) {
@@ -133,7 +140,7 @@ async function answer(page: Page, ex: Ex, n: number) {
 
 async function main() {
   mkdirSync(SHOTS, { recursive: true });
-  const { learnerEmail, learnerId, lessonId } = await setupContent();
+  const { learnerEmail, learnerId, lessonId, ids } = await setupContent();
   const server = spawn('npx', ['serve', '-s', WEB_DIR, '-l', String(PORT), '--no-port-switching'], { stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 2500));
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
@@ -271,6 +278,42 @@ async function main() {
     assert((await xpCount()) === xpBefore, 'the test gave no XP');
     await page.getByRole('button', { name: 'Готово' }).click();
     await page.getByRole('button', { name: /📝 Тест модуля 2.*Пройден/ }).waitFor();
+
+    console.log('6b. Games with pictures and sounds');
+    const playGame = async (g: GameDef, onRound?: (i: number) => Promise<void>) => {
+      for (const [i, r] of g.rounds.entries()) {
+        await page.getByRole('progressbar', { name: `Раунд ${i + 1} из ${g.rounds.length}` }).waitFor();
+        if (onRound) await onRound(i);
+        await page.getByRole('radio', { name: r.options.find((o) => o.id === r.correct_option_id)!.text, exact: true }).click();
+        await page.getByRole('button', { name: 'Проверить' }).click();
+        await page.getByText('✓ Верно!').waitFor();
+        await page.getByRole('button', { name: i + 1 < g.rounds.length ? 'Следующий раунд' : 'Завершить игру' }).click();
+      }
+      await page.getByRole('button', { name: 'Завершить игру' }).click();
+      await page.getByText(`Верно ${g.rounds.length} из ${g.rounds.length}`).waitFor();
+    };
+    await page.goto(`http://localhost:${PORT}/game/${ids[L04.lesson.id]}`);
+    await page.getByText('🎮 Guess the Picture').waitFor();
+    await playGame(L04.games[0]!, async (i) => {
+      await page.locator('img').first().waitFor();
+      if (i === 0) await shot(page, '47-fs-guess-picture');
+    });
+    await shot(page, '48-fs-guess-picture-result');
+    await page.goto(`http://localhost:${PORT}/game/${ids[L02.lesson.id]}`);
+    await page.getByText('🎮 Sound Hunter').waitFor();
+    await playGame(L02.games[0]!, async (i) => {
+      if (i === 0) {
+        await page.getByRole('button', { name: 'Не могу слушать — показать текст' }).click();
+        await page.getByText(/^Текст: /).waitFor();
+        await shot(page, '49-fs-sound-hunter-text');
+      } else if (i === 1) {
+        await page.getByRole('button', { name: '🔊 Прослушать' }).click();
+        await shot(page, '50-fs-sound-hunter');
+      }
+    });
+    const { data: ga } = await admin.from('game_round_answers').select('round_index, evidence, game_attempts!inner(game_type)')
+      .eq('user_id', learnerId).eq('game_attempts.game_type', 'sound_hunter').order('round_index');
+    assert(ga![0]!.evidence === 'text_fallback' && ga![1]!.evidence === null, 'the revealed round is recorded as a text answer by the server');
 
     console.log('7. Kazakh interface');
     await page.goto(`http://localhost:${PORT}/settings`);

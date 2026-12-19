@@ -171,6 +171,7 @@ const en: Resources = {
     noTimer: 'No timer: play at your own pace.',
     resultTitle: 'Game over', result: '{{correct}} of {{total}} correct', again: 'Play again', toLesson: 'Done',
     unavailable: 'This game will appear when its pictures and sounds are ready.',
+    pictureHint: 'What is in the picture? Choose the word.', listenHint: 'Listen and choose the word you hear.',
     memoryHint: 'Find the pairs: English word and translation.', check: 'Check', next: 'Next round', finish: 'Finish game',
     correctOrder: 'Correct: {{text}}',
   },

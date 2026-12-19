@@ -58,4 +58,15 @@ describe('GamePlayer', () => {
     expect(screen.getByText(/появится, когда будут готовы картинки и звуки/)).toBeTruthy();
     expect(screen.queryByRole('radio', { name: 'cat' })).toBeNull();
   });
+
+  it('Sound Hunter: "can\'t listen" asks the server for the text of this round', async () => {
+    const sound: StartGameResponse = { ...puzzle, game: { ...puzzle.game, type: 'sound_hunter', skill: 'listening',
+      rounds: [{ index: 0, answered: false, is_correct: null,
+        media: [{ kind: 'audio', path: 'first-steps/v1/a.mp3', synthetic: false }] as never, options: [{ id: '1', text: 'cat' }] }] } };
+    const reveal = jest.fn().mockResolvedValue('cat');
+    await render(<GamePlayer data={sound} submit={jest.fn()} complete={jest.fn()} reveal={reveal} onAgain={jest.fn()} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Не могу слушать — показать текст' }));
+    expect(await screen.findByText('Текст: cat')).toBeTruthy();
+    expect(reveal).toHaveBeenCalledWith(0);
+  });
 });

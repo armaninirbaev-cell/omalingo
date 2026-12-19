@@ -1,18 +1,16 @@
 /**
  * Prepares the FIRST STEPS tester course on a Supabase project, as the signed-in staff member (admin/owner):
  *   1) validate + import all 20 lessons and the 5 tests as drafts (idempotent: unchanged items are skipped),
- *   2) upload the chosen lessons' synthetic draft audio/video to the private bucket,
- *   3) publish ONLY the chosen lessons inside the tester-only course (refuses a course open to everyone),
+ *   2) upload the chosen lessons' synthetic draft audio, video and pictures to the private bucket,
+ *   3) publish ONLY the chosen lessons (default: all 20, D43) inside the tester-only course (refuses a course open to everyone),
  *   4) mark the given account as a tester.
  * Used by the CLI (scripts/first-steps-test.sh) and by the admin page "FIRST STEPS: тестовый курс".
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import { checkAssessment, loadAssessments } from './assessments.ts';
-import { loadAudioRecords, loadCinemaRecords, uploadMedia, verifyMediaFiles } from './media.ts';
+import { loadAudioRecords, loadCinemaRecords, loadImageRecords, uploadMedia, verifyMediaFiles } from './media.ts';
 import { checkBundle, loadLessonBundles } from './validate.ts';
-
-export const DEFAULT_TEST_LESSONS = ['EN-PREA1-M02-L09', 'EN-PREA1-M02-L10'] as const;
 
 export interface SetupReport { lessons: number; tests: number; media: number; published: string[]; tester: string }
 
@@ -21,7 +19,6 @@ export async function prepareTestCourse(
   opts: { lessonIds?: readonly string[]; testerEmail: string; log?: (line: string) => void },
 ): Promise<SetupReport> {
   const log = opts.log ?? (() => undefined);
-  const lessonIds = opts.lessonIds?.length ? opts.lessonIds : DEFAULT_TEST_LESSONS;
   const rpc = async <T>(fn: string, args: Record<string, unknown>): Promise<T> => {
     const { data, error } = await c.rpc(fn, args);
     if (error) throw new Error(`${fn}: ${error.message}`);
@@ -29,13 +26,14 @@ export async function prepareTestCourse(
   };
 
   const bundles = loadLessonBundles() as Array<{ lesson: { id: string } }>;
+  const lessonIds = opts.lessonIds?.length ? opts.lessonIds : bundles.map((b) => b.lesson.id);
   const bad = bundles.map(checkBundle).filter((x) => !x.ok);
   if (bad.length) throw new Error(`${bad[0]!.id}: ${bad[0]!.errors[0]}`);
   for (const id of lessonIds) if (!bundles.some((b) => b.lesson.id === id)) throw new Error(`Unknown lesson ${id}`);
   const tests = loadAssessments();
   const badTests = tests.map(checkAssessment).filter((t) => !t.ok);
   if (badTests.length) throw new Error(`${badTests[0]!.id}: ${badTests[0]!.errors[0]}`);
-  const media = [...loadAudioRecords(lessonIds), ...loadCinemaRecords(lessonIds)];
+  const media = [...loadAudioRecords(lessonIds), ...loadCinemaRecords(lessonIds), ...loadImageRecords(lessonIds)];
   const badMedia = verifyMediaFiles(media);
   if (badMedia.length) throw new Error(`media files changed or missing: ${badMedia.join(', ')}`);
 
@@ -49,7 +47,7 @@ export async function prepareTestCourse(
     log(`   • ${r.assessment}: ${r.outcome} (draft test: tester mode only)`);
   }
 
-  log(`2/4 Media for ${lessonIds.join(', ')} → private bucket…`);
+  log(`2/4 Media for ${lessonIds.length} lessons → private bucket…`);
   await uploadMedia(c, media);
   log(`   ${media.length} files (synthetic draft voices, not Omar)`);
 
@@ -69,6 +67,11 @@ export async function prepareTestCourse(
     if (level.status !== 'published') await rpc('set_level_status', { p_level_id: lesson.level_id, p_status: 'published' });
     if (course.status !== 'published') await rpc('set_course_status', { p_course_id: level.course_id, p_status: 'published' });
   }
+
+  // Honest report: a lesson whose versions were all rolled back (archived) has nothing to publish; say so instead of skipping it.
+  const { data: live } = await c.from('lessons').select('external_id, published_version_id').in('external_id', [...lessonIds]);
+  const missing = lessonIds.filter((id) => !live?.some((l) => l.external_id === id && l.published_version_id));
+  if (missing.length) throw new Error(`not_published: ${missing.join(', ')}`);
 
   log('4/4 Tester access…');
   await rpc('set_tester', { p_email: opts.testerEmail, p_enabled: true });

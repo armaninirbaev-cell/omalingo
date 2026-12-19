@@ -37,6 +37,9 @@ export const api = {
   startGame: (lessonId: string, clientKey: string) => call('start_game', { p_lesson_id: lessonId, p_client_key: clientKey }, startGameResponse),
   submitGameRound: (attemptId: string, round: number, answer: GameAnswer) =>
     call('submit_game_round', { p_attempt_id: attemptId, p_round: round, p_answer: answer }, submitGameRoundResponse),
+  /** Sound Hunter "I can't listen now": recorded on the server first, so the round is marked as a text answer. */
+  revealGameText: (attemptId: string, round: number) =>
+    call('reveal_game_text', { p_attempt_id: attemptId, p_round: round }, zod.object({ text: zod.string() })),
   completeGame: (attemptId: string) => call('complete_game', { p_attempt_id: attemptId }, completeGameResponse),
   /** Module tests and the final test (D42): no feedback until the end, no XP. */
   assessments: (language?: string) => call('get_assessments', language ? { p_language: language } : {}, assessmentSummaries),

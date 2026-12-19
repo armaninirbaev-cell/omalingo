@@ -1,4 +1,3 @@
-import { DEFAULT_TEST_LESSONS } from '@omalingo/content';
 import Link from 'next/link';
 
 import { hasRole, requireUser } from '@/lib/auth';
@@ -27,8 +26,8 @@ export default async function FirstStepsPage({ searchParams }: { searchParams: P
       <p><Link href="/content">← Контент</Link></p>
       <h1>FIRST STEPS: тестовый курс</h1>
       <p className="muted">
-        Одна кнопка вместо команд в Терминале. Загружает 20 уроков и 5 тестов черновиками, аудио и видео уроков {DEFAULT_TEST_LESSONS.join(' и ')} в закрытое хранилище,
-        публикует эти два урока только в курсе для тестировщиков и делает ваш аккаунт тестировщиком. Обычные ученики ничего не увидят. Повторное нажатие безопасно.
+        Одна кнопка вместо команд в Терминале. Загружает 20 уроков и 5 тестов черновиками, аудио, видео и картинки в закрытое хранилище,
+        публикует все 20 уроков только в курсе для тестировщиков и делает ваш аккаунт тестировщиком. Обычные ученики ничего не увидят. Повторное нажатие безопасно.
       </p>
       {ok ? <p className="ok" role="status">{ok}</p> : null}
       {err ? <p className="error" role="alert">{err}</p> : null}
@@ -36,16 +35,16 @@ export default async function FirstStepsPage({ searchParams }: { searchParams: P
         <table>
           <tbody>
             <tr><th scope="row">Уроков загружено</th><td>{imported.length} из 20</td></tr>
-            <tr><th scope="row">Опубликовано для тестировщиков</th><td>{published.length ? published.join(', ') : 'нет'}</td></tr>
+            <tr><th scope="row">Опубликовано для тестировщиков</th><td>{published.length ? `${published.length} из 20` : 'нет'}</td></tr>
             <tr><th scope="row">Тестов загружено</th><td>{testIds.size} из 5</td></tr>
             <tr><th scope="row">Вы тестировщик</th><td>{tester.data ? 'да' : 'нет'}</td></tr>
           </tbody>
         </table>
         <form action={prepareFirstSteps} style={{ marginTop: 16 }}>
-          <SubmitButton label="Подготовить тестовый курс" pendingLabel="Загружаю… это займёт 1–2 минуты" />
+          <SubmitButton label="Подготовить тестовый курс" pendingLabel="Загружаю… это займёт 2–3 минуты" />
         </form>
       </div>
-      <p className="muted">После «Готово»: в приложении Профиль → Настройки → «Включить тестовый курс», затем на карте — «My name» (L09), «🎬 Кино» у L10 и «📝 Тест модуля 2».</p>
+      <p className="muted">После «Готово»: в приложении Профиль → Настройки → «Включить тестовый курс», на карте откроются все 20 уроков, 4 видео («🎬 Кино»), игры и тесты модулей.</p>
     </>
   );
 }

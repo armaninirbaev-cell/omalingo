@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "status": "draft",
+  "note": "Visual Kit 1.0 из пакета интеграции: draft, нужны визуальное и педагогическое утверждение и права. Только для тестового режима.",
+  "assets": [
+    {
+      "asset_id": "IMG-PREA1-04-01",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M01-L04",
+      "content": "book",
+      "usage": [
+        "GAME-PREA1-04/R01"
+      ],
+      "file": "visual/images/IMG-PREA1-04-01.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "a5989b0d882a605adee601e1bf3e5d557814eca35489c0529405ec7157ca6ab0"
+    },
+    {
+      "asset_id": "IMG-PREA1-04-02",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M01-L04",
+      "content": "bag",
+      "usage": [
+        "GAME-PREA1-04/R02"
+      ],
+      "file": "visual/images/IMG-PREA1-04-02.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "efe9d0ba823ebfb4a867c3abce21ca7e6ca52e304e87a2be643b889090936d8e"
+    },
+    {
+      "asset_id": "IMG-PREA1-04-03",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M01-L04",
+      "content": "cup",
+      "usage": [
+        "GAME-PREA1-04/R03"
+      ],
+      "file": "visual/images/IMG-PREA1-04-03.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "ac47fef7856cccf0b1ae0882455e4adf4c5419849089b26de64b066b35a057e4"
+    },
+    {
+      "asset_id": "IMG-PREA1-12-01",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M03-L12",
+      "content": "red",
+      "usage": [
+        "GAME-PREA1-12/R01"
+      ],
+      "file": "visual/images/IMG-PREA1-12-01.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "a9a5e39444c8b3888f4f655f2cf095e8b6706fdefe45fae66bce6f1facbdfc1e"
+    },
+    {
+      "asset_id": "IMG-PREA1-12-02",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M03-L12",
+      "content": "blue",
+      "usage": [
+        "GAME-PREA1-12/R02"
+      ],
+      "file": "visual/images/IMG-PREA1-12-02.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "c128cbcc3260979d121c504550865439a8a3fd426097bbf284200c7be97ff6e3"
+    },
+    {
+      "asset_id": "IMG-PREA1-12-03",
+      "kind": "image",
+      "lesson_id": "EN-PREA1-M03-L12",
+      "content": "green",
+      "usage": [
+        "GAME-PREA1-12/R03"
+      ],
+      "file": "visual/images/IMG-PREA1-12-03.webp",
+      "width": 512,
+      "height": 512,
+      "status": "draft",
+      "rights": "pending_review",
+      "sha256": "be947ae03304e76503eb48de1a248d6eecc29ba60f0b698c92d377f69fd69d9c"
+    }
+  ]
+}

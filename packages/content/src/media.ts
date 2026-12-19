@@ -36,6 +36,20 @@ export function loadAudioRecords(lessonIds?: readonly string[]): MediaRecord[] {
     }));
 }
 
+interface VisualAsset { asset_id: string; kind: string; lesson_id: string; file: string; rights: string; sha256: string }
+
+/** Visual Kit 1.0: images for Guess the Picture (draft, rights pending review). No words on the pictures; paths hold ids only. */
+export function loadImageRecords(lessonIds?: readonly string[]): MediaRecord[] {
+  const manifest = JSON.parse(readFileSync(join(MEDIA_DIR, 'visual', 'visual_manifest.json'), 'utf8')) as { assets: VisualAsset[] };
+  return manifest.assets
+    .filter((a) => a.kind === 'image' && (!lessonIds || lessonIds.includes(a.lesson_id)))
+    .map((a) => ({
+      id: a.asset_id, kind: 'image', storage_path: `first-steps/v1/${a.file}`, locale: null, transcript: null,
+      synthetic: false, voice: null, status: 'draft', rights: a.rights, sha256: a.sha256, duration_sec: null,
+      lesson_external_id: a.lesson_id, video_external_id: null, file: join(MEDIA_DIR, a.file), content_type: 'image/webp',
+    }));
+}
+
 interface CinemaAsset {
   asset_id: string; kind: string; lesson_id: string; delivery_path: string; cover_path: string; sha256: string; duration_sec: number;
   rights: string; audio: string; subtitles: Array<{ locale: string; path: string }>;
@@ -89,10 +103,15 @@ interface StorageClient {
 }
 
 export async function uploadMedia(c: StorageClient, records: readonly MediaRecord[]): Promise<void> {
-  for (const r of records) {
-    const { error } = await c.storage.from(MEDIA_BUCKET).upload(r.storage_path, readFileSync(r.file), { contentType: r.content_type, upsert: true });
-    if (error) throw new Error(`${r.id}: ${error.message}`);
-  }
+  // A few uploads at a time: all 20 lessons are ~160 files, one by one is slow over the internet.
+  const queue = [...records];
+  const worker = async () => {
+    for (let r = queue.shift(); r; r = queue.shift()) {
+      const { error } = await c.storage.from(MEDIA_BUCKET).upload(r.storage_path, readFileSync(r.file), { contentType: r.content_type, upsert: true });
+      if (error) throw new Error(`${r.id}: ${error.message}`);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, records.length) }, worker));
   const { error } = await c.rpc('register_media_assets', { p_assets: toCatalogue(records) });
   if (error) throw new Error(`register_media_assets: ${error.message}`);
 }
