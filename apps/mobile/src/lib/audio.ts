@@ -14,3 +14,8 @@ export function ensurePlaybackAudio(): Promise<void> {
     .catch(() => { configured = null; });
   return configured;
 }
+
+/** Speech recognition switches the iOS audio session to recording; re-apply playback mode before the next TTS. */
+export function invalidatePlaybackAudio(): void {
+  configured = null;
+}

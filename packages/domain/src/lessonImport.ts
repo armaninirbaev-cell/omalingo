@@ -6,6 +6,7 @@
 import { z } from 'zod';
 
 import { SKILLS, SUPPORTED_EXERCISE_TYPES, type ExerciseType } from './constants';
+import { normalizeAnswer } from './rules';
 import { promptSchemaByType } from './schemas';
 
 export const LESSON_IMPORT_FORMAT = 'omalingo.lessons.v1';
@@ -96,6 +97,10 @@ export function validateLessonImport(raw: string): LessonImportResult {
         for (const a of ex.answers) {
           if (a.split(/\s+/).slice().sort().join(' ') !== tokens) errors.push(`${at}: ответ «${a}» должен состоять ровно из слов ${JSON.stringify(prompt.tokens)}`);
         }
+      }
+      if (ex.type === 'speaking') {
+        const target = normalizeAnswer(prompt.target_text as string);
+        if (!ex.answers.some((a) => normalizeAnswer(a) === target)) errors.push(`${at}: среди правильных ответов должна быть сама фраза «${prompt.target_text as string}»`);
       }
       exercises.push({ type: ex.type, skill: ex.skill, prompt, answers: ex.answers, hint: ex.hint || null, explanation: ex.explanation || null });
     });

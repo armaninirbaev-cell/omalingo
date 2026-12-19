@@ -93,7 +93,7 @@ export async function saveVersion(form: FormData) {
 function formInput(form: FormData): ExerciseFormInput {
   return {
     type: s(form, 'type'), skill: s(form, 'skill'), question: s(form, 'question'), options: s(form, 'options'),
-    tokens: s(form, 'tokens'), audioText: s(form, 'audio_text'), audioLang: s(form, 'audio_lang'),
+    tokens: s(form, 'tokens'), audioText: s(form, 'audio_text'), audioLang: s(form, 'audio_lang'), targetText: s(form, 'target_text'),
     placeholder: s(form, 'placeholder'), hint: s(form, 'hint'), answers: s(form, 'answers'), explanation: s(form, 'explanation'),
   };
 }

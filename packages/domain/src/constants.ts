@@ -15,8 +15,10 @@ export type HeroStat = (typeof HERO_STATS)[number];
 export const EXERCISE_TYPES = ['multiple_choice', 'text_input', 'word_order', 'listening_choice', 'speaking'] as const;
 export type ExerciseType = (typeof EXERCISE_TYPES)[number];
 
-/** Exercise types that can be delivered in the current release (speaking needs a real STT/assessment integration). */
-export const SUPPORTED_EXERCISE_TYPES: readonly ExerciseType[] = ['multiple_choice', 'text_input', 'word_order', 'listening_choice'];
+/** Exercise types that can be delivered in the current release. Speaking uses on-device recognition (D34). */
+export const SUPPORTED_EXERCISE_TYPES: readonly ExerciseType[] = ['multiple_choice', 'text_input', 'word_order', 'listening_choice', 'speaking'];
+/** Max recognition alternatives a speaking answer may carry. */
+export const MAX_SPEECH_ALTERNATIVES = 5;
 
 export const SKILLS = ['vocabulary', 'grammar', 'listening', 'speaking', 'reading', 'writing'] as const;
 export type Skill = (typeof SKILLS)[number];

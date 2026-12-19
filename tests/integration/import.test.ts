@@ -90,10 +90,10 @@ describe('import_lessons', () => {
     expect(after.count).toBe(before.count);
   });
 
-  it('rejects speaking, too few exercises and unknown source', async () => {
+  it('rejects malformed speaking, too few exercises and unknown source', async () => {
     const sp = lessons(1);
-    sp[0]!.exercises[2] = { ...sp[0]!.exercises[2]!, type: 'speaking' };
-    await expect(rpc(editor.c, 'import_lessons', { p_level_id: levelId, p_lessons: sp, p_source: 'manual' })).rejects.toThrow(/exercise_type_not_supported/);
+    sp[0]!.exercises[2] = { ...sp[0]!.exercises[2]!, type: 'speaking' }; // no target_text / speech_lang
+    await expect(rpc(editor.c, 'import_lessons', { p_level_id: levelId, p_lessons: sp, p_source: 'manual' })).rejects.toThrow(/invalid_import/);
     const few = lessons(1);
     few[0]!.exercises = few[0]!.exercises.slice(0, 2);
     await expect(rpc(editor.c, 'import_lessons', { p_level_id: levelId, p_lessons: few, p_source: 'manual' })).rejects.toThrow(/invalid_import/);

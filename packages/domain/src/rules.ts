@@ -30,6 +30,10 @@ export function previewGrade(type: string, answer: ExerciseAnswer, accepted: rea
   }
   if (type === 'text_input') return 'text' in answer && isAcceptedTextAnswer(answer.text, accepted);
   if (type === 'word_order') return 'tokens' in answer && isAcceptedTextAnswer(answer.tokens.join(' '), accepted);
+  if (type === 'speaking') {
+    if ('texts' in answer) return answer.texts.slice(0, 5).some((t) => isAcceptedTextAnswer(t, accepted));
+    return 'text' in answer && isAcceptedTextAnswer(answer.text, accepted);
+  }
   return false;
 }
 

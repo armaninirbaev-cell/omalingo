@@ -36,10 +36,19 @@ describe('validateLessonImport', () => {
   });
 
   it('rejects unsupported types, rewards in the file and too few exercises', () => {
+    expect(validateLessonImport(file([mc, listen, { ...text, type: 'pronunciation_score' }])).ok).toBe(false);
+    // speaking needs target_text + speech_lang in the prompt
     expect(validateLessonImport(file([mc, listen, { ...text, type: 'speaking' }])).ok).toBe(false);
     expect(validateLessonImport(file([mc, listen, text], { xp_reward: 999 })).ok).toBe(false);
     const few = validateLessonImport(file([mc, listen]));
     expect(!few.ok && few.errors[0]).toMatch(/урок 1 → exercises/);
+  });
+
+  it('accepts speaking when the target phrase is among the answers', () => {
+    const say = { type: 'speaking', skill: 'speaking', prompt: { question: 'Скажите вслух', target_text: 'Nice to meet you', speech_lang: 'en-US' }, answers: ['Nice to meet you'] };
+    expect(validateLessonImport(file([mc, listen, say])).ok).toBe(true);
+    const bad = validateLessonImport(file([mc, listen, { ...say, answers: ['Hello'] }]));
+    expect(!bad.ok && bad.errors[0]).toMatch(/задание 3: .*«Nice to meet you»/);
   });
 
   it('validates the prompt shape per type', () => {

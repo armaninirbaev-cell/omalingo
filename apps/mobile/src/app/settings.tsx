@@ -1,6 +1,6 @@
 import { colors, spacing } from '@omalingo/design-tokens';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -9,6 +9,7 @@ import { api } from '@/lib/api';
 import { deviceTimeZone } from '@/lib/device';
 import { useHome } from '@/lib/queries';
 import { signOutByUser } from '@/lib/session';
+import { hasVoiceConsent, setVoiceConsent } from '@/lib/speechRecognition';
 import { useAuth } from '@/providers/AuthProvider';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
@@ -94,6 +95,7 @@ export default function Settings() {
       <Card>
         <AppText variant="heading">{t('settings.privacy')}</AppText>
         <AppText color={colors.textMuted}>{t('settings.privacyBody')}</AppText>
+        <VoiceConsentRow />
       </Card>
 
       <Button kind="secondary" title={t('auth.signOut')} onPress={() => { qc.clear(); void signOutByUser(); }} />
@@ -125,5 +127,20 @@ export default function Settings() {
         )}
       </Card>
     </Screen>
+  );
+}
+
+/** Audio consent can be withdrawn at any time; the app then asks again before the next speaking exercise. */
+function VoiceConsentRow() {
+  const { t } = useTranslation();
+  const [state, setState] = useState<'unknown' | 'granted' | 'none' | 'revoked'>('unknown');
+  useEffect(() => { void hasVoiceConsent().then((g) => setState(g ? 'granted' : 'none')); }, []);
+  if (state === 'revoked') return <AppText accessibilityLiveRegion="polite">{t('settings.voiceConsentRevoked')}</AppText>;
+  if (state !== 'granted') return null;
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <AppText>{t('settings.voiceConsent')}</AppText>
+      <Button kind="secondary" title={t('settings.voiceConsentRevoke')} onPress={async () => { await setVoiceConsent(false); setState('revoked'); }} />
+    </View>
   );
 }

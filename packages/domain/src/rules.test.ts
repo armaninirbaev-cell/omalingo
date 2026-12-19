@@ -103,6 +103,12 @@ describe('previewGrade (mirror of SQL private.grade, admin preview only)', () =>
   });
   it('never accepts mismatched answer shapes or unsupported types', () => {
     expect(previewGrade('text_input', { choice: 'a' }, ['a'])).toBe(false);
-    expect(previewGrade('speaking', { text: 'hello' }, ['hello'])).toBe(false);
+    expect(previewGrade('speaking', { choice: 'a' }, ['a'])).toBe(false);
+    expect(previewGrade('unknown_type', { text: 'hello' }, ['hello'])).toBe(false);
+  });
+  it('grades speaking by any recognised alternative, or by typed text', () => {
+    expect(previewGrade('speaking', { mode: 'voice', texts: ['my name is on', 'My name is Anna.'] }, ['my name is Anna'])).toBe(true);
+    expect(previewGrade('speaking', { mode: 'voice', texts: ['hello there'] }, ['my name is Anna'])).toBe(false);
+    expect(previewGrade('speaking', { mode: 'typed', text: 'MY NAME IS ANNA' }, ['my name is Anna'])).toBe(true);
   });
 });

@@ -1,4 +1,4 @@
-import { EXERCISE_TYPES, type ExerciseType, promptSchemaByType, SKILLS, type Skill, SUPPORTED_EXERCISE_TYPES } from '@omalingo/domain';
+import { EXERCISE_TYPES, type ExerciseType, normalizeAnswer, promptSchemaByType, SKILLS, type Skill, SUPPORTED_EXERCISE_TYPES } from '@omalingo/domain';
 
 export interface ExerciseFormInput {
   type: string;
@@ -7,7 +7,8 @@ export interface ExerciseFormInput {
   options: string;      // one per line: "a|Hello"
   tokens: string;       // space separated
   audioText: string;
-  audioLang: string;
+  audioLang: string;     // listening voice-over language / speaking recognition language
+  targetText: string;    // speaking: the phrase to say aloud
   placeholder: string;
   hint: string;
   answers: string;      // one accepted answer per line
@@ -27,7 +28,7 @@ export function buildExercise(f: ExerciseFormInput): { ok: true; value: BuiltExe
   if (!(EXERCISE_TYPES as readonly string[]).includes(f.type)) errors.push('Unknown exercise type');
   if (!(SKILLS as readonly string[]).includes(f.skill)) errors.push('Unknown skill');
   const type = f.type as ExerciseType;
-  if (!SUPPORTED_EXERCISE_TYPES.includes(type)) errors.push(`Type "${f.type}" cannot be published yet (needs a real speech integration)`);
+  if (!SUPPORTED_EXERCISE_TYPES.includes(type)) errors.push(`Type "${f.type}" is not supported`);
   const accepted = lines(f.answers);
   if (accepted.length === 0) errors.push('At least one accepted answer is required');
 
@@ -48,6 +49,10 @@ export function buildExercise(f: ExerciseFormInput): { ok: true; value: BuiltExe
     for (const a of accepted) {
       if (a.split(/\s+/).slice().sort().join(' ') !== tokens) errors.push(`Answer "${a}" must use exactly the given tokens`);
     }
+  } else if (type === 'speaking') {
+    const target = f.targetText.trim();
+    prompt = { ...prompt, target_text: target, speech_lang: f.audioLang.trim() || 'en-US' };
+    if (target && !accepted.some((a) => normalizeAnswer(a) === normalizeAnswer(target))) errors.push(`Accepted answers must include the phrase "${target}" itself`);
   } else if (type === 'text_input') {
     if (f.placeholder.trim()) prompt = { ...prompt, placeholder: f.placeholder.trim() };
   }
@@ -66,11 +71,11 @@ export function buildExercise(f: ExerciseFormInput): { ok: true; value: BuiltExe
 
 /** Inverse: fill the form from stored data (for editing). */
 export function toForm(e: { type: string; skill: string; prompt: Record<string, unknown>; hint: string | null }, answers: string[], explanation: string | null): ExerciseFormInput {
-  const p = e.prompt as { question?: string; options?: Array<{ id: string; text: string }>; tokens?: string[]; audio_text?: string; audio_lang?: string; placeholder?: string };
+  const p = e.prompt as { question?: string; options?: Array<{ id: string; text: string }>; tokens?: string[]; audio_text?: string; audio_lang?: string; speech_lang?: string; target_text?: string; placeholder?: string };
   return {
     type: e.type, skill: e.skill, question: p.question ?? '',
     options: (p.options ?? []).map((o) => `${o.id}|${o.text}`).join('\n'),
-    tokens: (p.tokens ?? []).join(' '), audioText: p.audio_text ?? '', audioLang: p.audio_lang ?? 'en-US',
+    tokens: (p.tokens ?? []).join(' '), audioText: p.audio_text ?? '', audioLang: p.audio_lang ?? p.speech_lang ?? 'en-US', targetText: p.target_text ?? '',
     placeholder: p.placeholder ?? '', hint: e.hint ?? '', answers: answers.join('\n'), explanation: explanation ?? '',
   };
 }

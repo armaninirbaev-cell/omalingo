@@ -20,9 +20,11 @@ export const wordOrderPrompt = z.object({
   question: z.string().min(1).max(300),
   tokens: z.array(z.string().min(1).max(40)).min(2).max(16),
 });
+/** "Say it aloud": learner reads target_text; recognition runs on the device in speech_lang (BCP-47, e.g. en-US). */
 export const speakingPrompt = z.object({
   question: z.string().min(1).max(300),
   target_text: z.string().min(1).max(300),
+  speech_lang: z.string().min(2).max(10),
 });
 
 export const promptSchemaByType = {
@@ -37,12 +39,19 @@ export type MultipleChoicePrompt = z.infer<typeof multipleChoicePrompt>;
 export type ListeningChoicePrompt = z.infer<typeof listeningChoicePrompt>;
 export type TextInputPrompt = z.infer<typeof textInputPrompt>;
 export type WordOrderPrompt = z.infer<typeof wordOrderPrompt>;
+export type SpeakingPrompt = z.infer<typeof speakingPrompt>;
 
 // ------------------------------------------------------------ answers
 export const choiceAnswer = z.object({ choice: z.string().min(1).max(8) });
 export const textAnswer = z.object({ text: z.string().min(1).max(300) });
 export const tokensAnswer = z.object({ tokens: z.array(z.string().max(40)).min(1).max(16) });
-export type ExerciseAnswer = z.infer<typeof choiceAnswer> | z.infer<typeof textAnswer> | z.infer<typeof tokensAnswer>;
+/** Speaking: recognised alternatives (voice) or one typed text (fallback without microphone). Text only, never audio. */
+export const speakingAnswer = z.union([
+  z.object({ mode: z.literal('voice'), texts: z.array(z.string().max(300)).min(1).max(5) }),
+  z.object({ mode: z.literal('typed'), text: z.string().min(1).max(300) }),
+]);
+export type SpeakingAnswer = z.infer<typeof speakingAnswer>;
+export type ExerciseAnswer = z.infer<typeof choiceAnswer> | z.infer<typeof textAnswer> | z.infer<typeof tokensAnswer> | SpeakingAnswer;
 
 // ------------------------------------------------------------ RPC payloads
 export const exerciseSchema = z.object({

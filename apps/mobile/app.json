@@ -19,7 +19,11 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.omalingo.dev"
+      "package": "com.omalingo.dev",
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "web": {
       "output": "single",
@@ -35,7 +39,14 @@
           "imageWidth": 76
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "OMALINGO uses the microphone only during “Say it aloud” exercises, when you tap Speak. Audio is not saved.",
+          "speechRecognitionPermission": "OMALINGO recognises your speech on this device to check “Say it aloud” exercises. Audio is not saved or sent."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

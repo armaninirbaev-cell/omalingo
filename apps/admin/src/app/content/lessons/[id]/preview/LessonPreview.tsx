@@ -1,7 +1,7 @@
 'use client';
 
 import {
-  type ExerciseAnswer, listeningChoicePrompt, multipleChoicePrompt, previewGrade, shuffled, textInputPrompt, wordOrderPrompt,
+  type ExerciseAnswer, listeningChoicePrompt, multipleChoicePrompt, previewGrade, shuffled, speakingPrompt, textInputPrompt, wordOrderPrompt,
 } from '@omalingo/domain';
 import { useState } from 'react';
 
@@ -107,7 +107,30 @@ function ExerciseBody({ ex, locked, onAnswer }: { ex: PreviewExercise; locked: b
     if (!p.success) return <Broken />;
     return <WordOrder id={ex.id} question={p.data.question} tokens={p.data.tokens} locked={locked} onAnswer={onAnswer} hint={hint} />;
   }
-  return <p className="error">Тип «{ex.type}» нельзя опубликовать: нет реальной интеграции распознавания речи.</p>;
+  if (ex.type === 'speaking') {
+    const p = speakingPrompt.safeParse(ex.prompt);
+    if (!p.success) return <Broken />;
+    return <Speaking question={p.data.question} target={p.data.target_text} lang={p.data.speech_lang} locked={locked} onAnswer={onAnswer} hint={hint} />;
+  }
+  return <p className="error">Тип «{ex.type}» не поддерживается.</p>;
+}
+
+/** Admin preview of "say it aloud": recognition happens only on the learner's phone, so here the phrase is typed. */
+function Speaking({ question, target, lang, locked, onAnswer, hint }: {
+  question: string; target: string; lang: string; locked: boolean; onAnswer: (a: ExerciseAnswer) => void; hint: React.ReactNode;
+}) {
+  const [text, setText] = useState('');
+  return (
+    <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) onAnswer({ mode: 'typed', text }); }} style={{ display: 'grid', gap: 10 }}>
+      <h2>{question}</h2>
+      <p style={{ fontSize: '1.4em' }}>🎙️ «{target}»</p>
+      <Listen text={target} lang={lang} hideText />
+      <p className="muted">В телефоне ученик скажет фразу в микрофон (распознавание на устройстве, язык {lang}). В предпросмотре — введите то, что «услышал» телефон.</p>
+      <input value={text} onChange={(e) => setText(e.target.value)} aria-label="Распознанная фраза" disabled={locked} />
+      <div className="row"><button type="submit" disabled={locked || !text.trim()}>Проверить</button></div>
+      {hint}
+    </form>
+  );
 }
 
 function TextInput({ question, placeholder, locked, onAnswer, hint }: {
@@ -150,7 +173,7 @@ function WordOrder({ id, question, tokens, locked, onAnswer, hint }: {
   );
 }
 
-function Listen({ text, lang }: { text: string; lang: string }) {
+function Listen({ text, lang, hideText }: { text: string; lang: string; hideText?: boolean }) {
   const [shown, setShown] = useState(false);
   const speak = () => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -162,8 +185,8 @@ function Listen({ text, lang }: { text: string; lang: string }) {
   return (
     <div className="row">
       <button type="button" onClick={speak}>🔊 Прослушать</button>
-      <button type="button" className="secondary" onClick={() => setShown((s) => !s)}>{shown ? 'Скрыть текст' : 'Показать текст'}</button>
-      {shown ? <span>{text}</span> : null}
+      {hideText ? null : <button type="button" className="secondary" onClick={() => setShown((s) => !s)}>{shown ? 'Скрыть текст' : 'Показать текст'}</button>}
+      {shown && !hideText ? <span>{text}</span> : null}
     </div>
   );
 }

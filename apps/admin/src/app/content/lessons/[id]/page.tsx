@@ -8,7 +8,7 @@ import { type ExerciseFormInput, toForm } from '@/lib/exerciseForm';
 import { NoAccess } from '../../../no-access';
 import { createDraft, deleteExercise, saveExercise, saveVersion, workflow } from '../../actions';
 
-const EMPTY: ExerciseFormInput = { type: 'multiple_choice', skill: 'vocabulary', question: '', options: 'a|\nb|\nc|', tokens: '', audioText: '', audioLang: 'en-US', placeholder: '', hint: '', answers: '', explanation: '' };
+const EMPTY: ExerciseFormInput = { type: 'multiple_choice', skill: 'vocabulary', question: '', options: 'a|\nb|\nc|', tokens: '', audioText: '', audioLang: 'en-US', targetText: '', placeholder: '', hint: '', answers: '', explanation: '' };
 
 export default async function LessonEditor({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string; err?: string }> }) {
   const ctx = await requireUser();
@@ -117,8 +117,9 @@ function ExerciseForm({ lessonId, versionId, exerciseId, editable, title, value 
           <label>Слова (для word_order), через пробел<input name="tokens" defaultValue={value.tokens} /></label>
           <div className="grid2">
             <label>Текст для озвучки (listening)<input name="audio_text" defaultValue={value.audioText} /></label>
-            <label>Язык озвучки<input name="audio_lang" defaultValue={value.audioLang} /></label>
+            <label>Язык озвучки / распознавания (например en-US)<input name="audio_lang" defaultValue={value.audioLang} /></label>
           </div>
+          <label>Фраза, которую ученик говорит вслух (speaking). Добавьте её и в правильные ответы.<input name="target_text" defaultValue={value.targetText} maxLength={300} /></label>
           <label>Подсказка в поле ввода (text_input)<input name="placeholder" defaultValue={value.placeholder} /></label>
           <label>Подсказка (hint)<input name="hint" defaultValue={value.hint} /></label>
           <label>Правильные ответы, по одному в строке (для choice — id варианта). Не видны ученикам до ответа.<textarea name="answers" rows={2} defaultValue={value.answers} required /></label>

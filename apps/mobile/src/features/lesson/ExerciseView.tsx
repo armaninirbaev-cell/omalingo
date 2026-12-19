@@ -1,5 +1,5 @@
 import {
-  type Exercise, type ExerciseAnswer, listeningChoicePrompt, multipleChoicePrompt, textInputPrompt, wordOrderPrompt,
+  type Exercise, type ExerciseAnswer, listeningChoicePrompt, multipleChoicePrompt, speakingPrompt, textInputPrompt, wordOrderPrompt,
 } from '@omalingo/domain';
 import { colors, minTouchTarget, radius, spacing } from '@omalingo/design-tokens';
 import * as Speech from 'expo-speech';
@@ -12,6 +12,8 @@ import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
 import { Field } from '@/ui/Field';
+
+import { SpeakingExercise } from './SpeakingExercise';
 
 interface Props {
   exercise: Exercise;
@@ -49,6 +51,17 @@ export function ExerciseView({ exercise, locked, submitting, onSubmit }: Props) 
     case 'word_order': {
       const p = wordOrderPrompt.safeParse(exercise.prompt);
       body = p.success ? <WordOrder question={p.data.question} tokens={p.data.tokens} locked={locked} submitting={submitting} onSubmit={onSubmit} /> : <Unsupported />;
+      break;
+    }
+    case 'speaking': {
+      const p = speakingPrompt.safeParse(exercise.prompt);
+      body = p.success ? (
+        <SpeakingExercise
+          question={p.data.question} target={p.data.target_text} lang={p.data.speech_lang}
+          locked={locked} submitting={submitting} onSubmit={onSubmit}
+          listen={<ListenPanel text={p.data.target_text} lang={p.data.speech_lang} hideTranscript />}
+        />
+      ) : <Unsupported />;
       break;
     }
     default:
@@ -152,7 +165,7 @@ function WordOrder({ question, tokens, locked, submitting, onSubmit }: {
 const NORMAL_RATE = 1;
 const SLOW_RATE = 0.4;
 
-function ListenPanel({ text, lang }: { text: string; lang: string }) {
+function ListenPanel({ text, lang, hideTranscript }: { text: string; lang: string; hideTranscript?: boolean }) {
   const { t } = useTranslation();
   const [showText, setShowText] = useState(false);
   const [ttsFailed, setTtsFailed] = useState(false);
@@ -175,7 +188,7 @@ function ListenPanel({ text, lang }: { text: string; lang: string }) {
         <Button kind="secondary" title={`🐢 ${t('lesson.listenSlow')}`} onPress={() => { void speak(SLOW_RATE); }} style={styles.flex} />
       </View>
       {ttsFailed ? <AppText color={colors.errorText}>{t('lesson.ttsUnavailable')}</AppText> : null}
-      {showText || ttsFailed
+      {hideTranscript ? null : showText || ttsFailed
         ? <AppText color={colors.textMuted}>{t('lesson.transcript', { text })}</AppText>
         : <Button kind="ghost" title={t('lesson.showTranscript')} onPress={() => setShowText(true)} />}
     </View>

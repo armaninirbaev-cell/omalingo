@@ -19,6 +19,9 @@ export const EXAMPLE_FILE = JSON.stringify({
       { type: 'text_input', skill: 'writing',
         prompt: { question: 'Переведите на английский: «Привет!»', placeholder: 'Hello' },
         answers: ['Hello', 'Hi'], hint: 'Начинается на H', explanation: 'Подходят Hello или Hi.' },
+      { type: 'speaking', skill: 'speaking',
+        prompt: { question: 'Скажите вслух: «Приятно познакомиться»', target_text: 'Nice to meet you', speech_lang: 'en-US' },
+        answers: ['Nice to meet you'], explanation: 'Nice to meet you — «приятно познакомиться».' },
     ],
   }],
 }, null, 2);
@@ -30,12 +33,13 @@ export const AI_PROMPT = `Ты — методист курса английск�
 Правила формата:
 - "format" всегда "${LESSON_IMPORT_FORMAT}".
 - В каждом уроке: "title" (2–120 символов, по-английски), "objective" (учебная цель по-русски, до 400 символов), "exercises" (от 5 до 10 заданий).
-- Типы заданий ("type"): "multiple_choice", "listening_choice", "word_order", "text_input". Других типов и других полей не добавляй.
-- "skill": одно из "vocabulary", "grammar", "listening", "reading", "writing".
+- Типы заданий ("type"): "multiple_choice", "listening_choice", "word_order", "text_input", "speaking". Других типов и других полей не добавляй.
+- "skill": одно из "vocabulary", "grammar", "listening", "speaking", "reading", "writing".
 - multiple_choice и listening_choice: 3–4 варианта в "prompt.options" с id "a", "b", "c", "d"; в "answers" — id правильного варианта. Ровно один правильный.
 - listening_choice: в "prompt.audio_text" английская фраза, которую ученик услышит, "prompt.audio_lang": "en-US".
 - word_order: в "prompt.tokens" слова фразы вперемешку; в "answers" правильная фраза ровно из этих слов, через пробел, с той же пунктуацией.
 - text_input: в "answers" все правильные варианты (например, полная и сокращённая форма: "I am Anna", "I'm Anna"). Регистр и знаки препинания в конце не важны.
+- speaking (ученик говорит фразу вслух): "prompt.target_text" — короткая английская фраза (до 8 слов), "prompt.speech_lang": "en-US", "skill": "speaking"; в "answers" сама фраза target_text и, если есть, другие верные варианты произношения записью (например "I'm Anna" и "I am Anna"). Не больше одного-двух speaking-заданий на урок.
 - "explanation" — короткое объяснение по-русски, "hint" — необязательная подсказка.
 - Лексика и грамматика только уровня A1. Без имён реальных людей, брендов и спорных тем.
 

@@ -4,7 +4,7 @@ import { buildExercise, type ExerciseFormInput, toForm } from './exerciseForm';
 
 const base: ExerciseFormInput = {
   type: 'multiple_choice', skill: 'vocabulary', question: 'Как сказать «Привет»?', options: 'a|Hello\nb|Goodbye',
-  tokens: '', audioText: '', audioLang: '', placeholder: '', hint: '', answers: 'a', explanation: 'Hello = привет',
+  tokens: '', audioText: '', audioLang: '', targetText: '', placeholder: '', hint: '', answers: 'a', explanation: 'Hello = привет',
 };
 
 describe('buildExercise', () => {
@@ -27,9 +27,17 @@ describe('buildExercise', () => {
     expect(buildExercise({ ...base, type: 'listening_choice', skill: 'listening' }).ok).toBe(false);
     expect(buildExercise({ ...base, type: 'listening_choice', skill: 'listening', audioText: 'Hello', audioLang: 'en-US' }).ok).toBe(true);
   });
-  it('refuses speaking exercises until a real integration exists', () => {
-    const r = buildExercise({ ...base, type: 'speaking', skill: 'speaking' });
-    expect(r.ok).toBe(false);
+  it('builds speaking exercises whose answers include the target phrase', () => {
+    const say = { ...base, type: 'speaking', skill: 'speaking', question: 'Скажите вслух', targetText: 'Nice to meet you', audioLang: 'en-GB' };
+    expect(buildExercise({ ...say, targetText: '' }).ok).toBe(false);
+    expect(buildExercise({ ...say, answers: 'Hello' }).ok).toBe(false);
+    const r = buildExercise({ ...say, answers: 'nice to meet you!\nNice to meet you too' });
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.value.prompt).toEqual({ question: 'Скажите вслух', target_text: 'Nice to meet you', speech_lang: 'en-GB' });
+      const f = toForm({ type: r.value.type, skill: r.value.skill, prompt: r.value.prompt, hint: r.value.hint }, r.value.acceptedAnswers, r.value.explanation);
+      expect(buildExercise(f)).toEqual(r);
+    }
   });
   it('round-trips through toForm', () => {
     const r = buildExercise(base);
