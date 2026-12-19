@@ -2,14 +2,23 @@
  * Validation of FIRST STEPS canonical lesson bundles against the package's own lesson_schema.json (draft 2020-12)
  * plus the cross-reference checks the server relies on. Runs before any import (admin page, CLI, tests).
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { Ajv2020 } from 'ajv/dist/2020.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-export const CONTENT_DIR = join(here, '../../../content/first-steps/v1');
+/**
+ * The canonical folder. Bundlers (the admin's Next.js server) may move this file, so also look from the working
+ * directory (repo root or apps/admin); OMALINGO_CONTENT_DIR overrides everything.
+ */
+export const CONTENT_DIR = [
+  process.env.OMALINGO_CONTENT_DIR,
+  join(here, '../../../content/first-steps/v1'),
+  join(process.cwd(), 'content/first-steps/v1'),
+  join(process.cwd(), '../../content/first-steps/v1'),
+].find((d): d is string => !!d && existsSync(join(d, 'lesson_schema.json'))) ?? join(here, '../../../content/first-steps/v1');
 const schema = JSON.parse(readFileSync(join(CONTENT_DIR, 'lesson_schema.json'), 'utf8')) as object;
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });

@@ -37,6 +37,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
       <p className="muted">Курс → уровни (каждый привязан к миру) → уроки (миссии) → задания. Ученики видят только опубликованное.
         Редактор создаёт черновики, рецензент публикует, администратор архивирует и меняет опубликованное.</p>
       {canEdit ? <p><Link href="/content/import">Импорт уроков из файла (в том числе созданных с ИИ)</Link></p> : null}
+      {isAdmin ? <p><Link href="/content/first-steps">FIRST STEPS: подготовить тестовый курс одной кнопкой</Link></p> : null}
       {ok ? <p className="ok" role="status">{ok}</p> : null}
       {err ? <p className="error" role="alert">{err}</p> : null}
 

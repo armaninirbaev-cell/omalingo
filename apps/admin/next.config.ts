@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@omalingo/domain', '@omalingo/design-tokens'],
+  transpilePackages: ['@omalingo/domain', '@omalingo/design-tokens', '@omalingo/content'],
   poweredByHeader: false,
 };
 

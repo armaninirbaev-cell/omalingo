@@ -253,6 +253,20 @@ async function main() {
     assert(att!.result === 'passed' && att!.open_pending === 0, 'accepted answer completes the test result');
     await ctx.close();
     execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "delete from public.assessment_attempts where assessment_external_id = 'TEST-E2E-MODULE-01'; delete from private.assessments where external_id = 'TEST-E2E-MODULE-01';"`);
+    console.log('9. Admin prepares the FIRST STEPS tester course with one button (no terminal)');
+    const adminEmail = await staff('fs-admin', 'admin');
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
+    page = await ctx.newPage();
+    await login(page, adminEmail);
+    await page.goto(`${ADMIN_URL}/content`);
+    await page.getByRole('link', { name: /FIRST STEPS: подготовить/ }).click();
+    await page.getByRole('button', { name: 'Подготовить тестовый курс' }).click();
+    await page.locator('p.ok, p.error').first().waitFor({ timeout: 240_000 });
+    assert(await page.locator('p.ok').count(), `setup finished (${await page.locator('p.ok, p.error').first().innerText()})`);
+    assert(await page.getByRole('row', { name: /Опубликовано для тестировщиков.*EN-PREA1-M02-L09, EN-PREA1-M02-L10/ }).count(), 'L09 and L10 published for testers');
+    assert(await page.getByRole('row', { name: /Вы тестировщик.*да/ }).count(), 'the admin is now a tester');
+    await page.screenshot({ path: `${SHOTS}/29-admin-first-steps.png`, fullPage: true });
+    await ctx.close();
     console.log('\nADMIN E2E PASSED');
   } catch (e) {
     if (page) await page.screenshot({ path: `${SHOTS}/zz-admin-failure.png`, fullPage: true }).catch(() => undefined);
