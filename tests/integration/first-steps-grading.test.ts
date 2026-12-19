@@ -141,7 +141,8 @@ describe('FIRST STEPS grading', () => {
     const r = await rpc<{ passed: boolean; mastered: boolean; pending_skills: string[] }>(u.c, 'complete_lesson', { p_attempt_id: s.attempt_id });
     expect(r).toMatchObject({ passed: true, mastered: false, pending_skills: ['speaking'] });
     const { data: ev } = await admin.from('exercise_attempts').select('evidence').eq('attempt_id', s.attempt_id).not('evidence', 'is', null);
-    expect(ev!.map((x) => x.evidence).sort()).toEqual(['text', 'text_fallback']);
+    // listening tasks record 'audio' since D39; open tasks record text / text_fallback
+    expect(ev!.map((x) => x.evidence).filter((e) => e !== 'audio').sort()).toEqual(['text', 'text_fallback']);
   });
 
   it('6 of 8 closed fails even with both open tasks', async () => {

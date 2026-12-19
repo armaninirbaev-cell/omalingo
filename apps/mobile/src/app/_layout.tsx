@@ -88,6 +88,7 @@ function Gate() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[id]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
         <Stack.Screen name="review" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
+        <Stack.Screen name="game/[lessonId]" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
         <Stack.Screen name="settings" options={{ headerShown: true, title: '' }} />
       </Stack.Protected>
     </Stack>

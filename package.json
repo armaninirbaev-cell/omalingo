@@ -18,6 +18,8 @@
     "db:reset": "supabase db reset",
     "build:admin": "pnpm --filter admin run build",
     "export:mobile": "pnpm --filter mobile run export",
-    "content:import": "pnpm --filter @omalingo/content run content:import"
+    "content:import": "pnpm --filter @omalingo/content run content:import",
+    "content:media": "pnpm --filter @omalingo/content run content:media",
+    "e2e:first-steps": "pnpm --filter @omalingo/e2e exec node --experimental-strip-types first-steps.e2e.ts"
   }
 }

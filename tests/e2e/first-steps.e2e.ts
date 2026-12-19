@@ -1,0 +1,230 @@
+/**
+ * FIRST STEPS L09 "My name" vertical slice on the WEB build against the LOCAL Supabase stack (D35–D40):
+ * staff imports + publishes L09 into the tester-only course and uploads its synthetic draft audio (private bucket) →
+ * a tester switches to the test course in Settings → intro (words, rule, style) → 10 server-graded exercises of
+ * 7 types (one listening task via the text fallback = practice only) → result "passed, not mastered: listening" →
+ * Sentence Puzzle game (no XP) → interrupted lesson resumes → Kazakh interface.
+ *
+ * Requirements as for mobile-web.e2e.ts (WEB_DIR export with local EXPO_PUBLIC_* values, CHROME_PATH).
+ */
+import { loadAudioRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
+import { createClient } from '@supabase/supabase-js';
+import { execSync, spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { chromium, type Page } from 'playwright-core';
+
+const WEB_DIR = process.env.WEB_DIR ?? '/tmp/mobile-web';
+const PORT = Number(process.env.PORT ?? 8081);
+const SHOTS = process.env.SHOTS_DIR ?? '/tmp/e2e-shots';
+const CHROME = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
+const LESSON = 'EN-PREA1-M02-L09';
+
+const st = JSON.parse(execSync('supabase status -o json', { cwd: '../..', stdio: ['ignore', 'pipe', 'ignore'] }).toString());
+const admin = createClient(st.API_URL, st.SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const run = Date.now().toString(36);
+
+function assert(cond: unknown, msg: string): asserts cond {
+  if (!cond) throw new Error(`ASSERTION FAILED: ${msg}`);
+  console.log(`  ✓ ${msg}`);
+}
+const shot = (page: Page, name: string) => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: false });
+
+type Ex = { id: string; type: string; skill: string; payload: Record<string, unknown>; answer: Record<string, unknown> };
+type Bundle = { lesson: { id: string; exercise_ids: string[] }; exercises: Ex[] };
+const bundle = (loadLessonBundles() as Bundle[]).find((b) => b.lesson.id === LESSON)!;
+const ordered = bundle.lesson.exercise_ids.map((id) => bundle.exercises.find((e) => e.id === id)!);
+const ru = (t: unknown) => (typeof t === 'string' ? t : (t as { ru: string }).ru);
+const textOf = (list: unknown, id: unknown) => ru((list as Array<{ id: string; text: unknown }>).find((x) => x.id === id)!.text);
+
+async function setupContent() {
+  // Local stack only: detach FIRST STEPS rows left by integration tests so this run imports a clean course.
+  execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "
+    delete from private.content_bundles where lesson_external_id like 'EN-PREA1-%';
+    update public.exercises set external_id = null where external_id like 'EN-PREA1-%';
+    update public.lessons set external_id = null where external_id like 'EN-PREA1-%';
+    update public.levels set external_id = null where external_id like 'EN-PREA1-%';
+    update public.courses set external_id = null, status = 'archived' where external_id = 'EN-PREA1-FIRST-STEPS';"`);
+  const staff = createClient(st.API_URL, st.ANON_KEY, { auth: { persistSession: false } });
+  const email = `fs-staff.${run}@test.omalingo.local`;
+  const { data } = await staff.auth.signUp({ email, password: 'Secret-pass-123' });
+  await admin.from('staff_roles').insert({ user_id: data.user!.id, role: 'admin' });
+  const rpc = async (fn: string, args: Record<string, unknown>) => {
+    const r = await staff.rpc(fn, args);
+    if (r.error) throw new Error(`${fn}: ${r.error.message}`);
+    return r.data;
+  };
+  await rpc('import_canonical_lesson', { p_bundle: bundle, p_dry_run: false });
+  const { data: les } = await admin.from('lessons').select('id, level_id, levels(course_id)').eq('external_id', LESSON).single();
+  const { data: draft } = await admin.from('lesson_versions').select('id').eq('lesson_id', les!.id).eq('status', 'draft').maybeSingle();
+  if (draft) {
+    await rpc('submit_for_review', { p_version_id: draft.id });
+    await rpc('publish_lesson_version', { p_version_id: draft.id });
+  }
+  const courseId = (les!.levels as unknown as { course_id: string }).course_id;
+  const { data: lv } = await admin.from('levels').select('status').eq('id', les!.level_id).single();
+  if (lv!.status !== 'published') await rpc('set_level_status', { p_level_id: les!.level_id, p_status: 'published' });
+  const { data: co } = await admin.from('courses').select('status').eq('id', courseId).single();
+  if (co!.status !== 'published') await rpc('set_course_status', { p_course_id: courseId, p_status: 'published' });
+  await uploadMedia(staff, loadAudioRecords([LESSON]));
+
+  // The learner: an ordinary account made a tester by staff (the switch itself happens in the app).
+  const learnerEmail = `fs-tester.${run}@test.omalingo.local`;
+  const learner = createClient(st.API_URL, st.ANON_KEY, { auth: { persistSession: false } });
+  const { data: lu } = await learner.auth.signUp({ email: learnerEmail, password: 'Secret-pass-123' });
+  const r = await learner.rpc('complete_onboarding', { p_language: 'en', p_display_name: 'Арман', p_avatar_name: 'Снежок', p_timezone: 'Asia/Almaty', p_ui_locale: 'ru' });
+  if (r.error) throw new Error(r.error.message);
+  await rpc('set_tester', { p_email: learnerEmail, p_enabled: true });
+  return { learnerEmail, learnerId: lu.user!.id, lessonId: les!.id as string };
+}
+
+async function answer(page: Page, ex: Ex, n: number) {
+  const a = ex.answer; const p = ex.payload;
+  switch (ex.type) {
+    case 'match':
+      for (const [l, r] of a.pairs as [string, string][]) {
+        await page.getByRole('button', { name: textOf(p.left, l), exact: true }).click();
+        await page.getByRole('button', { name: textOf(p.right, r), exact: true }).click();
+      }
+      break;
+    case 'single_choice': case 'fill_gap':
+      if (ex.skill === 'listening') {
+        if (n === 4) {
+          await page.getByRole('button', { name: 'Не могу слушать — показать текст' }).click();
+          await page.getByText(/^Текст: /).waitFor();
+          await shot(page, '33-fs-listening-fallback');
+        } else {
+          assert(await page.getByText('Синтетический голос (черновик), не голос Омара.').isVisible(), 'synthetic draft voice is labelled');
+          await page.getByRole('button', { name: '🔊 Прослушать' }).click();
+          await shot(page, '34-fs-listening-audio');
+        }
+      }
+      await page.getByRole('radio', { name: textOf(p.options, a.option_id), exact: true }).click();
+      break;
+    case 'true_false':
+      await page.getByRole('radio', { name: a.value ? '✓ Верно' : '✕ Неверно' }).click();
+      break;
+    case 'order': case 'word_builder':
+      for (const id of a.token_ids as string[]) await page.getByRole('button', { name: textOf(p.tokens, id), exact: true }).click();
+      break;
+    case 'writing':
+      await page.getByLabel('Ваш ответ по-английски').fill('My name is Aigerim.');
+      break;
+    case 'speaking':
+      // Web build has no on-device recognition: the typed fallback is shown and labelled (practice for VOICE).
+      await page.getByLabel('Напишите фразу').fill("I'm Aigerim");
+      break;
+    default:
+      throw new Error(ex.type);
+  }
+  await page.getByRole('button', { name: 'Проверить' }).click();
+  await page.getByText('✓ Верно!').waitFor();
+}
+
+async function main() {
+  mkdirSync(SHOTS, { recursive: true });
+  const { learnerEmail, learnerId, lessonId } = await setupContent();
+  const server = spawn('npx', ['serve', '-s', WEB_DIR, '-l', String(PORT), '--no-port-switching'], { stdio: 'ignore' });
+  await new Promise((r) => setTimeout(r, 2500));
+  const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] });
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: Number(process.env.DSF ?? 1), locale: 'ru-RU', timezoneId: 'Asia/Almaty' });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+
+  try {
+    console.log('1. Sign in as tester, switch to the FIRST STEPS test course');
+    await page.goto(`http://localhost:${PORT}/`);
+    await page.getByRole('button', { name: 'Войти' }).click();
+    await page.getByLabel('Эл. почта').fill(learnerEmail);
+    await page.getByRole('textbox', { name: 'Пароль' }).fill('Secret-pass-123');
+    await page.getByRole('button', { name: 'Войти' }).click();
+    await page.getByText('Привет, Арман!').waitFor();
+    await page.goto(`http://localhost:${PORT}/settings`);
+    await page.getByText('🧪 Тестовый курс FIRST STEPS').waitFor();
+    await page.getByRole('button', { name: 'Включить тестовый курс' }).click();
+    await page.getByText('✓ Путь обучения переключён.').waitFor();
+    await shot(page, '30-fs-settings-tester');
+
+    console.log('2. Journey → L09 intro');
+    await page.goto(`http://localhost:${PORT}/journey`);
+    await page.getByText('Тестовый режим: урок открыт для проверки, контент — черновик.').waitFor();
+    await shot(page, '31-fs-journey');
+    await page.getByRole('button', { name: /My name/ }).click();
+    await page.getByText('Перед уроком').waitFor();
+    assert(await page.getByText('my name is', { exact: true }).isVisible(), 'intro shows new English words');
+    assert(await page.getByText('— меня зовут', { exact: true }).isVisible(), 'with Russian translation');
+    await page.getByRole('radio', { name: 'Fun — игровой, с барсом' }).click();
+    await page.getByText('Новая миссия! Назвать имя и понять вопрос о нём.').waitFor();
+    await shot(page, '32-fs-intro');
+    await page.getByRole('button', { name: 'Начать урок' }).click();
+
+    console.log('3. Exercises (server-graded), interrupted after 3 and resumed');
+    for (const [i, ex] of ordered.entries()) {
+      const n = i + 1;
+      await page.getByText(`Задание ${n} из ${ordered.length}`).first().waitFor();
+      if (n === 1) await shot(page, '35-fs-match');
+      await answer(page, ex, n);
+      if (n === 1) {
+        assert(await page.getByText('Вот это уровень!').isVisible(), 'Fun style line in feedback');
+        await shot(page, '36-fs-feedback');
+      }
+      await page.getByRole('button', { name: 'Далее' }).click();
+      if (n === 3) {
+        // Interruption: reload the app mid-lesson and open the lesson again.
+        await page.goto(`http://localhost:${PORT}/lesson/${lessonId}`);
+        await page.getByText('Вы продолжаете начатый урок: ваши ответы сохранены.').waitFor();
+        assert(true, 'interrupted lesson resumes with saved answers');
+        await page.getByRole('button', { name: 'Продолжить урок' }).click();
+      }
+    }
+    await page.getByRole('button', { name: 'Завершить' }).click();
+    await page.getByRole('heading', { name: 'Миссия пройдена!' }).waitFor();
+    assert(await page.getByText('Урок пройден. Чтобы освоить его полностью, выполните ещё раз:').isVisible(), 'listening via text = passed, not mastered');
+    assert(await page.getByText('• задания на слух с аудио').isVisible(), 'pending skill: listening');
+    assert(await page.getByText('Миссия пройдена! Барыс готов к следующей.').isVisible(), 'Fun complete line');
+    await shot(page, '37-fs-result');
+
+    console.log('4. Sentence Puzzle');
+    await page.getByRole('button', { name: '🎮 Мини-игра к уроку' }).click();
+    await page.getByText('🎮 Sentence Puzzle').waitFor();
+    assert(await page.getByText('Без таймера: играйте в своём темпе.').isVisible(), 'no timer');
+    for (const w of ['My', 'name', 'is', 'Omar.']) await page.getByRole('button', { name: w, exact: true }).click();
+    await shot(page, '38-fs-game');
+    await page.getByRole('button', { name: 'Проверить' }).click();
+    await page.getByText('✓ Верно!').waitFor();
+    await page.getByRole('button', { name: 'Следующий раунд' }).click();
+    for (const w of ["What's", 'your', 'name?']) await page.getByRole('button', { name: w, exact: true }).click();
+    await page.getByRole('button', { name: 'Проверить' }).click();
+    await page.getByText('✓ Верно!').waitFor();
+    await page.getByRole('button', { name: 'Завершить игру' }).click();
+    await page.getByRole('button', { name: 'Завершить игру' }).click();
+    await page.getByText('Верно 2 из 2').waitFor();
+    await shot(page, '39-fs-game-result');
+    const { data: tx } = await admin.from('transactions').select('reason').eq('reason', 'lesson_completed').eq('currency', 'xp').eq('user_id', learnerId);
+    assert(tx!.length === 1, 'exactly one XP award for the lesson; the game added none');
+
+    console.log('5. Kazakh interface');
+    await page.goto(`http://localhost:${PORT}/settings`);
+    await page.getByRole('radio', { name: 'Қазақша' }).click();
+    await page.getByText('Баптаулар').first().waitFor();
+    await page.goto(`http://localhost:${PORT}/lesson/${lessonId}`);
+    await page.getByText('Сабақ алдында').waitFor();
+    assert(await page.getByText('— менің есімім', { exact: true }).isVisible(), 'intro translations in Kazakh');
+    await shot(page, '40-fs-intro-kk');
+    await page.getByRole('button', { name: 'Сабақты бастау' }).click();
+    await page.getByText('Жұптарын тап.').waitFor();
+    await shot(page, '41-fs-match-kk');
+
+    assert(errors.length === 0, `no uncaught page errors (${errors.join(' | ')})`);
+    console.log('FIRST STEPS E2E PASSED');
+  } catch (e) {
+    await shot(page, 'fs-failure').catch(() => undefined);
+    console.error(e);
+    process.exitCode = 1;
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+}
+
+await main();

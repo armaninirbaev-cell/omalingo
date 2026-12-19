@@ -25,7 +25,8 @@ const reasonToProblem: Record<Extract<RecognitionOutcome, { kind: 'error' }>['re
  * Expo Go) and is clearly labelled: it is graded but earns no VOICE points.
  */
 export function SpeakingExercise({ question, target, lang, locked, submitting, onSubmit, listen }: {
-  question: string; target: string; lang: string; locked: boolean; submitting: boolean;
+  /** Phrase to read aloud; omitted for open answers (FIRST STEPS: "Answer What's your name?"). */
+  question: string; target?: string; lang: string; locked: boolean; submitting: boolean;
   onSubmit: (a: ExerciseAnswer) => void; listen: React.ReactNode;
 }) {
   const { t } = useTranslation();
@@ -61,10 +62,12 @@ export function SpeakingExercise({ question, target, lang, locked, submitting, o
   return (
     <View style={styles.gap}>
       <AppText variant="title" accessibilityRole="header">{question}</AppText>
-      <View style={styles.target}>
-        <AppText variant="caption" color={colors.textMuted}>{t('speak.sayAloud')}</AppText>
-        <AppText variant="heading">{target}</AppText>
-      </View>
+      {target ? (
+        <View style={styles.target}>
+          <AppText variant="caption" color={colors.textMuted}>{t('speak.sayAloud')}</AppText>
+          <AppText variant="heading">{target}</AppText>
+        </View>
+      ) : <AppText color={colors.textMuted}>{t('fs.speakFree')}</AppText>}
       {listen}
 
       {problem ? <AppText color={colors.errorText} accessibilityLiveRegion="polite">{t(`speak.${problem}`)}</AppText> : null}

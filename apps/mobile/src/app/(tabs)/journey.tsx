@@ -25,6 +25,12 @@ export default function Journey() {
       <AppText variant="title" accessibilityRole="header">{t('journey.title')}</AppText>
       <AppText color={colors.textMuted}>{t('journey.progress', { completed: p.completed, total: p.total })}</AppText>
       <ProgressBar value={p.completed} max={p.total} label={t('journey.progress', { completed: p.completed, total: p.total })} />
+      {j.data.course?.test_mode ? (
+        <Card style={{ borderColor: colors.accent }}>
+          <AppText variant="label">🧪 {j.data.course.title} · {j.data.course.cefr}</AppText>
+          <AppText variant="caption" color={colors.textMuted}>{t('fs.testMode')}</AppText>
+        </Card>
+      ) : null}
 
       {j.data.worlds.map((w) => (
         // Locked worlds are dimmed with muted colours that still meet WCAG AA, not with opacity.

@@ -73,9 +73,39 @@ export const speakingAnswer = z.union([
   z.object({ mode: z.literal('typed'), text: z.string().min(1).max(300) }),
 ]);
 export type SpeakingAnswer = z.infer<typeof speakingAnswer>;
-export type ExerciseAnswer = z.infer<typeof choiceAnswer> | z.infer<typeof textAnswer> | z.infer<typeof tokensAnswer> | SpeakingAnswer;
+// FIRST STEPS answers (graded by private.grade_structured)
+export const optionAnswer = z.object({ option_id: z.string().min(1).max(16) });
+export const booleanAnswer = z.object({ value: z.boolean() });
+export const tokenIdsAnswer = z.object({ token_ids: z.array(z.string().min(1).max(16)).min(1).max(20) });
+export const pairsAnswer = z.object({ pairs: z.array(z.tuple([z.string().max(16), z.string().max(16)])).min(1).max(8) });
+export type ExerciseAnswer = z.infer<typeof choiceAnswer> | z.infer<typeof textAnswer> | z.infer<typeof tokensAnswer> | SpeakingAnswer
+  | z.infer<typeof optionAnswer> | z.infer<typeof booleanAnswer> | z.infer<typeof tokenIdsAnswer> | z.infer<typeof pairsAnswer>;
 
 // ------------------------------------------------------------ RPC payloads
+export const mediaRef = z.object({
+  id: z.string(), kind: z.enum(['audio', 'video', 'image', 'subtitle']), path: z.string(),
+  synthetic: z.boolean(), approved: z.boolean(),
+});
+export type MediaRef = z.infer<typeof mediaRef>;
+
+const triText = z.object({ en: z.string().optional(), ru: z.string().optional(), kk: z.string().optional() });
+export const LESSON_STYLES = ['classic', 'fun', 'focus'] as const;
+export type LessonStyle = (typeof LESSON_STYLES)[number];
+/** Learner-safe lesson intro (FIRST STEPS); null for older lessons. */
+export const lessonContent = z.object({
+  title: triText.optional(),
+  goal: triText.optional(),
+  duration_minutes: z.number().optional(),
+  vocabulary: z.array(z.object({ id: z.string(), role: z.string().optional(), text: triText })).optional(),
+  grammar: z.object({ id: z.string().optional(), explanation: triText, examples: z.array(triText).optional() }).nullable().optional(),
+  styles: z.array(z.object({
+    id: z.enum(LESSON_STYLES), opening: triText, correct: triText, retry: triText, complete: triText,
+  })).optional(),
+  game_ids: z.array(z.string()).optional(),
+  video_ids: z.array(z.string()).optional(),
+});
+export type LessonContent = z.infer<typeof lessonContent>;
+
 export const exerciseSchema = z.object({
   id: z.uuid(),
   type: z.enum(EXERCISE_TYPES),
@@ -84,6 +114,10 @@ export const exerciseSchema = z.object({
   hint: z.string().nullable(),
   answered: z.boolean(),
   is_correct: z.boolean().nullable(),
+  /** FIRST STEPS: private media to play (signed URL on demand). Never includes the transcript. */
+  media: z.array(mediaRef).optional(),
+  /** The learner chose to read the text instead of listening (practice only). */
+  text_fallback: z.boolean().optional(),
 });
 export type Exercise = z.infer<typeof exerciseSchema>;
 
@@ -97,7 +131,11 @@ export const startLessonResponse = z.object({
     title: z.string(),
     objective: z.string(),
     cefr: z.enum(CEFR_LEVELS),
+    content: lessonContent.nullable().optional(),
+    style: z.enum(LESSON_STYLES).optional(),
+    test_mode: z.boolean().optional(),
   }),
+  resumed: z.boolean().optional(),
   exercises: z.array(exerciseSchema),
 });
 export type StartLessonResponse = z.infer<typeof startLessonResponse>;
@@ -122,6 +160,9 @@ export const completeLessonResponse = z.object({
   streak_extended: z.boolean(),
   stage_before: z.enum(EVOLUTION_STAGES),
   stage: z.enum(EVOLUTION_STAGES),
+  /** FIRST STEPS: mastered needs real evidence; skills answered by the text fallback stay pending. */
+  mastered: z.boolean().nullable().optional(),
+  pending_skills: z.array(z.string()).optional(),
   wallet: z.object({ xp: z.number(), lingo: z.number() }),
 });
 export type CompleteLessonResponse = z.infer<typeof completeLessonResponse>;
@@ -140,7 +181,7 @@ export type LessonNode = z.infer<typeof lessonNode>;
 
 export const journeyResponse = z.object({
   language: z.string().nullable(),
-  course: z.object({ id: z.uuid(), title: z.string(), cefr: z.enum(CEFR_LEVELS), is_seed: z.boolean() }).nullable(),
+  course: z.object({ id: z.uuid(), title: z.string(), cefr: z.enum(CEFR_LEVELS), is_seed: z.boolean(), test_mode: z.boolean().optional() }).nullable(),
   next_lesson_id: z.uuid().nullable().optional(),
   worlds: z.array(z.object({
     code: z.enum(WORLD_CODES),
@@ -244,3 +285,42 @@ export const completeReviewResponse = z.object({
   wallet: z.object({ xp: z.number(), lingo: z.number() }),
 });
 export type CompleteReviewResponse = z.infer<typeof completeReviewResponse>;
+
+// ------------------------------------------------------------ FIRST STEPS games (D40, practice: no XP)
+export const GAME_TYPES = ['word_match', 'memory', 'word_puzzle', 'true_false', 'quick_quiz', 'sound_hunter', 'guess_the_picture', 'sentence_puzzle'] as const;
+export type GameType = (typeof GAME_TYPES)[number];
+const gameItem = z.object({ id: z.string(), text: fsText });
+export const gameRound = z.object({
+  index: z.number().int(),
+  answered: z.boolean(),
+  is_correct: z.boolean().nullable(),
+  prompt: localized.optional(),
+  options: z.array(gameItem).optional(),
+  media: z.array(mediaRef).optional(),
+  tokens: z.array(gameItem).optional(),
+  statement: fsText.optional(),
+  left: z.array(gameItem).optional(),
+  right: z.array(gameItem).optional(),
+});
+export type GameRound = z.infer<typeof gameRound>;
+export const startGameResponse = z.object({
+  attempt_id: z.uuid(),
+  status: z.enum(['in_progress', 'completed', 'abandoned']),
+  game: z.object({
+    id: z.string(), type: z.enum(GAME_TYPES), skill: z.string(),
+    timer_required: z.boolean(), duration_seconds: z.number().int().nullable(),
+    rounds: z.array(gameRound).min(1),
+  }),
+});
+export type StartGameResponse = z.infer<typeof startGameResponse>;
+export const gameAnswer = z.union([
+  z.object({ option_id: z.string().min(1).max(16), mode: z.literal('text_fallback').optional() }),
+  z.object({ value: z.boolean() }),
+  z.object({ order: z.array(z.string().max(4)).min(1).max(30) }),
+  z.object({ pairs: z.array(z.tuple([z.string(), z.string()])).min(1).max(12) }),
+]);
+export type GameAnswer = z.infer<typeof gameAnswer>;
+export const submitGameRoundResponse = z.object({ is_correct: z.boolean(), correct_answer: z.record(z.string(), z.unknown()) });
+export type SubmitGameRoundResponse = z.infer<typeof submitGameRoundResponse>;
+export const completeGameResponse = z.object({ attempt_id: z.uuid(), correct: z.number().int(), total: z.number().int(), xp_awarded: z.literal(0) });
+export type CompleteGameResponse = z.infer<typeof completeGameResponse>;

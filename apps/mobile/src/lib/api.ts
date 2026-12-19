@@ -2,7 +2,9 @@ import {
   claimMissionResponse, completeLessonResponse, homeResponse, journeyResponse, startLessonResponse, submitAnswerResponse,
   aiTutorResponse, type AiTutorRequest, type ExerciseAnswer,
   completeReviewResponse, reviewSummaryResponse, startReviewResponse,
+  completeGameResponse, type GameAnswer, type LessonStyle, startGameResponse, submitGameRoundResponse,
 } from '@omalingo/domain';
+import { z as zod } from 'zod';
 import type { z } from 'zod';
 
 import { supabase } from './supabase';
@@ -27,6 +29,29 @@ export const api = {
     call('submit_review_answer', { p_session_id: sessionId, p_exercise_id: exerciseId, p_answer: answer }, submitAnswerResponse),
   completeReview: (sessionId: string) => call('complete_review', { p_session_id: sessionId }, completeReviewResponse),
   claimMission: (code: string) => call('claim_mission_reward', { p_mission_code: code }, claimMissionResponse),
+  /** "I can't listen now": the server records it first, so the answer counts as practice only. */
+  revealListeningText: (attemptId: string, exerciseId: string) =>
+    call('reveal_listening_text', { p_attempt_id: attemptId, p_exercise_id: exerciseId }, zod.object({ text: zod.string() })),
+  startGame: (lessonId: string, clientKey: string) => call('start_game', { p_lesson_id: lessonId, p_client_key: clientKey }, startGameResponse),
+  submitGameRound: (attemptId: string, round: number, answer: GameAnswer) =>
+    call('submit_game_round', { p_attempt_id: attemptId, p_round: round, p_answer: answer }, submitGameRoundResponse),
+  completeGame: (attemptId: string) => call('complete_game', { p_attempt_id: attemptId }, completeGameResponse),
+  lessonHasGame: (lessonId: string) => call('lesson_has_game', { p_lesson_id: lessonId }, zod.boolean()),
+  isTester: () => call('is_tester', {}, zod.boolean()),
+  /** Testers only: switch the learning path to a tester course (external id) or back to the regular one (null). */
+  setTestCourse: (externalId: string | null) =>
+    call('set_test_course', { p_course_external_id: externalId }, zod.object({ ok: zod.boolean() }).loose()),
+
+  async lessonStyle(userId: string): Promise<LessonStyle> {
+    const { data, error } = await supabase.from('profiles').select('lesson_style').eq('id', userId).single();
+    if (error) throw new Error(error.message);
+    return (data?.lesson_style as LessonStyle | undefined) ?? 'classic';
+  },
+
+  async setLessonStyle(style: LessonStyle, userId: string): Promise<void> {
+    const { error } = await supabase.from('profiles').update({ lesson_style: style }).eq('id', userId);
+    if (error) throw new Error(error.message);
+  },
 
   async completeOnboarding(input: {
     language: string; displayName: string; avatarName: string; timezone: string; goal: string | null; uiLocale: string;

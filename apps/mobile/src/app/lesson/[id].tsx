@@ -1,4 +1,4 @@
-import { type CompleteLessonResponse, newClientKey } from '@omalingo/domain';
+import { type CompleteLessonResponse, type LessonContent, type LessonStyle, newClientKey } from '@omalingo/domain';
 import { colors, spacing } from '@omalingo/design-tokens';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -8,7 +8,9 @@ import { View } from 'react-native';
 
 import { PracticePlayer } from '@/features/lesson/PracticePlayer';
 import { api } from '@/lib/api';
+import { styleLine } from '@/lib/localized';
 import { invalidateProgress } from '@/lib/queries';
+import { LessonIntro } from '@/features/lesson/LessonIntro';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
@@ -17,11 +19,13 @@ import { Screen } from '@/ui/Screen';
 import { ErrorView, LoadingView } from '@/ui/StatusView';
 
 export default function LessonScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const { id } = useLocalSearchParams<{ id: string }>();
   // One idempotency key per screen visit: retries of start_lesson reuse the same attempt.
   const [clientKey, setClientKey] = useState(() => newClientKey());
+  const [started, setStarted] = useState(false);
+  const [style, setStyle] = useState<LessonStyle | null>(null);
   const start = useQuery({
     queryKey: ['lesson-attempt', id, clientKey],
     queryFn: () => api.startLesson(id, clientKey),
@@ -38,28 +42,56 @@ export default function LessonScreen() {
     );
   }
   const data = start.data;
+  const content = data.lesson.content ?? null;
+  const currentStyle = style ?? data.lesson.style ?? 'classic';
+  const lang = i18n.language;
+  const allDone = data.exercises.every((e) => e.answered);
+  if (content && !started && !allDone) {
+    return (
+      <LessonIntro
+        content={content} style={currentStyle} onStyle={setStyle} testMode={!!data.lesson.test_mode}
+        resumed={!!data.resumed || data.exercises.some((e) => e.answered)} onStart={() => setStarted(true)}
+      />
+    );
+  }
   return (
     <PracticePlayer<CompleteLessonResponse>
       key={data.attempt_id}
-      title={data.lesson.title}
-      intro={data.lesson.objective}
+      title={content?.title?.en ?? data.lesson.title}
+      intro={styleLine(content?.styles, currentStyle, 'opening', lang) ?? data.lesson.objective}
       exercises={data.exercises}
       submit={(exerciseId, answer) => api.submitAnswer(data.attempt_id, exerciseId, answer)}
       complete={() => api.completeLesson(data.attempt_id)}
       onCompleted={() => invalidateProgress(qc)}
-      renderResult={(r) => <LessonResult result={r} onRestart={() => setClientKey(newClientKey())} />}
+      reveal={content ? async (exerciseId) => (await api.revealListeningText(data.attempt_id, exerciseId)).text : undefined}
+      feedbackLines={content ? {
+        correct: styleLine(content.styles, currentStyle, 'correct', lang),
+        retry: styleLine(content.styles, currentStyle, 'retry', lang),
+      } : undefined}
+      renderResult={(r) => (
+        <LessonResult result={r} content={content} style={currentStyle} lessonId={id}
+          onRestart={() => { setStarted(false); setClientKey(newClientKey()); }} />
+      )}
     />
   );
 }
 
-function LessonResult({ result: r, onRestart }: { result: CompleteLessonResponse; onRestart: () => void }) {
-  const { t } = useTranslation();
+function LessonResult({ result: r, onRestart, content, style, lessonId }: {
+  result: CompleteLessonResponse; onRestart: () => void; content: LessonContent | null; style: LessonStyle; lessonId: string;
+}) {
+  const { t, i18n } = useTranslation();
   const evolved = r.stage !== r.stage_before;
+  const completeLine = content ? styleLine(content.styles, style, 'complete', i18n.language) : null;
+  const hasGame = (content?.game_ids?.length ?? 0) > 0;
   return (
     <Screen
       footer={
         <View style={{ gap: spacing.sm }}>
           {!r.passed ? <Button title={t('lesson.tryAgain')} onPress={onRestart} /> : null}
+          {r.passed && hasGame ? (
+            <Button kind="secondary" title={t('fs.playGame')}
+              onPress={() => router.push({ pathname: '/game/[lessonId]', params: { lessonId } })} />
+          ) : null}
           <Button kind={r.passed ? 'primary' : 'secondary'} title={t('lesson.toMap')} onPress={() => router.back()} />
         </View>
       }>
@@ -68,8 +100,22 @@ function LessonResult({ result: r, onRestart }: { result: CompleteLessonResponse
           {r.passed ? t('lesson.resultPassed') : t('lesson.resultFailed')}
         </AppText>
         <AppText variant="heading">{t('lesson.score', { correct: r.correct, total: r.total })}</AppText>
-        {!r.passed ? <AppText color={colors.textMuted} style={{ textAlign: 'center' }}>{t('lesson.resultFailedBody')}</AppText> : null}
+        {!r.passed ? (
+          <AppText color={colors.textMuted} style={{ textAlign: 'center' }}>{t(content ? 'fs.resultFailedBody' : 'lesson.resultFailedBody')}</AppText>
+        ) : null}
+        {r.passed && completeLine ? <AppText style={{ textAlign: 'center' }}>{completeLine}</AppText> : null}
       </View>
+      {r.passed && r.mastered === true ? (
+        <Card><AppText variant="heading" color={colors.success}>{t('fs.mastered')}</AppText></Card>
+      ) : null}
+      {r.passed && r.mastered === false && (r.pending_skills?.length ?? 0) > 0 ? (
+        <Card>
+          <AppText>{t('fs.passedNotMastered')}</AppText>
+          {r.pending_skills!.map((s) => (
+            <AppText key={s} color={colors.textMuted}>• {s === 'speaking' ? t('fs.pendingSpeaking') : s === 'listening' ? t('fs.pendingListening') : s}</AppText>
+          ))}
+        </Card>
+      ) : null}
       {r.passed ? (
         <Card>
           <AppText variant="label" color={colors.textMuted}>{r.first_completion ? t('lesson.rewardFirst') : t('lesson.rewardRepeat')}</AppText>

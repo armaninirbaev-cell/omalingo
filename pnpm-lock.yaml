@@ -251,6 +251,9 @@ importers:
 
   tests/e2e:
     dependencies:
+      '@omalingo/content':
+        specifier: workspace:*
+        version: link:../../packages/content
       '@supabase/supabase-js':
         specifier: 2.120.1
         version: 2.120.1

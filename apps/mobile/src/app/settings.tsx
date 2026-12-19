@@ -1,5 +1,6 @@
+import { LESSON_STYLES, type LessonStyle } from '@omalingo/domain';
 import { colors, spacing } from '@omalingo/design-tokens';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -7,7 +8,7 @@ import { View } from 'react-native';
 import { UI_LOCALES } from '@/i18n';
 import { api } from '@/lib/api';
 import { deviceTimeZone } from '@/lib/device';
-import { useHome } from '@/lib/queries';
+import { invalidateProgress, useHome, useJourney } from '@/lib/queries';
 import { signOutByUser } from '@/lib/session';
 import { hasVoiceConsent, setVoiceConsent } from '@/lib/speechRecognition';
 import { useAuth } from '@/providers/AuthProvider';
@@ -19,7 +20,7 @@ import { Field } from '@/ui/Field';
 import { Screen } from '@/ui/Screen';
 import { ErrorView, InlineError, LoadingView } from '@/ui/StatusView';
 
-const UI_LOCALE_NAMES: Record<(typeof UI_LOCALES)[number], string> = { ru: 'Русский', en: 'English' };
+const UI_LOCALE_NAMES: Record<(typeof UI_LOCALES)[number], string> = { ru: 'Русский', kk: 'Қазақша', en: 'English' };
 
 export default function Settings() {
   const { t, i18n } = useTranslation();
@@ -78,7 +79,11 @@ export default function Settings() {
             })} />
           ))}
         </View>
+        {i18n.language === 'kk' ? <AppText variant="caption" color={colors.textMuted}>{t('settings.kkDraft')}</AppText> : null}
       </Card>
+
+      <LessonStyleCard userId={uid} />
+      <TesterCard />
 
       <Card>
         <AppText variant="heading">{t('settings.timezone')}</AppText>
@@ -142,5 +147,64 @@ function VoiceConsentRow() {
       <AppText>{t('settings.voiceConsent')}</AppText>
       <Button kind="secondary" title={t('settings.voiceConsentRevoke')} onPress={async () => { await setVoiceConsent(false); setState('revoked'); }} />
     </View>
+  );
+}
+
+const STYLE_LABEL = { classic: 'fs.styleClassic', fun: 'fs.styleFun', focus: 'fs.styleFocus' } as const;
+
+/** Classic / Fun / Focus: how FIRST STEPS lessons talk to the learner (same tasks and grading). */
+function LessonStyleCard({ userId }: { userId: string }) {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const style = useQuery({ queryKey: ['lesson-style', userId], queryFn: () => api.lessonStyle(userId) });
+  const [error, setError] = useState<unknown>(null);
+  const choose = async (s: LessonStyle) => {
+    setError(null);
+    try {
+      await api.setLessonStyle(s, userId);
+      await qc.invalidateQueries({ queryKey: ['lesson-style', userId] });
+    } catch (e) { setError(e); }
+  };
+  return (
+    <Card>
+      <AppText variant="heading">{t('settings.lessonStyle')}</AppText>
+      <View accessibilityRole="radiogroup" style={{ gap: spacing.sm }}>
+        {LESSON_STYLES.map((s) => (
+          <Chip key={s} label={t(STYLE_LABEL[s])} selected={style.data === s} disabled={!style.data} onPress={() => { void choose(s); }} />
+        ))}
+      </View>
+      <InlineError error={error} />
+    </Card>
+  );
+}
+
+/** Visible only to testers (server decides). Switches the learning path to the draft FIRST STEPS course and back. */
+function TesterCard() {
+  const { t } = useTranslation();
+  const qc = useQueryClient();
+  const tester = useQuery({ queryKey: ['is-tester'], queryFn: api.isTester });
+  const journey = useJourney();
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState<unknown>(null);
+  if (tester.data !== true) return null;
+  const onTestCourse = !!journey.data?.course?.test_mode;
+  const toggle = async () => {
+    setBusy(true); setError(null); setDone(false);
+    try {
+      await api.setTestCourse(onTestCourse ? null : 'EN-PREA1-FIRST-STEPS');
+      await invalidateProgress(qc);
+      setDone(true);
+    } catch (e) { setError(e); } finally { setBusy(false); }
+  };
+  return (
+    <Card style={{ borderColor: colors.accent }}>
+      <AppText variant="heading">🧪 {t('settings.testCourse')}</AppText>
+      <AppText color={colors.textMuted}>{t('settings.testCourseBody')}</AppText>
+      <Button kind={onTestCourse ? 'secondary' : 'primary'} loading={busy} disabled={journey.isLoading}
+        title={onTestCourse ? t('settings.testCourseOff') : t('settings.testCourseOn')} onPress={() => { void toggle(); }} />
+      {done ? <AppText color={colors.success} accessibilityRole="alert">✓ {t('settings.testCourseSwitched')}</AppText> : null}
+      <InlineError error={error} />
+    </Card>
   );
 }

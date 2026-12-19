@@ -23,11 +23,15 @@ interface Props<R> {
   complete: () => Promise<R>;
   onCompleted?: (result: R) => Promise<void> | void;
   renderResult: (result: R) => ReactNode;
+  /** FIRST STEPS listening fallback for the current attempt. */
+  reveal?: (exerciseId: string) => Promise<string>;
+  /** Lesson style lines (Classic / Fun / Focus) shown with the feedback. */
+  feedbackLines?: { correct: string | null; retry: string | null };
 }
 
 /** Plays a list of server-graded exercises (a lesson or a mistakes review). */
-export function PracticePlayer<R>({ title, intro, exercises, submit, complete, onCompleted, renderResult }: Props<R>) {
-  const { t } = useTranslation();
+export function PracticePlayer<R>({ title, intro, exercises, submit, complete, onCompleted, renderResult, reveal, feedbackLines }: Props<R>) {
+  const { t, i18n } = useTranslation();
   const reducer = useMemo(() => lessonReducer<R>(exercises), [exercises]);
   const [state, dispatch] = useReducer(reducer, exercises, initialLessonState<R>);
   const [busy, setBusy] = useState(false);
@@ -98,14 +102,25 @@ export function PracticePlayer<R>({ title, intro, exercises, submit, complete, o
           <AppText variant="heading" color={fb.is_correct ? colors.success : colors.errorText} accessibilityRole="alert">
             {fb.is_correct ? `✓ ${t('lesson.correct')}` : `✕ ${t('lesson.incorrect')}`}
           </AppText>
-          {!fb.is_correct ? <AppText>{t('lesson.correctAnswer', { answer: displayCorrectAnswer(ex, fb.correct_answer) })}</AppText> : null}
+          {(fb.is_correct ? feedbackLines?.correct : feedbackLines?.retry) ? (
+            <AppText>{fb.is_correct ? feedbackLines?.correct : feedbackLines?.retry}</AppText>
+          ) : null}
+          {!fb.is_correct ? (
+            <AppText>{t(isModel(fb.correct_answer) ? 'fs.modelAnswer' : 'lesson.correctAnswer', {
+              answer: displayCorrectAnswer(ex, fb.correct_answer, i18n.language, [t('fs.true'), t('fs.false')]),
+              text: displayCorrectAnswer(ex, fb.correct_answer, i18n.language),
+            })}</AppText>
+          ) : null}
           {fb.explanation ? <AppText color={colors.textMuted}>{fb.explanation}</AppText> : null}
           <Button title={t('lesson.next')} onPress={() => dispatch({ type: 'next' })} />
         </View>
       ) : undefined}>
       {header}
-      <ExerciseView key={ex.id} exercise={ex} locked={!!fb} submitting={busy} onSubmit={onSubmit} />
+      <ExerciseView key={ex.id} exercise={ex} locked={!!fb} submitting={busy} onSubmit={onSubmit}
+        reveal={reveal ? () => reveal(ex.id) : undefined} />
       <InlineError error={error} />
     </Screen>
   );
 }
+
+const isModel = (c: unknown) => !!c && typeof c === 'object' && typeof (c as { model?: unknown }).model === 'string';

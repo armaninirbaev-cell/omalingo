@@ -13,6 +13,7 @@ import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
 import { Field } from '@/ui/Field';
 
+import { FirstStepsExercise } from './FirstStepsExercise';
 import { SpeakingExercise } from './SpeakingExercise';
 
 interface Props {
@@ -20,13 +21,21 @@ interface Props {
   locked: boolean;           // true while feedback is shown or request in flight
   submitting: boolean;
   onSubmit: (answer: ExerciseAnswer) => void;
+  /** FIRST STEPS listening fallback (lesson attempts only). */
+  reveal?: () => Promise<string>;
 }
 
-export function ExerciseView({ exercise, locked, submitting, onSubmit }: Props) {
+/** FIRST STEPS DTOs carry a localized `instruction`; legacy prompts carry `question`. */
+const isFirstSteps = (ex: Exercise) => typeof ex.prompt.instruction === 'object' && ex.prompt.instruction !== null;
+
+export function ExerciseView({ exercise, locked, submitting, onSubmit, reveal }: Props) {
   const { t } = useTranslation();
   const [showHint, setShowHint] = useState(false);
 
   let body: React.ReactNode;
+  if (isFirstSteps(exercise)) {
+    return <FirstStepsExercise exercise={exercise} locked={locked} submitting={submitting} onSubmit={onSubmit} reveal={reveal} />;
+  }
   switch (exercise.type) {
     case 'multiple_choice': {
       const p = multipleChoicePrompt.safeParse(exercise.prompt);
