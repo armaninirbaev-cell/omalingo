@@ -16,8 +16,8 @@ git checkout mvp/foundation
 git pull --ff-only origin mvp/foundation
 "$PNPM" install
 
-echo "== 2/3 База тестового сервера: новые миграции. На вопрос «Do you want to push these migrations?» ответьте Y"
-"$SUPA" db push
+echo "== 2/3 База тестового сервера: новые миграции. На вопрос «Do you want to push these migrations?» выберите Yes (по умолчанию стоит No) и нажмите Enter"
+"$SUPA" db push --remote
 
 echo "== 3/3 Уроки, аудио и доступ тестировщика"
 val() { grep -h "^$1=" apps/mobile/.env.local apps/mobile/.env 2>/dev/null | head -1 | cut -d= -f2- | tr -d '"' || true; }
