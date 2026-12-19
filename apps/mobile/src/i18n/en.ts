@@ -175,6 +175,7 @@ const en: Resources = {
     correctOrder: 'Correct: {{text}}',
   },
   cinema: {
+    noPlayer: 'This version of the app has no video player. Read the scene text below and answer the questions.',
     open: '🎬 Cinema: {{title}}', subtitles: 'Subtitles', off: 'Off',
     synthetic: 'Draft animatic: synthetic voices, not Omar’s voice.',
     subtitlesNote: 'Watch without subtitles first — it trains your ear. You can turn them on at any time.',

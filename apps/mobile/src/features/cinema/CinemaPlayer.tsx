@@ -1,22 +1,29 @@
 import { type Exercise, type StartVideoResponse, type SubtitleLocale, SUBTITLE_LOCALES } from '@omalingo/domain';
 import { colors, radius, spacing } from '@omalingo/design-tokens';
-import { useEvent } from 'expo';
+import { requireOptionalNativeModule } from 'expo';
 import { router } from 'expo-router';
-import { useVideoPlayer, VideoView } from 'expo-video';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { PracticePlayer } from '@/features/lesson/PracticePlayer';
 import { api } from '@/lib/api';
 import { pick } from '@/lib/localized';
 import { signedMediaUrl } from '@/lib/media';
-import { type Cue, cueAt, parseVtt } from '@/lib/vtt';
+import { type Cue, parseVtt } from '@/lib/vtt';
 import { AppText } from '@/ui/AppText';
 import { Button } from '@/ui/Button';
 import { Card } from '@/ui/Card';
 import { Chip } from '@/ui/Chip';
 import { Screen } from '@/ui/Screen';
+
+/**
+ * expo-video is native: present in Expo Go and dev builds, but an older Expo Go or a build without it must not crash.
+ * Then the player is replaced by an honest note; the scene text and the questions still work.
+ */
+const hasVideoModule = Platform.OS === 'web' || requireOptionalNativeModule('ExpoVideo') != null;
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const LoadedVideo = hasVideoModule ? (require('./LoadedVideo') as typeof import('./LoadedVideo')).LoadedVideo : null;
 
 /** Video questions use the lesson player; ids are synthetic because the server addresses them by index. */
 const questionId = (i: number) => `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`;
@@ -104,29 +111,14 @@ function Video({ data, subs }: { data: StartVideoResponse; subs: SubtitleLocale 
   useEffect(() => {
     if (path) signedMediaUrl(path).then(setUri, () => setFailed(true));
   }, [path]);
+  const cues = useCues(data, subs);
+  if (!LoadedVideo) return <Card><AppText>{t('cinema.noPlayer')}</AppText></Card>;
   if (!path) return <Card><AppText>{t('cinema.noVideo')}</AppText></Card>;
   if (failed) return <Card><AppText color={colors.errorText}>{t('cinema.loadFailed')}</AppText></Card>;
   if (!uri) return <View style={styles.frame} />;
-  return <LoadedVideo uri={uri} data={data} subs={subs} />;
+  return <LoadedVideo uri={uri} title={data.video.title} cues={subs ? cues : []} />;
 }
 
-function LoadedVideo({ uri, data, subs }: { uri: string; data: StartVideoResponse; subs: SubtitleLocale | null }) {
-  const { t } = useTranslation();
-  const player = useVideoPlayer(uri, (p) => { p.timeUpdateEventInterval = 0.25; });
-  const { currentTime } = useEvent(player, 'timeUpdate', { currentTime: 0, currentLiveTimestamp: null, currentOffsetFromLive: null, bufferedPosition: 0 });
-  const { status } = useEvent(player, 'statusChange', { status: player.status });
-  const cues = useCues(data, subs);
-  const cue = subs ? cueAt(cues, currentTime) : null;
-  return (
-    <View style={{ gap: spacing.sm }}>
-      <VideoView player={player} style={styles.frame} nativeControls contentFit="contain" accessibilityLabel={data.video.title} />
-      {status === 'error' ? <AppText color={colors.errorText}>{t('cinema.loadFailed')}</AppText> : null}
-      <View style={styles.caption} accessibilityLiveRegion="polite">
-        <AppText variant="heading" style={{ textAlign: 'center' }}>{cue?.text ?? ' '}</AppText>
-      </View>
-    </View>
-  );
-}
 
 /** Whole scene as text in the chosen language (EN by default): works without sound and for screen readers. */
 function Transcript({ data }: { data: StartVideoResponse }) {
@@ -152,5 +144,4 @@ function Transcript({ data }: { data: StartVideoResponse }) {
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   frame: { width: '100%', aspectRatio: 16 / 9, borderRadius: radius.lg, backgroundColor: colors.surface, overflow: 'hidden' },
-  caption: { minHeight: 56, justifyContent: 'center', paddingHorizontal: spacing.sm, backgroundColor: colors.surface, borderRadius: radius.md },
 });

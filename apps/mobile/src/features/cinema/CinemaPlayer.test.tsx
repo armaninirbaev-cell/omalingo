@@ -15,7 +15,7 @@ jest.mock('expo-video', () => {
   return { useVideoPlayer: () => ({ status: 'readyToPlay' }), VideoView: (p: object) => <View testID="video" {...p} /> };
 });
 // Playback is "at 1 s": the first cue is on screen.
-jest.mock('expo', () => ({ ...jest.requireActual('expo'), useEvent: (_p: unknown, name: string, init: object) => (name === 'timeUpdate' ? { ...init, currentTime: 1 } : init) }));
+jest.mock('expo', () => ({ ...jest.requireActual('expo'), requireOptionalNativeModule: () => ({}), useEvent: (_p: unknown, name: string, init: object) => (name === 'timeUpdate' ? { ...init, currentTime: 1 } : init) }));
 jest.mock('@/lib/media', () => ({ signedMediaUrl: jest.fn(async (p: string) => `https://signed/${p}`), playMedia: jest.fn(), stopMedia: jest.fn() }));
 jest.mock('@/lib/supabase', () => ({ supabase: {} }));
 const mockSubmitVideoAnswer = jest.fn().mockResolvedValue({ is_correct: true, correct_answer: { option_id: '2' }, explanation: 'В сцене звучит: Alex' });
