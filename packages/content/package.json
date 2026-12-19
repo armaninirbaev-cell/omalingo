@@ -13,7 +13,8 @@
     "lint": "tsc --noEmit -p tsconfig.json",
     "test": "vitest run",
     "content:import": "node --experimental-strip-types src/cli.ts",
-    "content:media": "node --experimental-strip-types src/media-cli.ts"
+    "content:media": "node --experimental-strip-types src/media-cli.ts",
+    "content:test-setup": "node --experimental-strip-types src/test-setup.ts"
   },
   "dependencies": {
     "ajv": "8.20.0",
