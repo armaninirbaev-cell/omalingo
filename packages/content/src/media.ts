@@ -12,10 +12,11 @@ export const MEDIA_DIR = join(CONTENT_DIR, 'media');
 export const MEDIA_BUCKET = 'lesson-media';
 
 export interface MediaRecord {
-  id: string; kind: 'audio'; storage_path: string; locale: string; transcript: string;
-  synthetic: boolean; voice: string; status: 'draft'; rights: string; sha256: string; duration_sec: number;
-  /** Local file (not sent to the server). */
-  file: string; lesson_id: string;
+  id: string; kind: 'audio' | 'video' | 'image' | 'subtitle'; storage_path: string; locale: string | null; transcript: string | null;
+  synthetic: boolean; voice: string | null; status: 'draft'; rights: string; sha256: string | null; duration_sec: number | null;
+  lesson_external_id: string; video_external_id: string | null;
+  /** Local file and upload type (not sent to the catalogue). */
+  file: string; content_type: string;
 }
 
 interface ManifestAsset {
@@ -30,16 +31,47 @@ export function loadAudioRecords(lessonIds?: readonly string[]): MediaRecord[] {
     .map((a) => ({
       id: a.asset_id, kind: 'audio', storage_path: `first-steps/v1/${a.delivery_path}`, locale: a.locale,
       transcript: a.content, synthetic: true, voice: a.voice, status: 'draft', rights: a.rights,
-      sha256: a.sha256, duration_sec: a.duration_sec, file: join(MEDIA_DIR, a.delivery_path), lesson_id: a.lesson_id,
+      sha256: a.sha256, duration_sec: a.duration_sec, lesson_external_id: a.lesson_id, video_external_id: null,
+      file: join(MEDIA_DIR, a.delivery_path), content_type: 'audio/mpeg',
     }));
 }
+
+interface CinemaAsset {
+  asset_id: string; kind: string; lesson_id: string; delivery_path: string; cover_path: string; sha256: string; duration_sec: number;
+  rights: string; audio: string; subtitles: Array<{ locale: string; path: string }>;
+}
+
+/** The 4 animatics (synthetic voices, draft) with cover and EN/RU/KK subtitles, per canonical lesson. */
+export function loadCinemaRecords(lessonIds?: readonly string[]): MediaRecord[] {
+  const dir = join(MEDIA_DIR, 'cinema');
+  const manifest = JSON.parse(readFileSync(join(dir, 'cinema_manifest.json'), 'utf8')) as { assets: CinemaAsset[] };
+  const out: MediaRecord[] = [];
+  for (const v of manifest.assets.filter((a) => a.kind === 'video' && (!lessonIds || lessonIds.includes(a.lesson_id)))) {
+    const common = { synthetic: true, status: 'draft' as const, rights: v.rights, lesson_external_id: v.lesson_id, video_external_id: v.asset_id };
+    out.push({ ...common, id: v.asset_id, kind: 'video', storage_path: `first-steps/v1/cinema/${v.delivery_path}`, locale: 'en',
+      transcript: null, voice: 'CMU Flite (synthetic, not Omarito)', sha256: v.sha256, duration_sec: v.duration_sec,
+      file: join(dir, v.delivery_path), content_type: 'video/mp4' });
+    out.push({ ...common, id: `${v.asset_id}-COVER`, kind: 'image', storage_path: `first-steps/v1/cinema/${v.cover_path}`, locale: null,
+      transcript: null, voice: null, sha256: null, duration_sec: null, file: join(dir, v.cover_path), content_type: 'image/webp' });
+    for (const sub of v.subtitles) {
+      const file = join(CONTENT_DIR, sub.path);
+      out.push({ ...common, id: `${v.asset_id}-VTT-${sub.locale.toUpperCase()}`, kind: 'subtitle', locale: sub.locale,
+        storage_path: `first-steps/v1/${sub.path}`, transcript: null, voice: null, sha256: sha(file), duration_sec: null,
+        file, content_type: 'text/vtt' });
+    }
+  }
+  return out;
+}
+
+const sha = (file: string) => createHash('sha256').update(readFileSync(file)).digest('hex');
 
 /** Returns ids whose local file is missing or does not match the manifest checksum. */
 export function verifyMediaFiles(records: readonly MediaRecord[]): string[] {
   const bad: string[] = [];
   for (const r of records) {
     try {
-      if (createHash('sha256').update(readFileSync(r.file)).digest('hex') !== r.sha256) bad.push(r.id);
+      const actual = sha(r.file);
+      if (r.sha256 && actual !== r.sha256) bad.push(r.id);
     } catch { bad.push(r.id); }
   }
   return bad;
@@ -47,7 +79,7 @@ export function verifyMediaFiles(records: readonly MediaRecord[]): string[] {
 
 /** Server catalogue payload (no local paths). */
 export const toCatalogue = (records: readonly MediaRecord[]) =>
-  records.map(({ file: _f, lesson_id: _l, ...rest }) => rest);
+  records.map(({ file: _f, content_type: _c, ...rest }) => rest);
 
 /** Minimal client surface so tests and the CLI share one upload routine. */
 interface StorageClient {
@@ -58,7 +90,7 @@ interface StorageClient {
 
 export async function uploadMedia(c: StorageClient, records: readonly MediaRecord[]): Promise<void> {
   for (const r of records) {
-    const { error } = await c.storage.from(MEDIA_BUCKET).upload(r.storage_path, readFileSync(r.file), { contentType: 'audio/mpeg', upsert: true });
+    const { error } = await c.storage.from(MEDIA_BUCKET).upload(r.storage_path, readFileSync(r.file), { contentType: r.content_type, upsert: true });
     if (error) throw new Error(`${r.id}: ${error.message}`);
   }
   const { error } = await c.rpc('register_media_assets', { p_assets: toCatalogue(records) });

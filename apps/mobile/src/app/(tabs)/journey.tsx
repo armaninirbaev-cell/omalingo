@@ -61,7 +61,7 @@ function LessonRow({ lesson }: { lesson: LessonNode }) {
     lesson.best_score != null ? t('journey.best', { pct: Math.round(lesson.best_score * 100) }) : null,
     lesson.state !== 'completed' ? `+${lesson.xp_reward} XP` : t('journey.replay'),
   ].filter(Boolean).join(' · ');
-  return (
+  const row = (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ disabled: locked }}
@@ -81,9 +81,27 @@ function LessonRow({ lesson }: { lesson: LessonNode }) {
       </View>
     </Pressable>
   );
+  const videos = lesson.videos ?? [];
+  if (videos.length === 0) return row;
+  // Cinema stays on its canonical lesson; the map links to it (open when the lesson is open).
+  return (
+    <View style={{ gap: spacing.xs }}>
+      {row}
+      {videos.map((v) => (
+        <Pressable
+          key={v.id} accessibilityRole="button" accessibilityState={{ disabled: locked }} aria-disabled={locked} disabled={locked}
+          accessibilityLabel={t('cinema.open', { title: v.title })}
+          onPress={() => router.push({ pathname: '/video/[lessonId]', params: { lessonId: lesson.id, videoId: v.id } })}
+          style={({ pressed }) => [styles.row, styles.video, locked && styles.locked, pressed && { opacity: 0.8 }]}>
+          <AppText variant="label">{t('cinema.open', { title: v.title })}</AppText>
+        </Pressable>
+      ))}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
+  video: { marginLeft: spacing.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   row: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: minTouchTarget,
     padding: spacing.sm, borderRadius: radius.md, backgroundColor: colors.surfaceHigh,

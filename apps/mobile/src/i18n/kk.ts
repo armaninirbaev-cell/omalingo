@@ -178,7 +178,18 @@ const kk: Resources = {
     memoryHint: 'Жұптарды табыңыз: ағылшын сөзі және аудармасы.', check: 'Тексеру', next: 'Келесі раунд', finish: 'Ойынды аяқтау',
     correctOrder: 'Дұрысы: {{text}}',
   },
+  cinema: {
+    open: '🎬 Кино: {{title}}', subtitles: 'Субтитрлер', off: 'Өшірулі',
+    synthetic: 'Анимация-жоба: синтетикалық дауыстар, Омардың дауысы емес.',
+    subtitlesNote: 'Алдымен субтитрсіз көріңіз — тыңдау дағдысы жақсы жаттығады. Субтитрлерді кез келген уақытта қосуға болады.',
+    transcriptShow: 'Көрініс мәтінін көрсету', transcriptHide: 'Көрініс мәтінін жасыру',
+    questions_one: '{{count}} сұраққа жауап беру', questions_few: '{{count}} сұраққа жауап беру', questions_many: '{{count}} сұраққа жауап беру', questions_other: '{{count}} сұраққа жауап беру',
+    noVideo: 'Бейне әзірге қолжетімсіз. Көрініс мәтінін оқып, сұрақтарға жауап беруге болады.', loadFailed: 'Бейнені жүктеу мүмкін болмады. Интернетті тексеріңіз.',
+    resultTitle: 'Бейнеге сұрақтар', result: '{{total}} ішінен {{correct}} дұрыс', practice: 'Кино — жаттығу: XP берілмейді.',
+    rewatch: 'Қайта көру', done: 'Дайын',
+  },
   errors: {
+    video_not_found: 'Бейне табылмады.', question_not_found: 'Сұрақ табылмады.', video_incomplete: 'Барлық сұраққа жауап беріңіз.',
     course_not_enrolled: 'Бұл курс сізге қолжетімсіз.', forbidden: 'Құқық жеткіліксіз.', game_not_found: 'Бұл сабақта ойын жоқ.',
     round_not_found: 'Раунд табылмады.', game_incomplete: 'Барлық раундқа жауап беріңіз.', no_text_fallback: 'Бұл тапсырманың мәтіні қолжетімсіз.',
     no_mistakes_to_review: 'Қайталайтын қате жоқ.', onboarding_required: 'Алдымен қолданбамен танысуды аяқтаңыз.', exercise_not_found: 'Тапсырма табылмады.',

@@ -7,7 +7,7 @@
  *
  * Requirements as for mobile-web.e2e.ts (WEB_DIR export with local EXPO_PUBLIC_* values, CHROME_PATH).
  */
-import { loadAudioRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
+import { loadAudioRecords, loadCinemaRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
 import { createClient } from '@supabase/supabase-js';
 import { execSync, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -30,8 +30,10 @@ function assert(cond: unknown, msg: string): asserts cond {
 const shot = (page: Page, name: string) => page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: false });
 
 type Ex = { id: string; type: string; skill: string; payload: Record<string, unknown>; answer: Record<string, unknown> };
-type Bundle = { lesson: { id: string; exercise_ids: string[] }; exercises: Ex[] };
-const bundle = (loadLessonBundles() as Bundle[]).find((b) => b.lesson.id === LESSON)!;
+type Bundle = { lesson: { id: string; exercise_ids: string[] }; exercises: Ex[]; videos: Array<{ id: string; exercise_ids: string[] }> };
+const all = loadLessonBundles() as Bundle[];
+const bundle = all.find((b) => b.lesson.id === LESSON)!;
+const L10 = all.find((b) => b.lesson.id === 'EN-PREA1-M02-L10')!;
 const ordered = bundle.lesson.exercise_ids.map((id) => bundle.exercises.find((e) => e.id === id)!);
 const ru = (t: unknown) => (typeof t === 'string' ? t : (t as { ru: string }).ru);
 const textOf = (list: unknown, id: unknown) => ru((list as Array<{ id: string; text: unknown }>).find((x) => x.id === id)!.text);
@@ -53,19 +55,23 @@ async function setupContent() {
     if (r.error) throw new Error(`${fn}: ${r.error.message}`);
     return r.data;
   };
-  await rpc('import_canonical_lesson', { p_bundle: bundle, p_dry_run: false });
-  const { data: les } = await admin.from('lessons').select('id, level_id, levels(course_id)').eq('external_id', LESSON).single();
-  const { data: draft } = await admin.from('lesson_versions').select('id').eq('lesson_id', les!.id).eq('status', 'draft').maybeSingle();
-  if (draft) {
-    await rpc('submit_for_review', { p_version_id: draft.id });
-    await rpc('publish_lesson_version', { p_version_id: draft.id });
+  let lessonId = '';
+  for (const b of [bundle, L10]) {
+    await rpc('import_canonical_lesson', { p_bundle: b, p_dry_run: false });
+    const { data: les } = await admin.from('lessons').select('id, level_id, levels(course_id)').eq('external_id', b.lesson.id).single();
+    const { data: draft } = await admin.from('lesson_versions').select('id').eq('lesson_id', les!.id).eq('status', 'draft').maybeSingle();
+    if (draft) {
+      await rpc('submit_for_review', { p_version_id: draft.id });
+      await rpc('publish_lesson_version', { p_version_id: draft.id });
+    }
+    const courseId = (les!.levels as unknown as { course_id: string }).course_id;
+    const { data: lv } = await admin.from('levels').select('status').eq('id', les!.level_id).single();
+    if (lv!.status !== 'published') await rpc('set_level_status', { p_level_id: les!.level_id, p_status: 'published' });
+    const { data: co } = await admin.from('courses').select('status').eq('id', courseId).single();
+    if (co!.status !== 'published') await rpc('set_course_status', { p_course_id: courseId, p_status: 'published' });
+    if (b === bundle) lessonId = les!.id;
   }
-  const courseId = (les!.levels as unknown as { course_id: string }).course_id;
-  const { data: lv } = await admin.from('levels').select('status').eq('id', les!.level_id).single();
-  if (lv!.status !== 'published') await rpc('set_level_status', { p_level_id: les!.level_id, p_status: 'published' });
-  const { data: co } = await admin.from('courses').select('status').eq('id', courseId).single();
-  if (co!.status !== 'published') await rpc('set_course_status', { p_course_id: courseId, p_status: 'published' });
-  await uploadMedia(staff, loadAudioRecords([LESSON]));
+  await uploadMedia(staff, [...loadAudioRecords([LESSON]), ...loadCinemaRecords(['EN-PREA1-M02-L10'])]);
 
   // The learner: an ordinary account made a tester by staff (the switch itself happens in the app).
   const learnerEmail = `fs-tester.${run}@test.omalingo.local`;
@@ -74,7 +80,7 @@ async function setupContent() {
   const r = await learner.rpc('complete_onboarding', { p_language: 'en', p_display_name: 'Арман', p_avatar_name: 'Снежок', p_timezone: 'Asia/Almaty', p_ui_locale: 'ru' });
   if (r.error) throw new Error(r.error.message);
   await rpc('set_tester', { p_email: learnerEmail, p_enabled: true });
-  return { learnerEmail, learnerId: lu.user!.id, lessonId: les!.id as string };
+  return { learnerEmail, learnerId: lu.user!.id, lessonId };
 }
 
 async function answer(page: Page, ex: Ex, n: number) {
@@ -203,7 +209,35 @@ async function main() {
     const { data: tx } = await admin.from('transactions').select('reason').eq('reason', 'lesson_completed').eq('currency', 'xp').eq('user_id', learnerId);
     assert(tx!.length === 1, 'exactly one XP award for the lesson; the game added none');
 
-    console.log('5. Kazakh interface');
+    console.log('5. Cinema on L10 (linked from the map)');
+    await page.goto(`http://localhost:${PORT}/journey`);
+    await page.getByRole('button', { name: '🎬 Кино: A New Friend' }).click();
+    await page.getByText('🎬 A New Friend').waitFor();
+    assert(await page.getByText('Анимация-черновик: синтетические голоса, не голос Омара.').isVisible(), 'synthetic voices labelled');
+    assert(await page.getByRole('radio', { name: 'Выкл', checked: true }).isVisible(), 'subtitles off by default');
+    assert(await page.locator('video').count() === 1, 'video player is on the page');
+    await page.getByRole('radio', { name: 'RU' }).click();
+    await page.getByRole('button', { name: 'Показать текст сцены' }).click();
+    await page.getByText("Alex: Hi! My name is Alex.").waitFor();
+    await page.getByText('Alex: Привет! Меня зовут Алекс.').waitFor({ timeout: 10000 });
+    console.log('  ✓ scene text EN + RU works without sound');
+    await shot(page, '42-fs-cinema');
+    await page.getByRole('button', { name: 'Ответить на 5 вопросов' }).click();
+    const qs = L10.videos[0]!.exercise_ids.map((id) => L10.exercises.find((e) => e.id === id)!);
+    for (const [i, q] of qs.entries()) {
+      await page.getByText(`Задание ${i + 1} из 5`).first().waitFor();
+      if (i === 0) await shot(page, '43-fs-cinema-question');
+      await page.getByRole('radio', { name: textOf(q.payload.options, q.answer.option_id), exact: true }).click();
+      await page.getByRole('button', { name: 'Проверить' }).click();
+      await page.getByText('✓ Верно!').waitFor();
+      await page.getByRole('button', { name: 'Далее' }).click();
+    }
+    await page.getByRole('button', { name: 'Завершить' }).click();
+    await page.getByText('Верно 5 из 5').waitFor();
+    assert(await page.getByText('Кино — это практика: XP не начисляется.').first().isVisible(), 'cinema is practice, no XP');
+    await page.getByRole('button', { name: 'Готово' }).click();
+
+    console.log('6. Kazakh interface');
     await page.goto(`http://localhost:${PORT}/settings`);
     await page.getByRole('radio', { name: 'Қазақша' }).click();
     await page.getByText('Баптаулар').first().waitFor();

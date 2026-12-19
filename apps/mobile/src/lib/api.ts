@@ -3,6 +3,7 @@ import {
   aiTutorResponse, type AiTutorRequest, type ExerciseAnswer,
   completeReviewResponse, reviewSummaryResponse, startReviewResponse,
   completeGameResponse, type GameAnswer, type LessonStyle, startGameResponse, submitGameRoundResponse,
+  completeVideoResponse, startVideoResponse, type SubtitleLocale,
 } from '@omalingo/domain';
 import { z as zod } from 'zod';
 import type { z } from 'zod';
@@ -36,6 +37,11 @@ export const api = {
   submitGameRound: (attemptId: string, round: number, answer: GameAnswer) =>
     call('submit_game_round', { p_attempt_id: attemptId, p_round: round, p_answer: answer }, submitGameRoundResponse),
   completeGame: (attemptId: string) => call('complete_game', { p_attempt_id: attemptId }, completeGameResponse),
+  startVideo: (lessonId: string, videoId: string, clientKey: string) =>
+    call('start_video', { p_lesson_id: lessonId, p_video_id: videoId, p_client_key: clientKey }, startVideoResponse),
+  submitVideoAnswer: (attemptId: string, index: number, answer: ExerciseAnswer, subtitles: SubtitleLocale | null) =>
+    call('submit_video_answer', { p_attempt_id: attemptId, p_index: index, p_answer: answer, p_subtitles: subtitles }, submitAnswerResponse),
+  completeVideo: (attemptId: string) => call('complete_video', { p_attempt_id: attemptId }, completeVideoResponse),
   lessonHasGame: (lessonId: string) => call('lesson_has_game', { p_lesson_id: lessonId }, zod.boolean()),
   isTester: () => call('is_tester', {}, zod.boolean()),
   /** Testers only: switch the learning path to a tester course (external id) or back to the regular one (null). */

@@ -14,7 +14,7 @@ describe('i18n resources', () => {
   it('kk is really translated (not a copy of ru) and keeps placeholders', () => {
     const val = (o: object, k: string) => k.split('.').reduce<any>((x, p) => x[p], o) as string;
     // Words that are spelled the same in Kazakh.
-    const sameInKazakh = ['tabs.profile', 'profile.title', 'settings.account', 'games.skills.grammar'];
+    const sameInKazakh = ['tabs.profile', 'profile.title', 'settings.account', 'games.skills.grammar', 'cinema.open'];
     const same = keys(ru).filter((k) => !sameInKazakh.includes(k) && val(ru, k) === val(kk, k) && /[а-яё]/i.test(val(ru, k)));
     expect(same).toEqual([]);
     for (const k of keys(ru)) {

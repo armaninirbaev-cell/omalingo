@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# OMALINGO — обновить ТЕСТОВЫЙ сервер (ваш бесплатный dev-проект Supabase) и открыть себе урок L09 «My name».
+# OMALINGO — обновить ТЕСТОВЫЙ сервер (ваш бесплатный dev-проект Supabase) и открыть себе уроки L09 «My name» и L10 (с видео «A New Friend»).
 # Что делает: 1) берёт свежий код ветки mvp/foundation; 2) применяет новые миграции базы (supabase db push);
-# 3) загружает 20 уроков FIRST STEPS черновиками, аудио L09 в закрытое хранилище, публикует ТОЛЬКО L09
+# 3) загружает 20 уроков FIRST STEPS черновиками, аудио и видео L09–L10 в закрытое хранилище, публикует ТОЛЬКО L09 и L10
 #    в курсе «только для тестировщиков» и делает ваш аккаунт тестировщиком. Обычные ученики ничего не увидят.
 # Пароль вводится скрыто и никуда не сохраняется. Запуск: bash scripts/first-steps-test.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PNPM="${PNPM:-$HOME/.local/bin/pnpm}"
 SUPA="${SUPA:-$HOME/.local/bin/supabase}"
-LESSON="${LESSON:-EN-PREA1-M02-L09}"
+LESSON="${LESSON:-EN-PREA1-M02-L09,EN-PREA1-M02-L10}"
 
 echo "== 1/3 Код: ветка mvp/foundation"
 git fetch origin mvp/foundation

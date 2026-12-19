@@ -10,7 +10,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 
-import { loadAudioRecords, uploadMedia, verifyMediaFiles } from './media.ts';
+import { loadAudioRecords, loadCinemaRecords, uploadMedia, verifyMediaFiles } from './media.ts';
 import { checkBundle, loadLessonBundles } from './validate.ts';
 
 const arg = (name: string) => {
@@ -22,14 +22,14 @@ const env = (k: string) => {
   if (!v) { console.error(`Missing ${k}`); process.exit(2); }
   return v;
 };
-const lessonId = arg('--lesson') ?? 'EN-PREA1-M02-L09';
+const lessonIds = (arg('--lesson') ?? 'EN-PREA1-M02-L09,EN-PREA1-M02-L10').split(',').map((x) => x.trim()).filter(Boolean);
 const testerEmail = arg('--tester') ?? env('OMALINGO_STAFF_EMAIL');
 
 const bundles = loadLessonBundles() as Array<{ lesson: { id: string } }>;
 const bad = bundles.map(checkBundle).filter((c) => !c.ok);
 if (bad.length) { for (const c of bad) console.error(`✗ ${c.id}: ${c.errors[0]}`); process.exit(1); }
-if (!bundles.some((b) => b.lesson.id === lessonId)) { console.error(`Unknown lesson ${lessonId}`); process.exit(2); }
-const media = loadAudioRecords([lessonId]);
+for (const id of lessonIds) if (!bundles.some((b) => b.lesson.id === id)) { console.error(`Unknown lesson ${id}`); process.exit(2); }
+const media = [...loadAudioRecords(lessonIds), ...loadCinemaRecords(lessonIds)];
 const badMedia = verifyMediaFiles(media);
 if (badMedia.length) { console.error(`✗ audio files changed or missing: ${badMedia.join(', ')}`); process.exit(1); }
 
@@ -48,10 +48,11 @@ for (const b of bundles) {
   console.log(`   ${r.outcome === 'conflict' ? '!' : '•'} ${r.lesson}: ${r.outcome}${r.reason ? ` — ${r.reason}` : ''}`);
 }
 
-console.log(`2/4 Audio for ${lessonId} → private bucket…`);
+console.log(`2/4 Media for ${lessonIds.join(', ')} → private bucket…`);
 await uploadMedia(c, media);
-console.log(`   ${media.length} files (synthetic draft voice, not Omar)`);
+console.log(`   ${media.length} files (synthetic draft voices, not Omar)`);
 
+for (const lessonId of lessonIds) {
 console.log(`3/4 Publish ${lessonId} in the tester-only course…`);
 const { data: lesson, error: le } = await c.from('lessons').select('id, level_id, published_version_id, levels(course_id, status)').eq('external_id', lessonId).single();
 if (le || !lesson) throw new Error(`lesson lookup: ${le?.message}`);
@@ -66,8 +67,9 @@ if (level.status !== 'published') await rpc('set_level_status', { p_level_id: le
 const { data: course } = await c.from('courses').select('status, audience').eq('id', level.course_id).single();
 if (course?.audience !== 'testers') throw new Error('Refusing: the FIRST STEPS course must be tester-only');
 if (course.status !== 'published') await rpc('set_course_status', { p_course_id: level.course_id, p_status: 'published' });
+}
 
 console.log('4/4 Tester access…');
 await rpc('set_tester', { p_email: testerEmail, p_enabled: true });
-console.log(`Done. In the app: Profile → Settings → "Включить тестовый курс", then open ${lessonId} on the map.`);
+console.log(`Done. In the app: Profile → Settings → "Включить тестовый курс", then open ${lessonIds.join(', ')} on the map.`);
 process.exit(0);

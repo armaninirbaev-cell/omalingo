@@ -3,8 +3,8 @@
  * Intro content without keys, private media with signed URLs, test mode, resume, listening fallback = practice only,
  * lesson style, Sentence Puzzle and the other game graders, no XP from games, no double XP.
  */
-import { loadAudioRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
-import { completeLessonResponse, startLessonResponse } from '@omalingo/domain';
+import { loadAudioRecords, loadCinemaRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
+import { completeLessonResponse, startLessonResponse, startVideoResponse } from '@omalingo/domain';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { execSync } from 'node:child_process';
@@ -88,8 +88,8 @@ beforeAll(async () => {
     update public.levels set external_id = null where external_id like 'EN-PREA1-%';
     update public.courses set external_id = null, status = 'archived' where external_id = 'EN-PREA1-FIRST-STEPS';"`);
   // L09 is the slice; L01/L05/L07 bring the other game types (quick_quiz, memory, true_false).
-  for (const id of ['EN-PREA1-M02-L09', 'EN-PREA1-M01-L01', 'EN-PREA1-M01-L05', 'EN-PREA1-M02-L07']) await publish(byId(id));
-  await uploadMedia(editor.c, loadAudioRecords(['EN-PREA1-M02-L09']));
+  for (const id of ['EN-PREA1-M02-L09', 'EN-PREA1-M01-L01', 'EN-PREA1-M01-L05', 'EN-PREA1-M02-L07', 'EN-PREA1-M02-L10']) await publish(byId(id));
+  await uploadMedia(editor.c, [...loadAudioRecords(['EN-PREA1-M02-L09']), ...loadCinemaRecords(['EN-PREA1-M02-L10'])]);
 }, 60_000);
 
 describe('FIRST STEPS L09 delivery', () => {
@@ -241,5 +241,52 @@ describe('FIRST STEPS games', () => {
     // the pairing is not guessable from ids or order
     const right = mem.game.rounds[0]!.right as Array<{ id: string }>;
     expect(right.map((r) => r.id).every((id) => /^r[0-9a-f]{8}$/.test(id))).toBe(true);
+  });
+});
+
+describe('FIRST STEPS cinema (L10 "A New Friend")', () => {
+  type V = { id: string; exercises: Ex[]; videos: Array<{ id: string; exercise_ids: string[] }> };
+  const L10 = byId('EN-PREA1-M02-L10') as unknown as V & B;
+  const videoQ = (i: number) => L10.exercises.find((e) => e.id === L10.videos[0]!.exercise_ids[i])!;
+
+  it('map links the video on its canonical lesson; questions come without answers; subtitles en/ru/kk are private', async () => {
+    const u = await tester('fsd-v');
+    const j = await rpc<{ worlds: Array<{ levels: Array<{ lessons: Array<{ id: string; videos?: Array<{ id: string; title: string }> }> }> }> }>(u.c, 'get_journey');
+    const nodes = j.worlds.flatMap((w) => w.levels.flatMap((l) => l.lessons));
+    expect(nodes.find((n) => n.id === lessonIds.get('EN-PREA1-M02-L10'))!.videos).toEqual([{ id: 'VID-PREA1-02', title: 'A New Friend', duration_seconds: 24 }]);
+    expect(nodes.find((n) => n.id === lessonIds.get('EN-PREA1-M02-L09'))!.videos).toEqual([]);
+
+    const v = startVideoResponse.parse(await rpc(u.c, 'start_video', { p_lesson_id: lessonIds.get('EN-PREA1-M02-L10'), p_video_id: 'VID-PREA1-02', p_client_key: `fsd_v_${run}` }));
+    expect(v.questions).toHaveLength(5);
+    expect(JSON.stringify(v.questions)).not.toMatch(/option_id|feedback|"answer"/);
+    expect(v.video.file).toMatchObject({ synthetic: true, approved: false });
+    expect(v.video.subtitles.map((x) => x.locale)).toEqual(['en', 'kk', 'ru']);
+    const sub = await u.c.storage.from('lesson-media').createSignedUrl(v.video.subtitles.find((x) => x.locale === 'kk')!.path, 60);
+    expect(await (await fetch(sub.data!.signedUrl)).text()).toContain('Менің есімім Алекс');
+    const vid = await u.c.storage.from('lesson-media').createSignedUrl(v.video.file!.path, 60);
+    expect(vid.error).toBeNull();
+    expect((await fetch(vid.data!.signedUrl, { headers: { Range: 'bytes=0-15' } })).status).toBeLessThan(300);
+
+    // questions: server-graded, first answer counts, subtitles choice recorded, practice only
+    const wallet0 = (await u.c.from('wallets').select('xp_total').single()).data!.xp_total;
+    for (let i = 0; i < 5; i++) {
+      const r = await rpc<{ is_correct: boolean; explanation: string }>(u.c, 'submit_video_answer', {
+        p_attempt_id: v.attempt_id, p_index: i, p_answer: { option_id: videoQ(i).answer.option_id }, p_subtitles: i === 0 ? 'ru' : null });
+      expect(r.is_correct).toBe(true);
+      if (i === 0) expect(r.explanation).toBe('В сцене звучит: Alex');
+    }
+    expect((await rpc<{ is_correct: boolean }>(u.c, 'submit_video_answer', { p_attempt_id: v.attempt_id, p_index: 0, p_answer: { option_id: 'nope' } })).is_correct).toBe(true);
+    await expect(rpc(u.c, 'submit_video_answer', { p_attempt_id: v.attempt_id, p_index: 1, p_answer: { option_id: '1' }, p_subtitles: 'de' })).rejects.toThrow(/invalid_answer/);
+    expect(await rpc(u.c, 'complete_video', { p_attempt_id: v.attempt_id })).toEqual({ attempt_id: v.attempt_id, correct: 5, total: 5, xp_awarded: 0 });
+    expect((await u.c.from('wallets').select('xp_total').single()).data!.xp_total).toBe(wallet0);
+  });
+
+  it('non-testers cannot start the video or sign its files', async () => {
+    const u = await user('fsd-vout');
+    await rpc(u.c, 'complete_onboarding', { p_language: 'en', p_display_name: 'x', p_avatar_name: 'B', p_timezone: 'UTC' });
+    await expect(rpc(u.c, 'start_video', { p_lesson_id: lessonIds.get('EN-PREA1-M02-L10'), p_video_id: 'VID-PREA1-02', p_client_key: `fsd_vo_${run}` }))
+      .rejects.toThrow(/lesson_not_found/);
+    const path = loadCinemaRecords(['EN-PREA1-M02-L10']).find((r) => r.kind === 'video')!.storage_path;
+    expect((await u.c.storage.from('lesson-media').createSignedUrl(path, 60)).error).not.toBeNull();
   });
 });

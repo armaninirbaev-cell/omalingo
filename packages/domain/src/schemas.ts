@@ -176,6 +176,8 @@ export const lessonNode = z.object({
   coin_reward: z.number().int(),
   state: z.enum(['completed', 'available', 'locked']),
   best_score: z.number().nullable(),
+  /** FIRST STEPS cinema on its canonical lesson (link from the map). */
+  videos: z.array(z.object({ id: z.string(), title: z.string(), duration_seconds: z.number().int().nullable() })).optional(),
 });
 export type LessonNode = z.infer<typeof lessonNode>;
 
@@ -324,3 +326,25 @@ export const submitGameRoundResponse = z.object({ is_correct: z.boolean(), corre
 export type SubmitGameRoundResponse = z.infer<typeof submitGameRoundResponse>;
 export const completeGameResponse = z.object({ attempt_id: z.uuid(), correct: z.number().int(), total: z.number().int(), xp_awarded: z.literal(0) });
 export type CompleteGameResponse = z.infer<typeof completeGameResponse>;
+
+// ------------------------------------------------------------ FIRST STEPS cinema (D41, practice: no XP)
+export const SUBTITLE_LOCALES = ['en', 'ru', 'kk'] as const;
+export type SubtitleLocale = (typeof SUBTITLE_LOCALES)[number];
+export const startVideoResponse = z.object({
+  attempt_id: z.uuid(),
+  status: z.enum(['in_progress', 'completed', 'abandoned']),
+  video: z.object({
+    id: z.string(), title: z.string(), duration_seconds: z.number().int().nullable(),
+    brief: localized.nullable().optional(),
+    file: z.object({ path: z.string(), synthetic: z.boolean(), approved: z.boolean() }).nullable(),
+    cover: z.string().nullable(),
+    subtitles: z.array(z.object({ locale: z.enum(SUBTITLE_LOCALES), path: z.string() })),
+  }),
+  questions: z.array(z.object({
+    index: z.number().int(), type: z.enum(EXERCISE_TYPES), skill: z.enum(SKILLS),
+    prompt: z.record(z.string(), z.unknown()), answered: z.boolean(), is_correct: z.boolean().nullable(),
+  })),
+});
+export type StartVideoResponse = z.infer<typeof startVideoResponse>;
+export const completeVideoResponse = completeGameResponse;
+export type CompleteVideoResponse = CompleteGameResponse;

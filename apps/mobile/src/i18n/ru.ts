@@ -172,7 +172,18 @@ const ru = {
     memoryHint: 'Найдите пары: английское слово и перевод.', check: 'Проверить', next: 'Следующий раунд', finish: 'Завершить игру',
     correctOrder: 'Правильно: {{text}}',
   },
+  cinema: {
+    open: '🎬 Кино: {{title}}', subtitles: 'Субтитры', off: 'Выкл',
+    synthetic: 'Анимация-черновик: синтетические голоса, не голос Омара.',
+    subtitlesNote: 'Сначала посмотрите без субтитров — так лучше тренируется слух. Субтитры можно включить в любой момент.',
+    transcriptShow: 'Показать текст сцены', transcriptHide: 'Скрыть текст сцены',
+    questions_one: 'Ответить на {{count}} вопрос', questions_few: 'Ответить на {{count}} вопроса', questions_many: 'Ответить на {{count}} вопросов', questions_other: 'Ответить на {{count}} вопроса',
+    noVideo: 'Видео пока недоступно. Можно прочитать текст сцены и ответить на вопросы.', loadFailed: 'Не удалось загрузить видео. Проверьте интернет.',
+    resultTitle: 'Вопросы к видео', result: 'Верно {{correct}} из {{total}}', practice: 'Кино — это практика: XP не начисляется.',
+    rewatch: 'Посмотреть ещё раз', done: 'Готово',
+  },
   errors: {
+    video_not_found: 'Видео не найдено.', question_not_found: 'Вопрос не найден.', video_incomplete: 'Ответьте на все вопросы.',
     course_not_enrolled: 'Этот курс вам недоступен.', forbidden: 'Недостаточно прав.', game_not_found: 'У этого урока нет игры.',
     round_not_found: 'Раунд не найден.', game_incomplete: 'Ответьте на все раунды.', no_text_fallback: 'Текст для этого задания недоступен.',
     no_mistakes_to_review: 'Нет ошибок для повторения.', onboarding_required: 'Сначала завершите знакомство с приложением.', exercise_not_found: 'Задание не найдено.',

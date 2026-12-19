@@ -33,7 +33,8 @@ export function FirstStepsExercise({ exercise: ex, locked, submitting, onSubmit,
   const lang = i18n.language;
   const instruction = pick(ex.prompt.instruction as Loc, lang);
   const listening = ex.skill === 'listening';
-  const audio = listening ? <AudioPanel media={ex.media ?? []} revealed={!!ex.text_fallback} reveal={reveal} /> : null;
+  // Lesson tasks always carry `media` (maybe empty → honest fallback); video questions don't (the video is the audio).
+  const audio = listening && ex.media !== undefined ? <AudioPanel media={ex.media} revealed={!!ex.text_fallback} reveal={reveal} /> : null;
   const common = { instruction, locked, submitting, onSubmit, audio };
 
   switch (ex.type) {

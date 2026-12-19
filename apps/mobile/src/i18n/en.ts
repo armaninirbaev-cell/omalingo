@@ -174,7 +174,18 @@ const en: Resources = {
     memoryHint: 'Find the pairs: English word and translation.', check: 'Check', next: 'Next round', finish: 'Finish game',
     correctOrder: 'Correct: {{text}}',
   },
+  cinema: {
+    open: '🎬 Cinema: {{title}}', subtitles: 'Subtitles', off: 'Off',
+    synthetic: 'Draft animatic: synthetic voices, not Omar’s voice.',
+    subtitlesNote: 'Watch without subtitles first — it trains your ear. You can turn them on at any time.',
+    transcriptShow: 'Show the scene text', transcriptHide: 'Hide the scene text',
+    questions_one: 'Answer {{count}} question', questions_few: 'Answer {{count}} questions', questions_many: 'Answer {{count}} questions', questions_other: 'Answer {{count}} questions',
+    noVideo: 'The video is not available yet. You can read the scene text and answer the questions.', loadFailed: 'Could not load the video. Check the connection.',
+    resultTitle: 'Video questions', result: '{{correct}} of {{total}} correct', practice: 'Cinema is practice: it gives no XP.',
+    rewatch: 'Watch again', done: 'Done',
+  },
   errors: {
+    video_not_found: 'Video not found.', question_not_found: 'Question not found.', video_incomplete: 'Answer every question.',
     course_not_enrolled: 'This course is not available to you.', forbidden: 'Not allowed.', game_not_found: 'This lesson has no game.',
     round_not_found: 'Round not found.', game_incomplete: 'Answer every round.', no_text_fallback: 'No text is available for this task.',
     no_mistakes_to_review: 'No mistakes to review.', onboarding_required: 'Please finish onboarding first.', exercise_not_found: 'Exercise not found.',

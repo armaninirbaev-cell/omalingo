@@ -8,7 +8,7 @@
  */
 import { createClient } from '@supabase/supabase-js';
 
-import { loadAudioRecords, uploadMedia, verifyMediaFiles } from './media.ts';
+import { loadAudioRecords, loadCinemaRecords, uploadMedia, verifyMediaFiles } from './media.ts';
 
 const apply = process.argv.includes('--apply');
 const li = process.argv.indexOf('--lesson');
@@ -19,10 +19,10 @@ const env = (k: string) => {
   return v;
 };
 
-const records = loadAudioRecords(lessons);
+const records = [...loadAudioRecords(lessons), ...loadCinemaRecords(lessons)];
 const bad = verifyMediaFiles(records);
 if (bad.length) { console.error(`✗ missing or changed files: ${bad.join(', ')}`); process.exit(1); }
-console.log(`✓ ${records.length} audio files match the manifest (synthetic draft voice, not Omarito)`);
+console.log(`✓ ${records.length} media files match the manifests (synthetic draft voices, not Omarito)`);
 if (!apply) { console.log('Dry run only. Re-run with --apply to upload.'); process.exit(0); }
 
 const c = createClient(env('OMALINGO_SUPABASE_URL'), env('OMALINGO_SUPABASE_ANON_KEY'), { auth: { persistSession: false } });
