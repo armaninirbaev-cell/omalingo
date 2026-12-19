@@ -10,6 +10,7 @@
  * the exercise falls back to typing, labelled as such in the UI.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { requireOptionalNativeModule } from 'expo';
 import type { ExpoSpeechRecognitionModule as ModuleType } from 'expo-speech-recognition';
 import { Platform } from 'react-native';
 
@@ -20,6 +21,9 @@ type Native = typeof ModuleType;
 let cached: Native | null | undefined;
 function native(): Native | null {
   if (cached !== undefined) return cached;
+  // Expo Go has no such native module: check first, because importing the package there raises an error screen
+  // in development even when the exception is caught.
+  if (Platform.OS === 'web' || requireOptionalNativeModule('ExpoSpeechRecognition') == null) return (cached = null);
   try {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     cached = (require('expo-speech-recognition') as { ExpoSpeechRecognitionModule: Native }).ExpoSpeechRecognitionModule ?? null;
