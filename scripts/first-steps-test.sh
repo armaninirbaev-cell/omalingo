@@ -6,6 +6,8 @@
 # Пароль вводится скрыто и никуда не сохраняется. Запуск: bash scripts/first-steps-test.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+# Root package scripts call `pnpm` by name: make the local install visible to them too.
+export PATH="$HOME/.local/bin:/usr/local/bin:$PATH"
 PNPM="${PNPM:-$HOME/.local/bin/pnpm}"
 SUPA="${SUPA:-$HOME/.local/bin/supabase}"
 LESSON="${LESSON:-EN-PREA1-M02-L09,EN-PREA1-M02-L10}"
@@ -30,4 +32,4 @@ read -r -s -p "Пароль от этого аккаунта (символы н�
 OMALINGO_SUPABASE_URL="$URL" OMALINGO_SUPABASE_ANON_KEY="$ANON" OMALINGO_STAFF_EMAIL="$EMAIL" OMALINGO_STAFF_PASSWORD="$PASS" \
   "$PNPM" -s content:test-setup -- --lesson "$LESSON" --tester "$EMAIL"
 unset PASS
-echo "Готово. В приложении: Профиль → Настройки → «Включить тестовый курс», затем на карте откройте «My name»."
+echo "Готово (Done). В приложении: Профиль → Настройки → «Включить тестовый курс», затем на карте: «My name» (L09), «🎬 Кино» у L10 и «📝 Тест модуля 2»."
