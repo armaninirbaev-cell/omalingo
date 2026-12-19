@@ -57,14 +57,14 @@ function wrong(e: Ex): unknown {
 
 let editor: Awaited<ReturnType<typeof user>>;
 let courseId = '';
+
 let lessonId = '';
 
 async function learnerOnFirstSteps(tag: string) {
   const u = await user(tag);
   await rpc(u.c, 'complete_onboarding', { p_language: 'en', p_display_name: tag, p_avatar_name: 'B', p_timezone: 'UTC' });
-  // Stage 3 adds tester access to the draft course; here the profile is pointed at it directly (test DB only).
-  const r = await admin.from('language_profiles').update({ course_id: courseId }).eq('user_id', u.id).eq('language_code', 'en');
-  if (r.error) throw r.error;
+  await rpc(editor.c, 'set_tester', { p_email: `${tag}.${run}@test.omalingo.local`, p_enabled: true });
+  await rpc(u.c, 'set_test_course', { p_course_external_id: 'EN-PREA1-FIRST-STEPS' });
   return u;
 }
 async function start(u: { c: SupabaseClient }, key: string) {
@@ -87,6 +87,7 @@ beforeAll(async () => {
   await rpc(editor.c, 'submit_for_review', { p_version_id: ver!.id });
   await rpc(editor.c, 'publish_lesson_version', { p_version_id: ver!.id });
   await rpc(editor.c, 'set_level_status', { p_level_id: les!.level_id, p_status: 'published' });
+  await rpc(editor.c, 'set_course_status', { p_course_id: courseId, p_status: 'published' });
   const { data: exs } = await admin.from('exercises').select('id, external_id').eq('lesson_version_id', ver!.id);
   for (const e of exs!) extOf.set(e.id, e.external_id as string);
 });
