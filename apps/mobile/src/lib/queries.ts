@@ -11,6 +11,7 @@ export const qk = {
   evolution: ['evolution-rules'] as const,
   lessonsCount: (uid?: string) => ['lessons-count', uid] as const,
   reviewSummary: (uid?: string, lang?: string | null) => ['review-summary', uid, lang] as const,
+  assessments: (uid?: string, lang?: string | null) => ['assessments', uid, lang] as const,
 };
 
 export function useHome() {
@@ -27,6 +28,15 @@ export function useJourney(language?: string | null) {
   });
 }
 
+export function useAssessments(language?: string | null) {
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: qk.assessments(session?.user.id, language ?? null),
+    queryFn: () => api.assessments(language ?? undefined),
+    enabled: !!session,
+  });
+}
+
 export function useReviewSummary(language?: string | null) {
   const { session } = useAuth();
   return useQuery({
@@ -38,5 +48,5 @@ export function useReviewSummary(language?: string | null) {
 
 /** After any graded practice, server-derived screens must refetch. */
 export async function invalidateProgress(qc: QueryClient): Promise<void> {
-  await Promise.all(['home', 'journey', 'lessons-count', 'review-summary'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
+  await Promise.all(['home', 'journey', 'lessons-count', 'review-summary', 'assessments'].map((k) => qc.invalidateQueries({ queryKey: [k] })));
 }

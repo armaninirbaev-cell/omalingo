@@ -4,6 +4,8 @@ const KNOWN = [
   'lesson_not_found', 'lesson_locked', 'lesson_empty', 'lesson_incomplete', 'attempt_not_found',
   'attempt_closed', 'invalid_answer', 'mission_not_completed', 'mission_not_found',
   'confirmation_required', 'owner_cannot_self_delete', 'exercise_type_not_supported', 'no_mistakes_to_review', 'exercise_not_found', 'onboarding_required',
+  'video_not_found', 'video_incomplete', 'question_not_found', 'game_not_found', 'round_not_found', 'game_incomplete', 'no_text_fallback',
+  'course_not_enrolled', 'assessment_not_found', 'assessment_locked', 'assessment_incomplete',
 ] as const;
 
 export type ErrorKey = `errors.${(typeof KNOWN)[number] | 'network' | 'generic' | 'invalid_credentials' | 'weak_password' | 'email_taken' | 'invalid_code'}`;

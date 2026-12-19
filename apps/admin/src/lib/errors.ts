@@ -18,6 +18,8 @@ const MESSAGES: Record<string, string> = {
   invalid_source: 'Укажите, как созданы уроки.',
   invalid_import: 'Файл с уроками не прошёл проверку на сервере. Нажмите «Проверить», чтобы увидеть ошибки.',
   exercise_type_not_supported: 'Этот тип задания пока не поддерживается.',
+  not_independent: 'Свой собственный ответ проверить нельзя: нужна независимая проверка.',
+  review_not_pending: 'Этот ответ уже проверен.',
 };
 
 export function contentErrorMessage(raw: string | null | undefined): string {

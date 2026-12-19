@@ -222,6 +222,37 @@ async function main() {
     assert(await row.getByText('ИИ').count(), 'imported lesson is marked as AI-made in the content list');
     assert(await row.getByText(/v1 · draft/).count(), 'imported lesson is a draft');
     await ctx.close();
+
+    console.log('8. Reviewer checks a free test answer (independent review, learner not identified)');
+    const { data: lu } = await admin.auth.admin.listUsers({ perPage: 200 });
+    const learnerId = lu.users.find((u) => u.email === learnerEmail)!.id;
+    const attemptId = crypto.randomUUID();
+    const bundle = JSON.stringify({ id: 'TEST-E2E-MODULE-01', closed_min_ratio: 0.8, open_required: true, questions: [
+      { id: 'TEST-E2E-MODULE-01-Q01', type: 'speaking', prompt: { ru: 'Поздоровайся и представься.' },
+        answer: { model: 'Hello! My name is Sam.', rubric: { ru: 'Все части выполнены, смысл понятен.' } } }] }).replaceAll("'", "''");
+    execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q`, { input: `
+      insert into private.assessments(external_id, version, sha256, kind, course_external_id, module_no, bundle)
+      values ('TEST-E2E-MODULE-01', 1, 'e2e', 'module', 'E2E', 1, '${bundle}') on conflict do nothing;
+      insert into public.assessment_attempts(id, user_id, assessment_external_id, version, client_key, status, result, closed_correct, closed_total, open_total, open_accepted, open_pending, completed_at)
+      values ('${attemptId}', '${learnerId}', 'TEST-E2E-MODULE-01', 1, 'e2e-${run}', 'completed', 'pending_review', 0, 0, 1, 0, 1, now());
+      insert into public.assessment_answers(attempt_id, question_id, answer, evidence, review_status)
+      values ('${attemptId}', 'TEST-E2E-MODULE-01-Q01', '{"mode":"typed","text":"Hi, I am Dana ${run}"}', 'text_fallback', 'pending');` });
+    ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: Number(process.env.DSF ?? 1) });
+    page = await ctx.newPage();
+    await login(page, reviewerEmail);
+    await page.getByRole('link', { name: 'Проверка тестов' }).click();
+    await page.getByRole('heading', { name: 'Проверка тестов' }).waitFor();
+    const card = page.locator('.card', { hasText: `Hi, I am Dana ${run}` });
+    await card.waitFor();
+    assert(await card.getByText('набрано текстом вместо речи').count(), 'evidence type is shown (typed instead of speech)');
+    assert(!(await card.getByText(learnerEmail).count()), 'learner is not identified');
+    await page.screenshot({ path: `${SHOTS}/27-admin-test-review.png`, fullPage: true });
+    await card.getByRole('button', { name: 'Принять', exact: true }).click();
+    await page.getByRole('status').getByText('Ответ принят').waitFor();
+    const { data: att } = await admin.from('assessment_attempts').select('result, open_pending').eq('id', attemptId).single();
+    assert(att!.result === 'passed' && att!.open_pending === 0, 'accepted answer completes the test result');
+    await ctx.close();
+    execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "delete from public.assessment_attempts where assessment_external_id = 'TEST-E2E-MODULE-01'; delete from private.assessments where external_id = 'TEST-E2E-MODULE-01';"`);
     console.log('\nADMIN E2E PASSED');
   } catch (e) {
     if (page) await page.screenshot({ path: `${SHOTS}/zz-admin-failure.png`, fullPage: true }).catch(() => undefined);

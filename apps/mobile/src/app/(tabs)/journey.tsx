@@ -1,10 +1,11 @@
-import { journeyProgress, type LessonNode } from '@omalingo/domain';
+import { type AssessmentSummary, journeyProgress, type LessonNode } from '@omalingo/domain';
 import { colors, minTouchTarget, radius, spacing, worldColors } from '@omalingo/design-tokens';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
-import { useHome, useJourney } from '@/lib/queries';
+import { testTitle } from '@/features/assessment/AssessmentPlayer';
+import { useAssessments, useHome, useJourney } from '@/lib/queries';
 import { AppText } from '@/ui/AppText';
 import { Card } from '@/ui/Card';
 import { ProgressBar } from '@/ui/ProgressBar';
@@ -16,6 +17,7 @@ export default function Journey() {
   const { t } = useTranslation();
   const home = useHome();
   const j = useJourney(home.data?.profile.active_language);
+  const tests = useAssessments(home.data?.profile.active_language).data ?? [];
   if (j.isLoading) return <Screen><LoadingView /></Screen>;
   if (j.isError || !j.data) return <Screen><ErrorView error={j.error} onRetry={() => j.refetch()} /></Screen>;
   const p = journeyProgress(j.data);
@@ -42,11 +44,40 @@ export default function Journey() {
             <View key={lv.id} style={{ gap: spacing.sm, marginTop: spacing.sm }}>
               <AppText variant="label">{lv.title}</AppText>
               {lv.lessons.map((l) => <LessonRow key={l.id} lesson={l} />)}
+              {tests.filter((x) => x.kind === 'module' && x.level_id === lv.id).map((x) => <TestRow key={x.id} test={x} />)}
             </View>
           ))}
         </Card>
       ))}
+      {tests.filter((x) => x.kind === 'final').map((x) => <TestRow key={x.id} test={x} />)}
     </Screen>
+  );
+}
+
+/** Module test after the module's lessons; the final test after the map (D42). */
+function TestRow({ test }: { test: AssessmentSummary }) {
+  const { t } = useTranslation();
+  const locked = !test.available;
+  const status = locked ? t(test.kind === 'final' ? 'test.lockedFinal' : 'test.lockedModule')
+    : test.in_progress ? t('test.inProgress')
+      : test.passed ? t('test.passed')
+        : test.last?.result === 'pending_review' ? t('test.pending')
+          : test.last?.result === 'failed' ? t('test.failed') : t('test.available');
+  const title = testTitle(t, test.kind, test.module);
+  const showResult = !test.in_progress && test.last?.result === 'pending_review';
+  return (
+    <Pressable
+      accessibilityRole="button" accessibilityState={{ disabled: locked }} aria-disabled={locked} disabled={locked}
+      accessibilityLabel={`${title}, ${status}`}
+      onPress={() => router.push(showResult
+        ? { pathname: '/test/[id]', params: { id: test.id, result: test.last!.attempt_id } }
+        : { pathname: '/test/[id]', params: { id: test.id } })}
+      style={({ pressed }) => [styles.row, styles.test, !locked && styles.available, locked && styles.locked, pressed && { opacity: 0.8 }]}>
+      <AppText variant="label">
+        {title}{'\n'}
+        <AppText variant="caption" color={colors.textMuted}>{status}</AppText>
+      </AppText>
+    </Pressable>
   );
 }
 
@@ -101,6 +132,7 @@ function LessonRow({ lesson }: { lesson: LessonNode }) {
 }
 
 const styles = StyleSheet.create({
+  test: { backgroundColor: colors.surface },
   video: { marginLeft: spacing.xl, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   row: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: minTouchTarget,

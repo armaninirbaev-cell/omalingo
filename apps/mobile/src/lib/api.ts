@@ -4,6 +4,7 @@ import {
   completeReviewResponse, reviewSummaryResponse, startReviewResponse,
   completeGameResponse, type GameAnswer, type LessonStyle, startGameResponse, submitGameRoundResponse,
   completeVideoResponse, startVideoResponse, type SubtitleLocale,
+  assessmentResult, assessmentSummaries, startAssessmentResponse,
 } from '@omalingo/domain';
 import { z as zod } from 'zod';
 import type { z } from 'zod';
@@ -37,6 +38,14 @@ export const api = {
   submitGameRound: (attemptId: string, round: number, answer: GameAnswer) =>
     call('submit_game_round', { p_attempt_id: attemptId, p_round: round, p_answer: answer }, submitGameRoundResponse),
   completeGame: (attemptId: string) => call('complete_game', { p_attempt_id: attemptId }, completeGameResponse),
+  /** Module tests and the final test (D42): no feedback until the end, no XP. */
+  assessments: (language?: string) => call('get_assessments', language ? { p_language: language } : {}, assessmentSummaries),
+  startAssessment: (id: string, clientKey: string) => call('start_assessment', { p_id: id, p_client_key: clientKey }, startAssessmentResponse),
+  submitAssessmentAnswer: (attemptId: string, questionId: string, answer: ExerciseAnswer) =>
+    call('submit_assessment_answer', { p_attempt_id: attemptId, p_question_id: questionId, p_answer: answer },
+      zod.object({ saved: zod.literal(true), answered: zod.number().int(), total: zod.number().int() })),
+  finishAssessment: (attemptId: string) => call('finish_assessment', { p_attempt_id: attemptId }, assessmentResult),
+  assessmentResult: (attemptId: string) => call('get_assessment_result', { p_attempt_id: attemptId }, assessmentResult),
   startVideo: (lessonId: string, videoId: string, clientKey: string) =>
     call('start_video', { p_lesson_id: lessonId, p_video_id: videoId, p_client_key: clientKey }, startVideoResponse),
   submitVideoAnswer: (attemptId: string, index: number, answer: ExerciseAnswer, subtitles: SubtitleLocale | null) =>

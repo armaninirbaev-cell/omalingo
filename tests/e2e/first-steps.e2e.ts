@@ -7,7 +7,7 @@
  *
  * Requirements as for mobile-web.e2e.ts (WEB_DIR export with local EXPO_PUBLIC_* values, CHROME_PATH).
  */
-import { loadAudioRecords, loadCinemaRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
+import { loadAssessments, loadAudioRecords, loadCinemaRecords, loadLessonBundles, uploadMedia } from '@omalingo/content';
 import { createClient } from '@supabase/supabase-js';
 import { execSync, spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
@@ -34,6 +34,7 @@ type Bundle = { lesson: { id: string; exercise_ids: string[] }; exercises: Ex[];
 const all = loadLessonBundles() as Bundle[];
 const bundle = all.find((b) => b.lesson.id === LESSON)!;
 const L10 = all.find((b) => b.lesson.id === 'EN-PREA1-M02-L10')!;
+const M02_TEST = loadAssessments().find((t) => t.id === 'TEST-PREA1-MODULE-02')!;
 const ordered = bundle.lesson.exercise_ids.map((id) => bundle.exercises.find((e) => e.id === id)!);
 const ru = (t: unknown) => (typeof t === 'string' ? t : (t as { ru: string }).ru);
 const textOf = (list: unknown, id: unknown) => ru((list as Array<{ id: string; text: unknown }>).find((x) => x.id === id)!.text);
@@ -41,6 +42,8 @@ const textOf = (list: unknown, id: unknown) => ru((list as Array<{ id: string; t
 async function setupContent() {
   // Local stack only: detach FIRST STEPS rows left by integration tests so this run imports a clean course.
   execSync(`docker exec -i supabase_db_omalingo psql -U postgres -q -c "
+    delete from public.assessment_attempts where assessment_external_id like 'TEST-PREA1-%';
+    delete from private.assessments where external_id like 'TEST-PREA1-%';
     delete from private.content_bundles where lesson_external_id like 'EN-PREA1-%';
     update public.exercises set external_id = null where external_id like 'EN-PREA1-%';
     update public.lessons set external_id = null where external_id like 'EN-PREA1-%';
@@ -72,6 +75,8 @@ async function setupContent() {
     if (b === bundle) lessonId = les!.id;
   }
   await uploadMedia(staff, [...loadAudioRecords([LESSON]), ...loadCinemaRecords(['EN-PREA1-M02-L10'])]);
+  // Module 2 test (its module is on the map); other module tests need their modules imported first.
+  await rpc('import_assessment', { p_test: M02_TEST, p_dry_run: false });
 
   // The learner: an ordinary account made a tester by staff (the switch itself happens in the app).
   const learnerEmail = `fs-tester.${run}@test.omalingo.local`;
@@ -237,7 +242,37 @@ async function main() {
     assert(await page.getByText('Кино — это практика: XP не начисляется.').first().isVisible(), 'cinema is practice, no XP');
     await page.getByRole('button', { name: 'Готово' }).click();
 
-    console.log('6. Kazakh interface');
+    console.log('6. Module 2 test (separate from lessons, no feedback until the end)');
+    const xpCount = async () => (await admin.from('transactions').select('*', { count: 'exact', head: true }).eq('user_id', learnerId).eq('currency', 'xp')).count;
+    const xpBefore = await xpCount();
+    await page.goto(`http://localhost:${PORT}/journey`);
+    await page.getByRole('button', { name: /📝 Тест модуля 2/ }).click();
+    await page.getByText(/Заданий: 7/).waitFor();
+    assert(await page.getByText(/Аудирование в этот тест пока не входит/).first().isVisible(), 'planned listening is stated honestly');
+    await shot(page, '44-fs-test-intro');
+    await page.getByRole('button', { name: 'Начать тест' }).click();
+    for (const [i, q] of M02_TEST.questions.entries()) {
+      await page.getByText(`Тест модуля 2 · Задание ${i + 1} из 7`).first().waitFor();
+      if (q.type === 'single_choice') {
+        await page.getByRole('radio', { name: textOf(q.options, q.answer.option_id), exact: true }).click();
+      } else {
+        // Web has no on-device recognition → typed answer (speaking then stays unconfirmed)
+        await page.getByRole('textbox', { name: 'Напишите фразу' }).fill(q.answer.model!);
+      }
+      if (i === 1) await shot(page, '45-fs-test-question');
+      await page.getByRole('button', { name: 'Ответить' }).click();
+      if (i === 0) assert(!(await page.getByText('✓ Верно!').isVisible()), 'no feedback during the test');
+    }
+    await page.getByRole('button', { name: 'Завершить' }).click();
+    await page.getByText('Тест пройден!').waitFor();
+    assert(await page.getByText('Верно 6 из 6 в заданиях с вариантами (нужно 80%).').isVisible(), 'closed score from the server');
+    assert(await page.getByText('Говорение не подтверждено: ответ был набран текстом.').isVisible(), 'typed speaking is not confirmed');
+    await shot(page, '46-fs-test-result');
+    assert((await xpCount()) === xpBefore, 'the test gave no XP');
+    await page.getByRole('button', { name: 'Готово' }).click();
+    await page.getByRole('button', { name: /📝 Тест модуля 2.*Пройден/ }).waitFor();
+
+    console.log('7. Kazakh interface');
     await page.goto(`http://localhost:${PORT}/settings`);
     await page.getByRole('radio', { name: 'Қазақша' }).click();
     await page.getByText('Баптаулар').first().waitFor();

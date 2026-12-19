@@ -24,10 +24,10 @@ const reasonToProblem: Record<Extract<RecognitionOutcome, { kind: 'error' }>['re
  * was heard → submits {mode:'voice', texts}. Typed path is always available (accessibility, quiet places,
  * Expo Go) and is clearly labelled: it is graded but earns no VOICE points.
  */
-export function SpeakingExercise({ question, target, lang, locked, submitting, onSubmit, listen }: {
+export function SpeakingExercise({ question, target, lang, locked, submitting, onSubmit, listen, submitLabel }: {
   /** Phrase to read aloud; omitted for open answers (FIRST STEPS: "Answer What's your name?"). */
   question: string; target?: string; lang: string; locked: boolean; submitting: boolean;
-  onSubmit: (a: ExerciseAnswer) => void; listen: React.ReactNode;
+  onSubmit: (a: ExerciseAnswer) => void; listen: React.ReactNode; submitLabel?: string;
 }) {
   const { t } = useTranslation();
   const support = speechSupport();
@@ -102,7 +102,7 @@ export function SpeakingExercise({ question, target, lang, locked, submitting, o
           {!locked ? (
             <View style={styles.row}>
               <Button kind="secondary" title={t('speak.retry')} onPress={() => { void listenNow(); }} style={styles.flex} />
-              <Button title={t('lesson.check')} loading={submitting} style={styles.flex} onPress={() => onSubmit({ mode: 'voice', texts })} />
+              <Button title={submitLabel ?? t('lesson.check')} loading={submitting} style={styles.flex} onPress={() => onSubmit({ mode: 'voice', texts })} />
             </View>
           ) : null}
         </View>
@@ -117,7 +117,7 @@ export function SpeakingExercise({ question, target, lang, locked, submitting, o
           <AppText variant="caption" color={colors.textMuted}>{t('speak.typedNote')}</AppText>
           {!locked ? (
             <>
-              <Button title={t('lesson.check')} disabled={!typed.trim()} loading={submitting} onPress={() => onSubmit({ mode: 'typed', text: typed.trim() })} />
+              <Button title={submitLabel ?? t('lesson.check')} disabled={!typed.trim()} loading={submitting} onPress={() => onSubmit({ mode: 'typed', text: typed.trim() })} />
               {voiceAvailable ? <Button kind="ghost" title={t('speak.backToVoice')} onPress={() => { setProblem(null); setMode('idle'); }} /> : null}
             </>
           ) : null}

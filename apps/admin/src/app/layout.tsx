@@ -23,6 +23,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <nav aria-label="Основная навигация">
                 <Link href="/">Обзор</Link>
                 <Link href="/content">Контент</Link>
+                <Link href="/reviews">Проверка тестов</Link>
                 <Link href="/languages">Языки</Link>
                 <Link href="/analytics">Аналитика</Link>
                 <Link href="/audit">Журнал</Link>

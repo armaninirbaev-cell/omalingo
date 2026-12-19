@@ -25,17 +25,19 @@ interface Props {
   onSubmit: (answer: ExerciseAnswer) => void;
   /** Listening fallback: the server records the reveal and returns the spoken text. */
   reveal?: () => Promise<string>;
+  /** Button text; tests say "Answer" because nothing is checked until the end. */
+  submitLabel?: string;
 }
 
 /** FIRST STEPS exercise types (server DTOs: localized instruction, never the answer). */
-export function FirstStepsExercise({ exercise: ex, locked, submitting, onSubmit, reveal }: Props) {
+export function FirstStepsExercise({ exercise: ex, locked, submitting, onSubmit, reveal, submitLabel }: Props) {
   const { i18n } = useTranslation();
   const lang = i18n.language;
   const instruction = pick(ex.prompt.instruction as Loc, lang);
   const listening = ex.skill === 'listening';
   // Lesson tasks always carry `media` (maybe empty → honest fallback); video questions don't (the video is the audio).
   const audio = listening && ex.media !== undefined ? <AudioPanel media={ex.media} revealed={!!ex.text_fallback} reveal={reveal} /> : null;
-  const common = { instruction, locked, submitting, onSubmit, audio };
+  const common = { instruction, locked, submitting, onSubmit, audio, submitLabel };
 
   switch (ex.type) {
     case 'single_choice': case 'picture_choice': {
@@ -65,7 +67,7 @@ export function FirstStepsExercise({ exercise: ex, locked, submitting, onSubmit,
     case 'speaking': {
       const p = openSpeakingDto.safeParse(ex.prompt);
       return p.success ? (
-        <SpeakingExercise question={instruction} lang="en-US" locked={locked} submitting={submitting} onSubmit={onSubmit} listen={null} />
+        <SpeakingExercise question={instruction} lang="en-US" locked={locked} submitting={submitting} onSubmit={onSubmit} listen={null} submitLabel={submitLabel} />
       ) : <Unsupported />;
     }
     default:
@@ -79,7 +81,7 @@ function Unsupported() {
 }
 
 export type Item = { id: string; text: Loc };
-export interface Common { instruction: string; locked: boolean; submitting: boolean; onSubmit: (a: ExerciseAnswer) => void; audio: React.ReactNode }
+export interface Common { instruction: string; locked: boolean; submitting: boolean; onSubmit: (a: ExerciseAnswer) => void; audio: React.ReactNode; submitLabel?: string }
 
 function Header({ instruction, audio }: { instruction: string; audio: React.ReactNode }) {
   return (
@@ -90,7 +92,7 @@ function Header({ instruction, audio }: { instruction: string; audio: React.Reac
   );
 }
 
-export function SingleChoice({ instruction, audio, options, sentence, locked, submitting, onSubmit }: Common & { options: Item[]; sentence?: string }) {
+export function SingleChoice({ instruction, audio, submitLabel, options, sentence, locked, submitting, onSubmit }: Common & { options: Item[]; sentence?: string }) {
   const { t, i18n } = useTranslation();
   const [choice, setChoice] = useState<string | null>(null);
   const chosen = options.find((o) => o.id === choice);
@@ -104,12 +106,12 @@ export function SingleChoice({ instruction, audio, options, sentence, locked, su
           <Chip key={o.id} label={pick(o.text, i18n.language)} selected={choice === o.id} disabled={locked} onPress={() => setChoice(o.id)} />
         ))}
       </View>
-      {!locked ? <Button title={t('lesson.check')} disabled={!choice} loading={submitting} onPress={() => choice && onSubmit({ option_id: choice })} /> : null}
+      {!locked ? <Button title={submitLabel ?? t('lesson.check')} disabled={!choice} loading={submitting} onPress={() => choice && onSubmit({ option_id: choice })} /> : null}
     </View>
   );
 }
 
-export function TrueFalse({ instruction, audio, statement, locked, submitting, onSubmit }: Common & { statement: string }) {
+export function TrueFalse({ instruction, audio, submitLabel, statement, locked, submitting, onSubmit }: Common & { statement: string }) {
   const { t } = useTranslation();
   const [value, setValue] = useState<boolean | null>(null);
   return (
@@ -122,13 +124,13 @@ export function TrueFalse({ instruction, audio, statement, locked, submitting, o
         <View style={styles.flex}><Chip label={`✓ ${t('fs.true')}`} selected={value === true} disabled={locked} onPress={() => setValue(true)} /></View>
         <View style={styles.flex}><Chip label={`✕ ${t('fs.false')}`} selected={value === false} disabled={locked} onPress={() => setValue(false)} /></View>
       </View>
-      {!locked ? <Button title={t('lesson.check')} disabled={value === null} loading={submitting} onPress={() => value !== null && onSubmit({ value })} /> : null}
+      {!locked ? <Button title={submitLabel ?? t('lesson.check')} disabled={value === null} loading={submitting} onPress={() => value !== null && onSubmit({ value })} /> : null}
     </View>
   );
 }
 
 /** Tap a left item, then a right item. Pairs are numbered so they are not shown by colour alone. */
-export function Match({ instruction, audio, left, right, locked, submitting, onSubmit }: Common & { left: Item[]; right: Item[] }) {
+export function Match({ instruction, audio, submitLabel, left, right, locked, submitting, onSubmit }: Common & { left: Item[]; right: Item[] }) {
   const { t, i18n } = useTranslation();
   const [active, setActive] = useState<string | null>(null);
   const [pairs, setPairs] = useState<[string, string][]>([]);
@@ -169,14 +171,14 @@ export function Match({ instruction, audio, left, right, locked, submitting, onS
       {!locked ? (
         <View style={styles.row}>
           <Button kind="secondary" title={t('fs.matchReset')} disabled={pairs.length === 0} onPress={() => { setPairs([]); setActive(null); }} style={styles.flex} />
-          <Button title={t('lesson.check')} disabled={pairs.length !== left.length} loading={submitting} style={styles.flex} onPress={() => onSubmit({ pairs })} />
+          <Button title={submitLabel ?? t('lesson.check')} disabled={pairs.length !== left.length} loading={submitting} style={styles.flex} onPress={() => onSubmit({ pairs })} />
         </View>
       ) : null}
     </View>
   );
 }
 
-export function Tokens({ instruction, audio, tokens, letters, locked, submitting, onSubmit }: Common & { tokens: Item[]; letters: boolean }) {
+export function Tokens({ instruction, audio, submitLabel, tokens, letters, locked, submitting, onSubmit }: Common & { tokens: Item[]; letters: boolean }) {
   const { t, i18n } = useTranslation();
   const [picked, setPicked] = useState<string[]>([]);
   const text = (id: string) => pick(tokens.find((x) => x.id === id)?.text, i18n.language);
@@ -205,7 +207,7 @@ export function Tokens({ instruction, audio, tokens, letters, locked, submitting
       {!locked ? (
         <View style={styles.row}>
           <Button kind="secondary" title={t('lesson.clear')} onPress={() => setPicked([])} disabled={picked.length === 0} style={styles.flex} />
-          <Button title={t('lesson.check')} disabled={picked.length !== tokens.length} loading={submitting} style={styles.flex}
+          <Button title={submitLabel ?? t('lesson.check')} disabled={picked.length !== tokens.length} loading={submitting} style={styles.flex}
             onPress={() => onSubmit({ token_ids: picked })} />
         </View>
       ) : null}
@@ -213,7 +215,7 @@ export function Tokens({ instruction, audio, tokens, letters, locked, submitting
   );
 }
 
-function Writing({ instruction, audio, maxChars, locked, submitting, onSubmit }: Common & { maxChars: number }) {
+function Writing({ instruction, audio, submitLabel, maxChars, locked, submitting, onSubmit }: Common & { maxChars: number }) {
   const { t } = useTranslation();
   const [text, setText] = useState('');
   const ok = text.trim().length > 0;
@@ -225,7 +227,7 @@ function Writing({ instruction, audio, maxChars, locked, submitting, onSubmit }:
         autoCapitalize="sentences" autoCorrect={false} multiline
       />
       <AppText variant="caption" color={colors.textMuted}>{t('fs.charsLeft', { n: maxChars - text.length })}</AppText>
-      {!locked ? <Button title={t('lesson.check')} disabled={!ok} loading={submitting} onPress={() => onSubmit({ text: text.trim() })} /> : null}
+      {!locked ? <Button title={submitLabel ?? t('lesson.check')} disabled={!ok} loading={submitting} onPress={() => onSubmit({ text: text.trim() })} /> : null}
     </View>
   );
 }

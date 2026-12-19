@@ -1,6 +1,6 @@
 /**
  * One-step setup of the FIRST STEPS test course on a DEV Supabase project (tester-only, never "everyone"):
- *   1) validate + import all 20 lessons as drafts (idempotent: unchanged lessons are skipped),
+ *   1) validate + import all 20 lessons and the 5 tests as drafts (idempotent: unchanged items are skipped),
  *   2) upload the lesson's synthetic draft audio to the private bucket,
  *   3) publish ONLY the chosen lesson inside the tester-only course,
  *   4) mark the given account as a tester.
@@ -11,6 +11,7 @@
 import { createClient } from '@supabase/supabase-js';
 
 import { loadAudioRecords, loadCinemaRecords, uploadMedia, verifyMediaFiles } from './media.ts';
+import { checkAssessment, loadAssessments } from './assessments.ts';
 import { checkBundle, loadLessonBundles } from './validate.ts';
 
 const arg = (name: string) => {
@@ -28,6 +29,9 @@ const testerEmail = arg('--tester') ?? env('OMALINGO_STAFF_EMAIL');
 const bundles = loadLessonBundles() as Array<{ lesson: { id: string } }>;
 const bad = bundles.map(checkBundle).filter((c) => !c.ok);
 if (bad.length) { for (const c of bad) console.error(`✗ ${c.id}: ${c.errors[0]}`); process.exit(1); }
+const tests = loadAssessments();
+const badTests = tests.map(checkAssessment).filter((t) => !t.ok);
+if (badTests.length) { for (const t of badTests) console.error(`✗ ${t.id}: ${t.errors[0]}`); process.exit(1); }
 for (const id of lessonIds) if (!bundles.some((b) => b.lesson.id === id)) { console.error(`Unknown lesson ${id}`); process.exit(2); }
 const media = [...loadAudioRecords(lessonIds), ...loadCinemaRecords(lessonIds)];
 const badMedia = verifyMediaFiles(media);
@@ -46,6 +50,10 @@ console.log('1/4 Import (drafts)…');
 for (const b of bundles) {
   const r = await rpc<{ lesson: string; outcome: string; reason?: string }>('import_canonical_lesson', { p_bundle: b, p_dry_run: false });
   console.log(`   ${r.outcome === 'conflict' ? '!' : '•'} ${r.lesson}: ${r.outcome}${r.reason ? ` — ${r.reason}` : ''}`);
+}
+for (const t of tests) {
+  const r = await rpc<{ assessment: string; outcome: string }>('import_assessment', { p_test: t, p_dry_run: false });
+  console.log(`   • ${r.assessment}: ${r.outcome} (draft test: visible in tester mode only)`);
 }
 
 console.log(`2/4 Media for ${lessonIds.join(', ')} → private bucket…`);

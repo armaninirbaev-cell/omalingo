@@ -348,3 +348,42 @@ export const startVideoResponse = z.object({
 export type StartVideoResponse = z.infer<typeof startVideoResponse>;
 export const completeVideoResponse = completeGameResponse;
 export type CompleteVideoResponse = CompleteGameResponse;
+
+// ------------------------------------------------------------ FIRST STEPS tests (D42): module tests + final
+export const ASSESSMENT_RESULTS = ['passed', 'pending_review', 'failed'] as const;
+export const assessmentSummary = z.object({
+  id: z.string(), kind: z.enum(['module', 'final']), module: z.number().int().nullable(), level_id: z.uuid().nullable(),
+  status: z.enum(['draft', 'approved']), questions: z.number().int(), open_questions: z.number().int(),
+  listening_planned: z.number().int(), closed_min_ratio: z.number(), available: z.boolean(), in_progress: z.boolean(),
+  passed: z.boolean(),
+  last: z.object({
+    attempt_id: z.uuid(), result: z.enum(ASSESSMENT_RESULTS), closed_correct: z.number().int(), closed_total: z.number().int(),
+    open_pending: z.number().int(), completed_at: z.string(),
+  }).nullable(),
+});
+export type AssessmentSummary = z.infer<typeof assessmentSummary>;
+export const assessmentSummaries = z.array(assessmentSummary);
+export const assessmentQuestion = z.object({
+  id: z.string(), type: z.enum(['single_choice', 'writing', 'speaking']),
+  prompt: z.record(z.string(), z.unknown()), answered: z.boolean(),
+});
+export type AssessmentQuestion = z.infer<typeof assessmentQuestion>;
+export const startAssessmentResponse = z.object({
+  attempt_id: z.uuid(), status: z.enum(['in_progress', 'completed']), id: z.string(), kind: z.enum(['module', 'final']),
+  module: z.number().int().nullable(), closed_min_ratio: z.number(), open_required: z.boolean(), listening_planned: z.number().int(),
+  questions: z.array(assessmentQuestion).min(1),
+});
+export type StartAssessmentResponse = z.infer<typeof startAssessmentResponse>;
+export const assessmentResult = z.object({
+  attempt_id: z.uuid(), id: z.string(), kind: z.enum(['module', 'final']), module: z.number().int().nullable(),
+  status: z.literal('completed'), result: z.enum(ASSESSMENT_RESULTS),
+  closed_correct: z.number().int(), closed_total: z.number().int(), closed_min_ratio: z.number(),
+  open_total: z.number().int(), open_accepted: z.number().int(), open_pending: z.number().int(),
+  listening_planned: z.number().int(), pending_skills: z.array(z.enum(['speaking', 'listening'])), xp_awarded: z.literal(0),
+  review: z.array(z.object({
+    id: z.string(), type: z.enum(['single_choice', 'writing', 'speaking']), prompt: localized,
+    is_correct: z.boolean().optional(), review_status: z.enum(['auto_accepted', 'pending', 'accepted', 'rejected']).optional(),
+    correct: z.union([z.string(), localized]).optional(), feedback: localized.optional(),
+  })),
+});
+export type AssessmentResult = z.infer<typeof assessmentResult>;
