@@ -185,7 +185,7 @@ async function main() {
       { type: 'word_order', skill: 'grammar', prompt: { question: 'Соберите', tokens: ['бір', 'екі', 'үш'] }, answers: ['бір екі үш'] },
       { type: 'text_input', skill: 'writing', prompt: { question: 'Напишите «два»' }, answers: ['екі'] },
       { type: 'speaking', skill: 'speaking', prompt: { question: 'Скажите вслух «привет»', target_text: 'Сәлем', speech_lang: 'kk-KZ' }, answers: ['Сәлем'] },
-    ] }] } as { format: string; lessons: { title: string; objective: string; exercises: { answers: string[] }[] }[] };
+    ] }] };
     await imp.getByLabel(/вставьте JSON/).fill(JSON.stringify(bad));
     await imp.getByRole('button', { name: 'Проверить' }).click();
     await page.getByText(/урок 1 → задание 1: правильный ответ «c»/).waitFor();

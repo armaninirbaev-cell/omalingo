@@ -1,0 +1,843 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M03-L12",
+    "module_id": "EN-PREA1-M03",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Colors",
+      "ru": "Цвета",
+      "kk": "Түстер"
+    },
+    "goal": {
+      "ru": "Узнать и назвать основные цвета.",
+      "kk": "Негізгі түстерді танып, атау."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M03-L11"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-065",
+        "role": "new",
+        "text": {
+          "en": "red",
+          "ru": "красный",
+          "kk": "қызыл"
+        }
+      },
+      {
+        "id": "VOC-PREA1-066",
+        "role": "new",
+        "text": {
+          "en": "blue",
+          "ru": "синий",
+          "kk": "көк"
+        }
+      },
+      {
+        "id": "VOC-PREA1-067",
+        "role": "new",
+        "text": {
+          "en": "green",
+          "ru": "зелёный",
+          "kk": "жасыл"
+        }
+      },
+      {
+        "id": "VOC-PREA1-068",
+        "role": "new",
+        "text": {
+          "en": "yellow",
+          "ru": "жёлтый",
+          "kk": "сары"
+        }
+      },
+      {
+        "id": "VOC-PREA1-069",
+        "role": "new",
+        "text": {
+          "en": "black",
+          "ru": "чёрный",
+          "kk": "қара"
+        }
+      },
+      {
+        "id": "VOC-PREA1-070",
+        "role": "new",
+        "text": {
+          "en": "white",
+          "ru": "белый",
+          "kk": "ақ"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-12",
+      "explanation": {
+        "ru": "Цвет можно назвать одним словом: red, blue и т. д.",
+        "kk": "Түсті бір сөзбен атауға болады: red, blue және т.б."
+      },
+      "examples": [
+        {
+          "en": "red",
+          "ru": "красный",
+          "kk": "қызыл"
+        },
+        {
+          "en": "blue",
+          "ru": "синий",
+          "kk": "көк"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M03-L12-E01",
+      "EN-PREA1-M03-L12-E02",
+      "EN-PREA1-M03-L12-E03",
+      "EN-PREA1-M03-L12-E04",
+      "EN-PREA1-M03-L12-E05",
+      "EN-PREA1-M03-L12-E06",
+      "EN-PREA1-M03-L12-E07",
+      "EN-PREA1-M03-L12-E08",
+      "EN-PREA1-M03-L12-E09",
+      "EN-PREA1-M03-L12-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-12"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M03-L12-E09",
+        "EN-PREA1-M03-L12-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M03-L12-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "red"
+          },
+          {
+            "id": "l1",
+            "text": "blue"
+          },
+          {
+            "id": "l2",
+            "text": "green"
+          },
+          {
+            "id": "l3",
+            "text": "yellow"
+          }
+        ],
+        "right": [
+          {
+            "id": "r0",
+            "text": {
+              "ru": "красный",
+              "kk": "қызыл"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "зелёный",
+              "kk": "жасыл"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "жёлтый",
+              "kk": "сары"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "синий",
+              "kk": "көк"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "red — красный; blue — синий; green — зелёный; yellow — жёлтый",
+        "kk": "red — қызыл; blue — көк; green — жасыл; yellow — сары"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает red? ",
+        "kk": "red нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "жёлтый",
+              "kk": "сары"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "зелёный",
+              "kk": "жасыл"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "синий",
+              "kk": "көк"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "красный",
+              "kk": "қызыл"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "red — красный",
+        "kk": "red — қызыл"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: синий?",
+        "kk": "Ағылшынша қалай айтылады: көк?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "yellow"
+          },
+          {
+            "id": "2",
+            "text": "green"
+          },
+          {
+            "id": "3",
+            "text": "red"
+          },
+          {
+            "id": "4",
+            "text": "blue"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "blue — синий",
+        "kk": "blue — көк"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "blue"
+          },
+          {
+            "id": "2",
+            "text": "green"
+          },
+          {
+            "id": "3",
+            "text": "yellow"
+          },
+          {
+            "id": "4",
+            "text": "red"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "green — зелёный",
+        "kk": "green — жасыл"
+      },
+      "asset_ids": [
+        "AUD-PREA1-12-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "white"
+          },
+          {
+            "id": "2",
+            "text": "red"
+          },
+          {
+            "id": "3",
+            "text": "green"
+          },
+          {
+            "id": "4",
+            "text": "blue"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "white — белый",
+        "kk": "white — ақ"
+      },
+      "asset_ids": [
+        "AUD-PREA1-12-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "red = синий",
+          "kk": "red = көк"
+        }
+      },
+      "answer": {
+        "value": false
+      },
+      "feedback": {
+        "ru": "red — красный",
+        "kk": "red — қызыл"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: красный",
+        "kk": "Сөзді құрастыр: қызыл"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "e"
+          },
+          {
+            "id": "t0",
+            "text": "r"
+          },
+          {
+            "id": "t2",
+            "text": "d"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "red — красный",
+        "kk": "red — қызыл"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Какой цвет у квадрата 🟨?",
+        "kk": "🟨 шаршысының түсі қандай?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "green"
+          },
+          {
+            "id": "2",
+            "text": "red"
+          },
+          {
+            "id": "3",
+            "text": "blue"
+          },
+          {
+            "id": "4",
+            "text": "yellow"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "Yellow — жёлтый.",
+        "kk": "Yellow — сары."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши по-английски «зелёный».",
+        "kk": "«Жасыл» сөзін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "green",
+        "accepted_patterns": [
+          "green"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: green",
+        "kk": "Үлгі: green"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L12-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Назови цвета 🟥 и 🟦 на английском.",
+        "kk": "🟥 және 🟦 түстерін ағылшынша ата."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "red, blue",
+        "accepted_patterns": [
+          "red, blue"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: red, blue",
+        "kk": "Үлгі: red, blue"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-12",
+      "type": "guess_the_picture",
+      "lesson_id": "EN-PREA1-M03-L12",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "asset_id": "IMG-PREA1-12-01",
+          "options": [
+            {
+              "id": "1",
+              "text": "red"
+            },
+            {
+              "id": "2",
+              "text": "yellow"
+            },
+            {
+              "id": "3",
+              "text": "green"
+            },
+            {
+              "id": "4",
+              "text": "blue"
+            }
+          ],
+          "correct_option_id": "1"
+        },
+        {
+          "asset_id": "IMG-PREA1-12-02",
+          "options": [
+            {
+              "id": "1",
+              "text": "blue"
+            },
+            {
+              "id": "2",
+              "text": "yellow"
+            },
+            {
+              "id": "3",
+              "text": "green"
+            },
+            {
+              "id": "4",
+              "text": "red"
+            }
+          ],
+          "correct_option_id": "1"
+        },
+        {
+          "asset_id": "IMG-PREA1-12-03",
+          "options": [
+            {
+              "id": "1",
+              "text": "green"
+            },
+            {
+              "id": "2",
+              "text": "red"
+            },
+            {
+              "id": "3",
+              "text": "blue"
+            },
+            {
+              "id": "4",
+              "text": "yellow"
+            }
+          ],
+          "correct_option_id": "1"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-12-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "green",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: green",
+        "kk": "Мәтіндік режимде оқы: green"
+      }
+    },
+    {
+      "id": "AUD-PREA1-12-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "white",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: white",
+        "kk": "Мәтіндік режимде оқы: white"
+      }
+    },
+    {
+      "id": "AUD-PREA1-12-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "red",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: red",
+        "kk": "Мәтіндік режимде оқы: red"
+      }
+    },
+    {
+      "id": "AUD-PREA1-12-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "blue",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: blue",
+        "kk": "Мәтіндік режимде оқы: blue"
+      }
+    },
+    {
+      "id": "AUD-PREA1-12-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "yellow",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: yellow",
+        "kk": "Мәтіндік режимде оқы: yellow"
+      }
+    },
+    {
+      "id": "AUD-PREA1-12-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "black",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: black",
+        "kk": "Мәтіндік режимде оқы: black"
+      }
+    },
+    {
+      "id": "IMG-PREA1-12-01",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: красный",
+        "kk": "Сурет орнына сипаттама: қызыл"
+      }
+    },
+    {
+      "id": "IMG-PREA1-12-02",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: синий",
+        "kk": "Сурет орнына сипаттама: көк"
+      }
+    },
+    {
+      "id": "IMG-PREA1-12-03",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: зелёный",
+        "kk": "Сурет орнына сипаттама: жасыл"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Узнать и назвать основные цвета.",
+        "kk": "Сабақ мақсаты: Негізгі түстерді танып, атау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Узнать и назвать основные цвета.",
+        "kk": "Жаңа миссия! Негізгі түстерді танып, атау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Узнать и назвать основные цвета.",
+        "kk": "Міндет: Негізгі түстерді танып, атау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

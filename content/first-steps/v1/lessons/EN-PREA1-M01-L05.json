@@ -1,0 +1,1019 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M01-L05",
+    "module_id": "EN-PREA1-M01",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Sound review",
+      "ru": "Повторение звуков и слов",
+      "kk": "Дыбыстар мен сөздерді қайталау"
+    },
+    "goal": {
+      "ru": "Узнавать изученные слова без новых конструкций.",
+      "kk": "Жаңа құрылымсыз үйренген сөздерді тану."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M01-L04"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-027",
+        "role": "review",
+        "text": {
+          "en": "cat",
+          "ru": "кошка",
+          "kk": "мысық"
+        }
+      },
+      {
+        "id": "VOC-PREA1-031",
+        "role": "review",
+        "text": {
+          "en": "ship",
+          "ru": "корабль",
+          "kk": "кеме"
+        }
+      },
+      {
+        "id": "VOC-PREA1-035",
+        "role": "review",
+        "text": {
+          "en": "book",
+          "ru": "книга",
+          "kk": "кітап"
+        }
+      },
+      {
+        "id": "VOC-PREA1-033",
+        "role": "review",
+        "text": {
+          "en": "chair",
+          "ru": "стул",
+          "kk": "орындық"
+        }
+      },
+      {
+        "id": "VOC-PREA1-001",
+        "role": "review",
+        "text": {
+          "en": "A",
+          "ru": "буква A",
+          "kk": "A әрпі"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-05",
+      "explanation": {
+        "ru": "Повтори названия букв и слова. В ship слышим sh, в chair — ch.",
+        "kk": "Әріп атаулары мен сөздерді қайтала. ship сөзінде sh, chair сөзінде ch естіледі."
+      },
+      "examples": [
+        {
+          "en": "ship",
+          "ru": "корабль",
+          "kk": "кеме"
+        },
+        {
+          "en": "book",
+          "ru": "книга",
+          "kk": "кітап"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M01-L05-E01",
+      "EN-PREA1-M01-L05-E02",
+      "EN-PREA1-M01-L05-E03",
+      "EN-PREA1-M01-L05-E04",
+      "EN-PREA1-M01-L05-E05",
+      "EN-PREA1-M01-L05-E06",
+      "EN-PREA1-M01-L05-E07",
+      "EN-PREA1-M01-L05-E08",
+      "EN-PREA1-M01-L05-E09",
+      "EN-PREA1-M01-L05-E10"
+    ],
+    "video_ids": [
+      "VID-PREA1-01"
+    ],
+    "game_ids": [
+      "GAME-PREA1-05"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M01-L05-E09",
+        "EN-PREA1-M01-L05-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M01-L05-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "cat"
+          },
+          {
+            "id": "l1",
+            "text": "ship"
+          },
+          {
+            "id": "l2",
+            "text": "book"
+          },
+          {
+            "id": "l3",
+            "text": "chair"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ru": "корабль",
+              "kk": "кеме"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "кошка",
+              "kk": "мысық"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "cat — кошка; ship — корабль; book — книга; chair — стул",
+        "kk": "cat — мысық; ship — кеме; book — кітап; chair — орындық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает cat? ",
+        "kk": "cat нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "кошка",
+              "kk": "мысық"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "корабль",
+              "kk": "кеме"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "cat — кошка",
+        "kk": "cat — мысық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: корабль?",
+        "kk": "Ағылшынша қалай айтылады: кеме?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "ship"
+          },
+          {
+            "id": "2",
+            "text": "chair"
+          },
+          {
+            "id": "3",
+            "text": "book"
+          },
+          {
+            "id": "4",
+            "text": "cat"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "ship — корабль",
+        "kk": "ship — кеме"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "chair"
+          },
+          {
+            "id": "2",
+            "text": "book"
+          },
+          {
+            "id": "3",
+            "text": "cat"
+          },
+          {
+            "id": "4",
+            "text": "ship"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "book — книга",
+        "kk": "book — кітап"
+      },
+      "asset_ids": [
+        "AUD-PREA1-05-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "A"
+          },
+          {
+            "id": "2",
+            "text": "ship"
+          },
+          {
+            "id": "3",
+            "text": "cat"
+          },
+          {
+            "id": "4",
+            "text": "book"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "A — буква A",
+        "kk": "A — A әрпі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-05-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "cat = кошка",
+          "kk": "cat = мысық"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "cat — кошка",
+        "kk": "cat — мысық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: кошка",
+        "kk": "Сөзді құрастыр: мысық"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "a"
+          },
+          {
+            "id": "t0",
+            "text": "c"
+          },
+          {
+            "id": "t2",
+            "text": "t"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "cat — кошка",
+        "kk": "cat — мысық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E08",
+      "type": "single_choice",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Какое слово содержит sh в начале?",
+        "kk": "Қай сөз sh тіркесінен басталады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "cat"
+          },
+          {
+            "id": "2",
+            "text": "chair"
+          },
+          {
+            "id": "3",
+            "text": "ship"
+          },
+          {
+            "id": "4",
+            "text": "book"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Ship начинается с sh.",
+        "kk": "Ship sh тіркесінен басталады."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши по-английски «книга» и «корабль» через запятую.",
+        "kk": "«Кітап» пен «кеме» сөздерін ағылшынша үтірмен бөліп жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "book, ship",
+        "accepted_patterns": [
+          "book, ship"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: book, ship",
+        "kk": "Үлгі: book, ship"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L05-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Назови по-английски кошку, стул и книгу.",
+        "kk": "Мысық, орындық және кітапты ағылшынша ата."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "cat, chair, book",
+        "accepted_patterns": [
+          "cat, chair, book"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: cat, chair, book",
+        "kk": "Үлгі: cat, chair, book"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "VID-PREA1-01-Q01",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Что назвал Омар первым?",
+        "kk": "Омар бірінші нені атады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Cat"
+          },
+          {
+            "id": "2",
+            "text": "Ship"
+          },
+          {
+            "id": "3",
+            "text": "Book"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Cat",
+        "kk": "Көріністе айтылғаны: Cat"
+      },
+      "asset_ids": [
+        "VID-PREA1-01"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-01-Q02",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какое слово прозвучало вторым?",
+        "kk": "Екінші қандай сөз айтылды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Ship"
+          },
+          {
+            "id": "2",
+            "text": "Cat"
+          },
+          {
+            "id": "3",
+            "text": "Chair"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Ship",
+        "kk": "Көріністе айтылғаны: Ship"
+      },
+      "asset_ids": [
+        "VID-PREA1-01"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-01-Q03",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какое слово прозвучало третьим?",
+        "kk": "Үшінші қандай сөз айтылды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Ship"
+          },
+          {
+            "id": "2",
+            "text": "Chair"
+          },
+          {
+            "id": "3",
+            "text": "Book"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Book",
+        "kk": "Көріністе айтылғаны: Book"
+      },
+      "asset_ids": [
+        "VID-PREA1-01"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-01-Q04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какое слово прозвучало последним?",
+        "kk": "Соңғы қандай сөз айтылды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Chair"
+          },
+          {
+            "id": "2",
+            "text": "Book"
+          },
+          {
+            "id": "3",
+            "text": "Cat"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Chair",
+        "kk": "Көріністе айтылғаны: Chair"
+      },
+      "asset_ids": [
+        "VID-PREA1-01"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-01-Q05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "В каком услышанном слове есть sh?",
+        "kk": "Естіген қай сөзде sh бар?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Book"
+          },
+          {
+            "id": "2",
+            "text": "Chair"
+          },
+          {
+            "id": "3",
+            "text": "Ship"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Ship",
+        "kk": "Көріністе айтылғаны: Ship"
+      },
+      "asset_ids": [
+        "VID-PREA1-01"
+      ],
+      "required": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "VID-PREA1-01",
+      "title": "First Sounds",
+      "duration_seconds": 24,
+      "asset_id": "VID-PREA1-01",
+      "subtitle_asset_id": "VID-PREA1-01-VTT",
+      "status": "planned",
+      "genre": "animation",
+      "scene_brief": {
+        "ru": "Барыс находит четыре изображения по голосу Омара.",
+        "kk": "Барыс Омардың дауысы арқылы төрт суретті табады."
+      },
+      "cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 5700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Cat",
+            "ru": "Кошка",
+            "kk": "Мысық"
+          }
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Ship",
+            "ru": "Корабль",
+            "kk": "Кеме"
+          }
+        },
+        {
+          "start_ms": 12000,
+          "end_ms": 17700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Book",
+            "ru": "Книга",
+            "kk": "Кітап"
+          }
+        },
+        {
+          "start_ms": 18000,
+          "end_ms": 23700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Chair",
+            "ru": "Стул",
+            "kk": "Орындық"
+          }
+        }
+      ],
+      "exercise_ids": [
+        "VID-PREA1-01-Q01",
+        "VID-PREA1-01-Q02",
+        "VID-PREA1-01-Q03",
+        "VID-PREA1-01-Q04",
+        "VID-PREA1-01-Q05"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "GAME-PREA1-05",
+      "type": "memory",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "left": "cat",
+              "right": {
+                "ru": "кошка",
+                "kk": "мысық"
+              }
+            },
+            {
+              "left": "ship",
+              "right": {
+                "ru": "корабль",
+                "kk": "кеме"
+              }
+            },
+            {
+              "left": "book",
+              "right": {
+                "ru": "книга",
+                "kk": "кітап"
+              }
+            },
+            {
+              "left": "chair",
+              "right": {
+                "ru": "стул",
+                "kk": "орындық"
+              }
+            }
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-05-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "book",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: book",
+        "kk": "Мәтіндік режимде оқы: book"
+      }
+    },
+    {
+      "id": "AUD-PREA1-05-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "A",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: A",
+        "kk": "Мәтіндік режимде оқы: A"
+      }
+    },
+    {
+      "id": "AUD-PREA1-05-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "cat",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: cat",
+        "kk": "Мәтіндік режимде оқы: cat"
+      }
+    },
+    {
+      "id": "AUD-PREA1-05-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "ship",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: ship",
+        "kk": "Мәтіндік режимде оқы: ship"
+      }
+    },
+    {
+      "id": "AUD-PREA1-05-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "chair",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: chair",
+        "kk": "Мәтіндік режимде оқы: chair"
+      }
+    },
+    {
+      "id": "VID-PREA1-01",
+      "type": "video",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Omar: Cat\nOmar: Ship\nOmar: Book\nOmar: Chair",
+      "fallback": {
+        "ru": "Прочитай диалог; аудирование не оценивается.",
+        "kk": "Диалогті оқы; тыңдалым бағаланбайды."
+      }
+    },
+    {
+      "id": "VID-PREA1-01-VTT",
+      "type": "subtitle",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Прочитай диалог; аудирование не оценивается.",
+        "kk": "Диалогті оқы; тыңдалым бағаланбайды."
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Узнавать изученные слова без новых конструкций.",
+        "kk": "Сабақ мақсаты: Жаңа құрылымсыз үйренген сөздерді тану."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Узнавать изученные слова без новых конструкций.",
+        "kk": "Жаңа миссия! Жаңа құрылымсыз үйренген сөздерді тану."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Узнавать изученные слова без новых конструкций.",
+        "kk": "Міндет: Жаңа құрылымсыз үйренген сөздерді тану."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

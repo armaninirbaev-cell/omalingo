@@ -1,0 +1,743 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M01-L03",
+    "module_id": "EN-PREA1-M01",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Letter combinations",
+      "ru": "Сочетания букв",
+      "kk": "Әріп тіркестері"
+    },
+    "goal": {
+      "ru": "Узнавать sh и ch в изученных словах.",
+      "kk": "Үйренген сөздердегі sh және ch тіркестерін тану."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M01-L02"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-031",
+        "role": "new",
+        "text": {
+          "en": "ship",
+          "ru": "корабль",
+          "kk": "кеме"
+        }
+      },
+      {
+        "id": "VOC-PREA1-032",
+        "role": "new",
+        "text": {
+          "en": "fish",
+          "ru": "рыба",
+          "kk": "балық"
+        }
+      },
+      {
+        "id": "VOC-PREA1-033",
+        "role": "new",
+        "text": {
+          "en": "chair",
+          "ru": "стул",
+          "kk": "орындық"
+        }
+      },
+      {
+        "id": "VOC-PREA1-034",
+        "role": "new",
+        "text": {
+          "en": "shop",
+          "ru": "магазин",
+          "kk": "дүкен"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-03",
+      "explanation": {
+        "ru": "В ship и fish сочетание sh звучит /ʃ/, в chair — ch звучит /tʃ/. Здесь учим только эти примеры.",
+        "kk": "ship пен fish сөздерінде sh /ʃ/, chair сөзінде ch /tʃ/ болып айтылады. Әзірге осы мысалдарды үйренеміз."
+      },
+      "examples": [
+        {
+          "en": "ship",
+          "ru": "корабль",
+          "kk": "кеме"
+        },
+        {
+          "en": "chair",
+          "ru": "стул",
+          "kk": "орындық"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M01-L03-E01",
+      "EN-PREA1-M01-L03-E02",
+      "EN-PREA1-M01-L03-E03",
+      "EN-PREA1-M01-L03-E04",
+      "EN-PREA1-M01-L03-E05",
+      "EN-PREA1-M01-L03-E06",
+      "EN-PREA1-M01-L03-E07",
+      "EN-PREA1-M01-L03-E08",
+      "EN-PREA1-M01-L03-E09",
+      "EN-PREA1-M01-L03-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-03"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M01-L03-E09",
+        "EN-PREA1-M01-L03-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M01-L03-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "ship"
+          },
+          {
+            "id": "l1",
+            "text": "fish"
+          },
+          {
+            "id": "l2",
+            "text": "chair"
+          },
+          {
+            "id": "l3",
+            "text": "shop"
+          }
+        ],
+        "right": [
+          {
+            "id": "r2",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "рыба",
+              "kk": "балық"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "корабль",
+              "kk": "кеме"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "магазин",
+              "kk": "дүкен"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "ship — корабль; fish — рыба; chair — стул; shop — магазин",
+        "kk": "ship — кеме; fish — балық; chair — орындық; shop — дүкен"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает ship? ",
+        "kk": "ship нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "рыба",
+              "kk": "балық"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "магазин",
+              "kk": "дүкен"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "корабль",
+              "kk": "кеме"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "ship — корабль",
+        "kk": "ship — кеме"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: рыба?",
+        "kk": "Ағылшынша қалай айтылады: балық?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "ship"
+          },
+          {
+            "id": "2",
+            "text": "chair"
+          },
+          {
+            "id": "3",
+            "text": "shop"
+          },
+          {
+            "id": "4",
+            "text": "fish"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "fish — рыба",
+        "kk": "fish — балық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "shop"
+          },
+          {
+            "id": "2",
+            "text": "chair"
+          },
+          {
+            "id": "3",
+            "text": "fish"
+          },
+          {
+            "id": "4",
+            "text": "ship"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "chair — стул",
+        "kk": "chair — орындық"
+      },
+      "asset_ids": [
+        "AUD-PREA1-03-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "fish"
+          },
+          {
+            "id": "2",
+            "text": "ship"
+          },
+          {
+            "id": "3",
+            "text": "chair"
+          },
+          {
+            "id": "4",
+            "text": "shop"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "shop — магазин",
+        "kk": "shop — дүкен"
+      },
+      "asset_ids": [
+        "AUD-PREA1-03-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "ship = корабль",
+          "kk": "ship = кеме"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "ship — корабль",
+        "kk": "ship — кеме"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: корабль",
+        "kk": "Сөзді құрастыр: кеме"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "h"
+          },
+          {
+            "id": "t3",
+            "text": "p"
+          },
+          {
+            "id": "t2",
+            "text": "i"
+          },
+          {
+            "id": "t0",
+            "text": "s"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "ship — корабль",
+        "kk": "ship — кеме"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E08",
+      "type": "single_choice",
+      "skill": "reading",
+      "prompt": {
+        "ru": "В каком слове есть ch?",
+        "kk": "Қай сөзде ch бар?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "fish"
+          },
+          {
+            "id": "2",
+            "text": "ship"
+          },
+          {
+            "id": "3",
+            "text": "shop"
+          },
+          {
+            "id": "4",
+            "text": "chair"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "Chair начинается с ch.",
+        "kk": "Chair ch тіркесінен басталады."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши слово «рыба» на английском.",
+        "kk": "«Балық» сөзін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "fish",
+        "accepted_patterns": [
+          "fish"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: fish",
+        "kk": "Үлгі: fish"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L03-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Произнеси ship и chair, различая начальные звуки.",
+        "kk": "ship және chair сөздерін бастапқы дыбыстарын ажыратып айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "ship, chair",
+        "accepted_patterns": [
+          "ship, chair"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: ship, chair",
+        "kk": "Үлгі: ship, chair"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-03",
+      "type": "word_puzzle",
+      "lesson_id": "EN-PREA1-M01-L03",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "tokens": [
+            "i",
+            "h",
+            "p",
+            "s"
+          ],
+          "correct_order": [
+            3,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "tokens": [
+            "s",
+            "i",
+            "f",
+            "h"
+          ],
+          "correct_order": [
+            2,
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "tokens": [
+            "h",
+            "c",
+            "r",
+            "a",
+            "i"
+          ],
+          "correct_order": [
+            1,
+            0,
+            3,
+            4,
+            2
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-03-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "chair",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: chair",
+        "kk": "Мәтіндік режимде оқы: chair"
+      }
+    },
+    {
+      "id": "AUD-PREA1-03-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "shop",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: shop",
+        "kk": "Мәтіндік режимде оқы: shop"
+      }
+    },
+    {
+      "id": "AUD-PREA1-03-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "ship",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: ship",
+        "kk": "Мәтіндік режимде оқы: ship"
+      }
+    },
+    {
+      "id": "AUD-PREA1-03-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "fish",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: fish",
+        "kk": "Мәтіндік режимде оқы: fish"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Узнавать sh и ch в изученных словах.",
+        "kk": "Сабақ мақсаты: Үйренген сөздердегі sh және ch тіркестерін тану."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Узнавать sh и ch в изученных словах.",
+        "kk": "Жаңа миссия! Үйренген сөздердегі sh және ch тіркестерін тану."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Узнавать sh и ch в изученных словах.",
+        "kk": "Міндет: Үйренген сөздердегі sh және ch тіркестерін тану."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

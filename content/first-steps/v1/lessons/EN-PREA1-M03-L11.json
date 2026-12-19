@@ -1,0 +1,961 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M03-L11",
+    "module_id": "EN-PREA1-M03",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Numbers 0–10",
+      "ru": "Числа 0–10",
+      "kk": "0–10 сандары"
+    },
+    "goal": {
+      "ru": "Распознать числа 0–10 и назвать количество.",
+      "kk": "0–10 сандарын танып, санын айту."
+    },
+    "duration_minutes": 8,
+    "prerequisite_ids": [
+      "EN-PREA1-M02-L10"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-054",
+        "role": "new",
+        "text": {
+          "en": "zero",
+          "ru": "ноль",
+          "kk": "нөл"
+        }
+      },
+      {
+        "id": "VOC-PREA1-055",
+        "role": "new",
+        "text": {
+          "en": "one",
+          "ru": "один",
+          "kk": "бір"
+        }
+      },
+      {
+        "id": "VOC-PREA1-056",
+        "role": "new",
+        "text": {
+          "en": "two",
+          "ru": "два",
+          "kk": "екі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-057",
+        "role": "new",
+        "text": {
+          "en": "three",
+          "ru": "три",
+          "kk": "үш"
+        }
+      },
+      {
+        "id": "VOC-PREA1-058",
+        "role": "new",
+        "text": {
+          "en": "four",
+          "ru": "четыре",
+          "kk": "төрт"
+        }
+      },
+      {
+        "id": "VOC-PREA1-059",
+        "role": "new",
+        "text": {
+          "en": "five",
+          "ru": "пять",
+          "kk": "бес"
+        }
+      },
+      {
+        "id": "VOC-PREA1-060",
+        "role": "new",
+        "text": {
+          "en": "six",
+          "ru": "шесть",
+          "kk": "алты"
+        }
+      },
+      {
+        "id": "VOC-PREA1-061",
+        "role": "new",
+        "text": {
+          "en": "seven",
+          "ru": "семь",
+          "kk": "жеті"
+        }
+      },
+      {
+        "id": "VOC-PREA1-062",
+        "role": "new",
+        "text": {
+          "en": "eight",
+          "ru": "восемь",
+          "kk": "сегіз"
+        }
+      },
+      {
+        "id": "VOC-PREA1-063",
+        "role": "new",
+        "text": {
+          "en": "nine",
+          "ru": "девять",
+          "kk": "тоғыз"
+        }
+      },
+      {
+        "id": "VOC-PREA1-064",
+        "role": "new",
+        "text": {
+          "en": "ten",
+          "ru": "десять",
+          "kk": "он"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-11",
+      "explanation": {
+        "ru": "Числа можно произносить отдельно. Zero означает ноль.",
+        "kk": "Сандарды жеке айтуға болады. Zero — нөл."
+      },
+      "examples": [
+        {
+          "en": "one two three",
+          "ru": "один два три",
+          "kk": "бір екі үш"
+        },
+        {
+          "en": "seven eight nine",
+          "ru": "семь восемь девять",
+          "kk": "жеті сегіз тоғыз"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M03-L11-E01",
+      "EN-PREA1-M03-L11-E02",
+      "EN-PREA1-M03-L11-E03",
+      "EN-PREA1-M03-L11-E04",
+      "EN-PREA1-M03-L11-E05",
+      "EN-PREA1-M03-L11-E06",
+      "EN-PREA1-M03-L11-E07",
+      "EN-PREA1-M03-L11-E08",
+      "EN-PREA1-M03-L11-E09",
+      "EN-PREA1-M03-L11-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-11"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M03-L11-E09",
+        "EN-PREA1-M03-L11-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M03-L11-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "zero"
+          },
+          {
+            "id": "l1",
+            "text": "one"
+          },
+          {
+            "id": "l2",
+            "text": "two"
+          },
+          {
+            "id": "l3",
+            "text": "three"
+          }
+        ],
+        "right": [
+          {
+            "id": "r0",
+            "text": {
+              "ru": "ноль",
+              "kk": "нөл"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "два",
+              "kk": "екі"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "три",
+              "kk": "үш"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "один",
+              "kk": "бір"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "zero — ноль; one — один; two — два; three — три",
+        "kk": "zero — нөл; one — бір; two — екі; three — үш"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает zero? ",
+        "kk": "zero нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "два",
+              "kk": "екі"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "один",
+              "kk": "бір"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "ноль",
+              "kk": "нөл"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "три",
+              "kk": "үш"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "zero — ноль",
+        "kk": "zero — нөл"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: один?",
+        "kk": "Ағылшынша қалай айтылады: бір?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "zero"
+          },
+          {
+            "id": "2",
+            "text": "three"
+          },
+          {
+            "id": "3",
+            "text": "two"
+          },
+          {
+            "id": "4",
+            "text": "one"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "one — один",
+        "kk": "one — бір"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "zero"
+          },
+          {
+            "id": "2",
+            "text": "one"
+          },
+          {
+            "id": "3",
+            "text": "two"
+          },
+          {
+            "id": "4",
+            "text": "three"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "two — два",
+        "kk": "two — екі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-11-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "ten"
+          },
+          {
+            "id": "2",
+            "text": "zero"
+          },
+          {
+            "id": "3",
+            "text": "two"
+          },
+          {
+            "id": "4",
+            "text": "one"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "ten — десять",
+        "kk": "ten — он"
+      },
+      "asset_ids": [
+        "AUD-PREA1-11-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "zero = ноль",
+          "kk": "zero = нөл"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "zero — ноль",
+        "kk": "zero — нөл"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: один два три",
+        "kk": "Құрастыр: бір екі үш"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t0",
+            "text": "one"
+          },
+          {
+            "id": "t1",
+            "text": "two"
+          },
+          {
+            "id": "t2",
+            "text": "three"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "one two three — один два три",
+        "kk": "one two three — бір екі үш"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Сколько точек: ● ● ● ●?",
+        "kk": "Неше нүкте бар: ● ● ● ●?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "four"
+          },
+          {
+            "id": "2",
+            "text": "three"
+          },
+          {
+            "id": "3",
+            "text": "five"
+          },
+          {
+            "id": "4",
+            "text": "six"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "Four — четыре.",
+        "kk": "Four — төрт."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши словами числа 2 и 5 через запятую.",
+        "kk": "2 және 5 сандарын ағылшынша сөзбен үтір арқылы жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "two, five",
+        "accepted_patterns": [
+          "two, five"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: two, five",
+        "kk": "Үлгі: two, five"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L11-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Посчитай от одного до пяти по-английски.",
+        "kk": "Ағылшынша бірден беске дейін сана."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "one, two, three, four, five",
+        "accepted_patterns": [
+          "one, two, three, four, five"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: one, two, three, four, five",
+        "kk": "Үлгі: one, two, three, four, five"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-11",
+      "type": "quick_quiz",
+      "lesson_id": "EN-PREA1-M03-L11",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "prompt": {
+            "ru": "Что означает zero? ",
+            "kk": "zero нені білдіреді?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": {
+                "ru": "два",
+                "kk": "екі"
+              }
+            },
+            {
+              "id": "2",
+              "text": {
+                "ru": "один",
+                "kk": "бір"
+              }
+            },
+            {
+              "id": "3",
+              "text": {
+                "ru": "ноль",
+                "kk": "нөл"
+              }
+            },
+            {
+              "id": "4",
+              "text": {
+                "ru": "три",
+                "kk": "үш"
+              }
+            }
+          ],
+          "correct_option_id": "3"
+        },
+        {
+          "prompt": {
+            "ru": "Как это по-английски: один?",
+            "kk": "Ағылшынша қалай айтылады: бір?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "zero"
+            },
+            {
+              "id": "2",
+              "text": "three"
+            },
+            {
+              "id": "3",
+              "text": "two"
+            },
+            {
+              "id": "4",
+              "text": "one"
+            }
+          ],
+          "correct_option_id": "4"
+        },
+        {
+          "prompt": {
+            "ru": "Сколько точек: ● ● ● ●?",
+            "kk": "Неше нүкте бар: ● ● ● ●?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "four"
+            },
+            {
+              "id": "2",
+              "text": "three"
+            },
+            {
+              "id": "3",
+              "text": "five"
+            },
+            {
+              "id": "4",
+              "text": "six"
+            }
+          ],
+          "correct_option_id": "1"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-11-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "two",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: two",
+        "kk": "Мәтіндік режимде оқы: two"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "ten",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: ten",
+        "kk": "Мәтіндік режимде оқы: ten"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "zero",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: zero",
+        "kk": "Мәтіндік режимде оқы: zero"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "one",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: one",
+        "kk": "Мәтіндік режимде оқы: one"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "three",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: three",
+        "kk": "Мәтіндік режимде оқы: three"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "four",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: four",
+        "kk": "Мәтіндік режимде оқы: four"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-07",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "five",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: five",
+        "kk": "Мәтіндік режимде оқы: five"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-08",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "six",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: six",
+        "kk": "Мәтіндік режимде оқы: six"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-09",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "seven",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: seven",
+        "kk": "Мәтіндік режимде оқы: seven"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-10",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "eight",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: eight",
+        "kk": "Мәтіндік режимде оқы: eight"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-11",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "nine",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: nine",
+        "kk": "Мәтіндік режимде оқы: nine"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-12",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "one two three",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: one two three",
+        "kk": "Мәтіндік режимде оқы: one two three"
+      }
+    },
+    {
+      "id": "AUD-PREA1-11-13",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "seven eight nine",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: seven eight nine",
+        "kk": "Мәтіндік режимде оқы: seven eight nine"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Распознать числа 0–10 и назвать количество.",
+        "kk": "Сабақ мақсаты: 0–10 сандарын танып, санын айту."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Распознать числа 0–10 и назвать количество.",
+        "kk": "Жаңа миссия! 0–10 сандарын танып, санын айту."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Распознать числа 0–10 и назвать количество.",
+        "kk": "Міндет: 0–10 сандарын танып, санын айту."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

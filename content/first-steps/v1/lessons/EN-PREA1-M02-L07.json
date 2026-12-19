@@ -1,0 +1,759 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M02-L07",
+    "module_id": "EN-PREA1-M02",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Goodbyes",
+      "ru": "Прощание",
+      "kk": "Қоштасу"
+    },
+    "goal": {
+      "ru": "Выбрать фразу для завершения разговора.",
+      "kk": "Әңгімені аяқтайтын тіркесті таңдау."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M02-L06"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-043",
+        "role": "new",
+        "text": {
+          "en": "goodbye",
+          "ru": "до свидания",
+          "kk": "сау бол"
+        }
+      },
+      {
+        "id": "VOC-PREA1-044",
+        "role": "new",
+        "text": {
+          "en": "bye",
+          "ru": "пока",
+          "kk": "көріскенше"
+        }
+      },
+      {
+        "id": "VOC-PREA1-045",
+        "role": "new",
+        "text": {
+          "en": "see you",
+          "ru": "до встречи",
+          "kk": "кездескенше"
+        }
+      },
+      {
+        "id": "VOC-PREA1-039",
+        "role": "review",
+        "text": {
+          "en": "hello",
+          "ru": "привет",
+          "kk": "сәлем"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-07",
+      "explanation": {
+        "ru": "Goodbye и Bye — прощание. See you — «до встречи». Hello — приветствие.",
+        "kk": "Goodbye және Bye — қоштасу. See you — «кездескенше». Hello — амандасу."
+      },
+      "examples": [
+        {
+          "en": "Goodbye!",
+          "ru": "До свидания!",
+          "kk": "Сау бол!"
+        },
+        {
+          "en": "See you!",
+          "ru": "До встречи!",
+          "kk": "Кездескенше!"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M02-L07-E01",
+      "EN-PREA1-M02-L07-E02",
+      "EN-PREA1-M02-L07-E03",
+      "EN-PREA1-M02-L07-E04",
+      "EN-PREA1-M02-L07-E05",
+      "EN-PREA1-M02-L07-E06",
+      "EN-PREA1-M02-L07-E07",
+      "EN-PREA1-M02-L07-E08",
+      "EN-PREA1-M02-L07-E09",
+      "EN-PREA1-M02-L07-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-07"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M02-L07-E09",
+        "EN-PREA1-M02-L07-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M02-L07-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "goodbye"
+          },
+          {
+            "id": "l1",
+            "text": "bye"
+          },
+          {
+            "id": "l2",
+            "text": "see you"
+          },
+          {
+            "id": "l3",
+            "text": "hello"
+          }
+        ],
+        "right": [
+          {
+            "id": "r3",
+            "text": {
+              "ru": "привет",
+              "kk": "сәлем"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "до свидания",
+              "kk": "сау бол"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "до встречи",
+              "kk": "кездескенше"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "пока",
+              "kk": "көріскенше"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "goodbye — до свидания; bye — пока; see you — до встречи; hello — привет",
+        "kk": "goodbye — сау бол; bye — көріскенше; see you — кездескенше; hello — сәлем"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает goodbye? ",
+        "kk": "goodbye нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "до свидания",
+              "kk": "сау бол"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "привет",
+              "kk": "сәлем"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "пока",
+              "kk": "көріскенше"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "до встречи",
+              "kk": "кездескенше"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "goodbye — до свидания",
+        "kk": "goodbye — сау бол"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: пока?",
+        "kk": "Ағылшынша қалай айтылады: көріскенше?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "hello"
+          },
+          {
+            "id": "2",
+            "text": "see you"
+          },
+          {
+            "id": "3",
+            "text": "goodbye"
+          },
+          {
+            "id": "4",
+            "text": "bye"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "bye — пока",
+        "kk": "bye — көріскенше"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "bye"
+          },
+          {
+            "id": "2",
+            "text": "see you"
+          },
+          {
+            "id": "3",
+            "text": "hello"
+          },
+          {
+            "id": "4",
+            "text": "goodbye"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "see you — до встречи",
+        "kk": "see you — кездескенше"
+      },
+      "asset_ids": [
+        "AUD-PREA1-07-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "bye"
+          },
+          {
+            "id": "2",
+            "text": "goodbye"
+          },
+          {
+            "id": "3",
+            "text": "see you"
+          },
+          {
+            "id": "4",
+            "text": "hello"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "hello — привет",
+        "kk": "hello — сәлем"
+      },
+      "asset_ids": [
+        "AUD-PREA1-07-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "goodbye = до свидания",
+          "kk": "goodbye = сау бол"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "goodbye — до свидания",
+        "kk": "goodbye — сау бол"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: до свидания",
+        "kk": "Сөзді құрастыр: сау бол"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t5",
+            "text": "y"
+          },
+          {
+            "id": "t1",
+            "text": "o"
+          },
+          {
+            "id": "t3",
+            "text": "d"
+          },
+          {
+            "id": "t4",
+            "text": "b"
+          },
+          {
+            "id": "t2",
+            "text": "o"
+          },
+          {
+            "id": "t6",
+            "text": "e"
+          },
+          {
+            "id": "t0",
+            "text": "g"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4",
+          "t5",
+          "t6"
+        ]
+      },
+      "feedback": {
+        "ru": "goodbye — до свидания",
+        "kk": "goodbye — сау бол"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Ты уходишь. Что скажешь?",
+        "kk": "Кетіп бара жатырсың. Не айтасың?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Hello!"
+          },
+          {
+            "id": "2",
+            "text": "Good morning!"
+          },
+          {
+            "id": "3",
+            "text": "Bye!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Bye — прощание.",
+        "kk": "Bye — қоштасу."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши фразу «До встречи!» на английском.",
+        "kk": "«Кездескенше!» тіркесін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "See you!",
+        "accepted_patterns": [
+          "See you!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: See you!",
+        "kk": "Үлгі: See you!"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L07-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Скажи две разные фразы прощания.",
+        "kk": "Қоштасудың екі түрлі тіркесін айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "Bye! See you!",
+        "accepted_patterns": [
+          "Bye! See you!",
+          "Goodbye! See you!",
+          "Bye! Goodbye!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Bye! See you!",
+        "kk": "Үлгі: Bye! See you!"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-07",
+      "type": "true_false",
+      "lesson_id": "EN-PREA1-M02-L07",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "statement": {
+            "ru": "goodbye = до свидания",
+            "kk": "goodbye = сау бол"
+          },
+          "correct": true
+        },
+        {
+          "statement": {
+            "ru": "bye = до встречи",
+            "kk": "bye = кездескенше"
+          },
+          "correct": false
+        },
+        {
+          "statement": {
+            "ru": "hello = привет",
+            "kk": "hello = сәлем"
+          },
+          "correct": true
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-07-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "see you",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: see you",
+        "kk": "Мәтіндік режимде оқы: see you"
+      }
+    },
+    {
+      "id": "AUD-PREA1-07-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "hello",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: hello",
+        "kk": "Мәтіндік режимде оқы: hello"
+      }
+    },
+    {
+      "id": "AUD-PREA1-07-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "goodbye",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: goodbye",
+        "kk": "Мәтіндік режимде оқы: goodbye"
+      }
+    },
+    {
+      "id": "AUD-PREA1-07-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "bye",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: bye",
+        "kk": "Мәтіндік режимде оқы: bye"
+      }
+    },
+    {
+      "id": "AUD-PREA1-07-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Goodbye!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Goodbye!",
+        "kk": "Мәтіндік режимде оқы: Goodbye!"
+      }
+    },
+    {
+      "id": "AUD-PREA1-07-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "See you!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: See you!",
+        "kk": "Мәтіндік режимде оқы: See you!"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Выбрать фразу для завершения разговора.",
+        "kk": "Сабақ мақсаты: Әңгімені аяқтайтын тіркесті таңдау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Выбрать фразу для завершения разговора.",
+        "kk": "Жаңа миссия! Әңгімені аяқтайтын тіркесті таңдау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Выбрать фразу для завершения разговора.",
+        "kk": "Міндет: Әңгімені аяқтайтын тіркесті таңдау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

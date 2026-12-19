@@ -1,0 +1,1111 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M03-L15",
+    "module_id": "EN-PREA1-M03",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Actions",
+      "ru": "Действия",
+      "kk": "Әрекеттер"
+    },
+    "goal": {
+      "ru": "Понимать короткие команды go, stop, sit, stand.",
+      "kk": "go, stop, sit, stand қысқа нұсқауларын түсіну."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M03-L14"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-079",
+        "role": "new",
+        "text": {
+          "en": "go",
+          "ru": "иди",
+          "kk": "бар"
+        }
+      },
+      {
+        "id": "VOC-PREA1-080",
+        "role": "new",
+        "text": {
+          "en": "stop",
+          "ru": "остановись",
+          "kk": "тоқта"
+        }
+      },
+      {
+        "id": "VOC-PREA1-081",
+        "role": "new",
+        "text": {
+          "en": "sit",
+          "ru": "сядь",
+          "kk": "отыр"
+        }
+      },
+      {
+        "id": "VOC-PREA1-082",
+        "role": "new",
+        "text": {
+          "en": "stand",
+          "ru": "встань",
+          "kk": "тұр"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-15",
+      "explanation": {
+        "ru": "Один глагол может быть инструкцией: Stop! Sit!",
+        "kk": "Бір етістік нұсқау бола алады: Stop! Sit!"
+      },
+      "examples": [
+        {
+          "en": "Stop!",
+          "ru": "Остановись!",
+          "kk": "Тоқта!"
+        },
+        {
+          "en": "Sit!",
+          "ru": "Сядь!",
+          "kk": "Отыр!"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M03-L15-E01",
+      "EN-PREA1-M03-L15-E02",
+      "EN-PREA1-M03-L15-E03",
+      "EN-PREA1-M03-L15-E04",
+      "EN-PREA1-M03-L15-E05",
+      "EN-PREA1-M03-L15-E06",
+      "EN-PREA1-M03-L15-E07",
+      "EN-PREA1-M03-L15-E08",
+      "EN-PREA1-M03-L15-E09",
+      "EN-PREA1-M03-L15-E10"
+    ],
+    "video_ids": [
+      "VID-PREA1-03"
+    ],
+    "game_ids": [
+      "GAME-PREA1-15"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M03-L15-E09",
+        "EN-PREA1-M03-L15-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M03-L15-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "go"
+          },
+          {
+            "id": "l1",
+            "text": "stop"
+          },
+          {
+            "id": "l2",
+            "text": "sit"
+          },
+          {
+            "id": "l3",
+            "text": "stand"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ru": "остановись",
+              "kk": "тоқта"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "встань",
+              "kk": "тұр"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "иди",
+              "kk": "бар"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "сядь",
+              "kk": "отыр"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "go — иди; stop — остановись; sit — сядь; stand — встань",
+        "kk": "go — бар; stop — тоқта; sit — отыр; stand — тұр"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает go? ",
+        "kk": "go нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "сядь",
+              "kk": "отыр"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "встань",
+              "kk": "тұр"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "иди",
+              "kk": "бар"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "остановись",
+              "kk": "тоқта"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "go — иди",
+        "kk": "go — бар"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: остановись?",
+        "kk": "Ағылшынша қалай айтылады: тоқта?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "sit"
+          },
+          {
+            "id": "2",
+            "text": "stop"
+          },
+          {
+            "id": "3",
+            "text": "go"
+          },
+          {
+            "id": "4",
+            "text": "stand"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "stop — остановись",
+        "kk": "stop — тоқта"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "stop"
+          },
+          {
+            "id": "2",
+            "text": "stand"
+          },
+          {
+            "id": "3",
+            "text": "go"
+          },
+          {
+            "id": "4",
+            "text": "sit"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "sit — сядь",
+        "kk": "sit — отыр"
+      },
+      "asset_ids": [
+        "AUD-PREA1-15-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "go"
+          },
+          {
+            "id": "2",
+            "text": "stand"
+          },
+          {
+            "id": "3",
+            "text": "sit"
+          },
+          {
+            "id": "4",
+            "text": "stop"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "stand — встань",
+        "kk": "stand — тұр"
+      },
+      "asset_ids": [
+        "AUD-PREA1-15-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "go = иди",
+          "kk": "go = бар"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "go — иди",
+        "kk": "go — бар"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: остановись",
+        "kk": "Сөзді құрастыр: тоқта"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "o"
+          },
+          {
+            "id": "t0",
+            "text": "s"
+          },
+          {
+            "id": "t3",
+            "text": "p"
+          },
+          {
+            "id": "t1",
+            "text": "t"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "stop — остановись",
+        "kk": "stop — тоқта"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Барс стоит. Попроси его сесть.",
+        "kk": "Барыс тұр. Отыруын сұра."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Go!"
+          },
+          {
+            "id": "2",
+            "text": "Sit!"
+          },
+          {
+            "id": "3",
+            "text": "Stand!"
+          },
+          {
+            "id": "4",
+            "text": "Stop!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "Sit — сядь.",
+        "kk": "Sit — отыр."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши команду «Остановись!» на английском.",
+        "kk": "«Тоқта!» нұсқауын ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "Stop!",
+        "accepted_patterns": [
+          "Stop!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Stop!",
+        "kk": "Үлгі: Stop!"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L15-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Дай две команды: сядь и встань.",
+        "kk": "Екі нұсқау айт: отыр және тұр."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "Sit! Stand!",
+        "accepted_patterns": [
+          "Sit! Stand!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Sit! Stand!",
+        "kk": "Үлгі: Sit! Stand!"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "VID-PREA1-03-Q01",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какая команда была первой?",
+        "kk": "Бірінші қандай нұсқау болды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Go!"
+          },
+          {
+            "id": "2",
+            "text": "Sit!"
+          },
+          {
+            "id": "3",
+            "text": "Stop!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Go!",
+        "kk": "Көріністе айтылғаны: Go!"
+      },
+      "asset_ids": [
+        "VID-PREA1-03"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-03-Q02",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какой цвет назвали?",
+        "kk": "Қай түс аталды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Red"
+          },
+          {
+            "id": "2",
+            "text": "Blue"
+          },
+          {
+            "id": "3",
+            "text": "Green"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Red",
+        "kk": "Көріністе айтылғаны: Red"
+      },
+      "asset_ids": [
+        "VID-PREA1-03"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-03-Q03",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какое число назвали?",
+        "kk": "Қай сан аталды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "One"
+          },
+          {
+            "id": "2",
+            "text": "Two"
+          },
+          {
+            "id": "3",
+            "text": "Three"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Two",
+        "kk": "Көріністе айтылғаны: Two"
+      },
+      "asset_ids": [
+        "VID-PREA1-03"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-03-Q04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какой предмет назвали?",
+        "kk": "Қай зат аталды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Chair"
+          },
+          {
+            "id": "2",
+            "text": "Key"
+          },
+          {
+            "id": "3",
+            "text": "Phone"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Key",
+        "kk": "Көріністе айтылғаны: Key"
+      },
+      "asset_ids": [
+        "VID-PREA1-03"
+      ],
+      "required": false
+    },
+    {
+      "id": "VID-PREA1-03-Q05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Какая команда была последней?",
+        "kk": "Соңғы нұсқау қандай болды?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Stand!"
+          },
+          {
+            "id": "2",
+            "text": "Stop!"
+          },
+          {
+            "id": "3",
+            "text": "Go!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "В сцене звучит: Stand!",
+        "kk": "Көріністе айтылғаны: Stand!"
+      },
+      "asset_ids": [
+        "VID-PREA1-03"
+      ],
+      "required": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "VID-PREA1-03",
+      "title": "Find It!",
+      "duration_seconds": 30,
+      "asset_id": "VID-PREA1-03",
+      "subtitle_asset_id": "VID-PREA1-03-VTT",
+      "status": "planned",
+      "genre": "animation",
+      "scene_brief": {
+        "ru": "Омар даёт команды барсу. Барс находит предметы и выполняет действия.",
+        "kk": "Омар барысқа нұсқау береді. Барыс заттарды тауып, әрекет жасайды."
+      },
+      "cues": [
+        {
+          "start_ms": 0,
+          "end_ms": 5700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Go!",
+            "ru": "Иди!",
+            "kk": "Бар!"
+          }
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 11700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Red. Two. Key.",
+            "ru": "Красный. Два. Ключ.",
+            "kk": "Қызыл. Екі. Кілт."
+          }
+        },
+        {
+          "start_ms": 12000,
+          "end_ms": 17700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Stop!",
+            "ru": "Остановись!",
+            "kk": "Тоқта!"
+          }
+        },
+        {
+          "start_ms": 18000,
+          "end_ms": 23700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Sit!",
+            "ru": "Сядь!",
+            "kk": "Отыр!"
+          }
+        },
+        {
+          "start_ms": 24000,
+          "end_ms": 29700,
+          "speaker": "Omar",
+          "line": {
+            "en": "Stand!",
+            "ru": "Встань!",
+            "kk": "Тұр!"
+          }
+        }
+      ],
+      "exercise_ids": [
+        "VID-PREA1-03-Q01",
+        "VID-PREA1-03-Q02",
+        "VID-PREA1-03-Q03",
+        "VID-PREA1-03-Q04",
+        "VID-PREA1-03-Q05"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "GAME-PREA1-15",
+      "type": "sound_hunter",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "asset_id": "AUD-PREA1-15-07",
+          "options": [
+            {
+              "id": "1",
+              "text": "stop"
+            },
+            {
+              "id": "2",
+              "text": "go"
+            },
+            {
+              "id": "3",
+              "text": "sit"
+            },
+            {
+              "id": "4",
+              "text": "stand"
+            }
+          ],
+          "correct_option_id": "2"
+        },
+        {
+          "asset_id": "AUD-PREA1-15-08",
+          "options": [
+            {
+              "id": "1",
+              "text": "stop"
+            },
+            {
+              "id": "2",
+              "text": "sit"
+            },
+            {
+              "id": "3",
+              "text": "go"
+            },
+            {
+              "id": "4",
+              "text": "stand"
+            }
+          ],
+          "correct_option_id": "1"
+        },
+        {
+          "asset_id": "AUD-PREA1-15-09",
+          "options": [
+            {
+              "id": "1",
+              "text": "stand"
+            },
+            {
+              "id": "2",
+              "text": "stop"
+            },
+            {
+              "id": "3",
+              "text": "sit"
+            },
+            {
+              "id": "4",
+              "text": "go"
+            }
+          ],
+          "correct_option_id": "3"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-15-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "sit",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: sit",
+        "kk": "Мәтіндік режимде оқы: sit"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "stand",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: stand",
+        "kk": "Мәтіндік режимде оқы: stand"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "go",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: go",
+        "kk": "Мәтіндік режимде оқы: go"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "stop",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: stop",
+        "kk": "Мәтіндік режимде оқы: stop"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Stop!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Stop!",
+        "kk": "Мәтіндік режимде оқы: Stop!"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Sit!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Sit!",
+        "kk": "Мәтіндік режимде оқы: Sit!"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-07",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "go",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: go",
+        "kk": "Мәтіндік режимде оқы: go"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-08",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "stop",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: stop",
+        "kk": "Мәтіндік режимде оқы: stop"
+      }
+    },
+    {
+      "id": "AUD-PREA1-15-09",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "sit",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: sit",
+        "kk": "Мәтіндік режимде оқы: sit"
+      }
+    },
+    {
+      "id": "VID-PREA1-03",
+      "type": "video",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Omar: Go!\nOmar: Red. Two. Key.\nOmar: Stop!\nOmar: Sit!\nOmar: Stand!",
+      "fallback": {
+        "ru": "Прочитай диалог; аудирование не оценивается.",
+        "kk": "Диалогті оқы; тыңдалым бағаланбайды."
+      }
+    },
+    {
+      "id": "VID-PREA1-03-VTT",
+      "type": "subtitle",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Прочитай диалог; аудирование не оценивается.",
+        "kk": "Диалогті оқы; тыңдалым бағаланбайды."
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Понимать короткие команды go, stop, sit, stand.",
+        "kk": "Сабақ мақсаты: go, stop, sit, stand қысқа нұсқауларын түсіну."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Понимать короткие команды go, stop, sit, stand.",
+        "kk": "Жаңа миссия! go, stop, sit, stand қысқа нұсқауларын түсіну."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Понимать короткие команды go, stop, sit, stand.",
+        "kk": "Міндет: go, stop, sit, stand қысқа нұсқауларын түсіну."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

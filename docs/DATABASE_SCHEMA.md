@@ -61,3 +61,9 @@ select id, 'owner' from auth.users where email = '<email владельца>';
 - `complete_lesson`: очки навыка speaking (VOICE) только за `speaking`-задания с `mode = 'voice'`.
 - `publish_lesson_version`, `import_lessons`: speaking больше не запрещён; импорт требует `prompt.target_text` и `prompt.speech_lang`.
 - В `exercise_attempts.answer` хранится только распознанный текст (как любой ответ ученика); аудио нигде не хранится. Удаляется вместе с аккаунтом.
+
+### Миграции 000012–000013 — FIRST STEPS (D35)
+- 000012: enum `cefr_level` + `Pre-A1`; `exercise_type` + single_choice, fill_gap, match, order, true_false, writing, word_builder, dictation, picture_choice (последние два — только для совместимости со схемой, не выдаются); `skill` + interaction, pronunciation, mediation. Значения enum не удаляются — изменение необратимо (одобрено владельцем).
+- 000013: `external_id` у courses/levels/lessons/exercises; у `lesson_versions` — `content_version`, `content_sha256`, `content` (локализованные название, цель, словарь, грамматика, стили — без ответов), `mastery` (правило освоения); у `exercises` — `required`, `asset_ids`; у `exercise_keys` — `answer` (структурный ключ), `feedback` (ru/kk).
+- `private.content_bundles` — канонический JSON урока целиком, только сервер. `public.content_imports` — журнал импорта (читают admin/content_editor/reviewer).
+- `import_canonical_lesson(bundle, dry_run)` (admin/content_editor) и `rollback_content_import(import_id)`. Откат миграции: таблицы/колонки удаляются вручную, enum-значения остаются.

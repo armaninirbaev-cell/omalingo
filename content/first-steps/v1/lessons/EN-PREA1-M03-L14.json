@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M03-L14",
+    "module_id": "EN-PREA1-M03",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Everyday objects",
+      "ru": "Предметы",
+      "kk": "Күнделікті заттар"
+    },
+    "goal": {
+      "ru": "Назвать телефон, ключ, стол и стул.",
+      "kk": "Телефон, кілт, үстел және орындықты атау."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M03-L13"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-076",
+        "role": "new",
+        "text": {
+          "en": "phone",
+          "ru": "телефон",
+          "kk": "телефон"
+        }
+      },
+      {
+        "id": "VOC-PREA1-077",
+        "role": "new",
+        "text": {
+          "en": "key",
+          "ru": "ключ",
+          "kk": "кілт"
+        }
+      },
+      {
+        "id": "VOC-PREA1-078",
+        "role": "new",
+        "text": {
+          "en": "table",
+          "ru": "стол",
+          "kk": "үстел"
+        }
+      },
+      {
+        "id": "VOC-PREA1-033",
+        "role": "review",
+        "text": {
+          "en": "chair",
+          "ru": "стул",
+          "kk": "орындық"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-14",
+      "explanation": {
+        "ru": "Учим названия предметов. Chair уже встречалось — это повторение.",
+        "kk": "Зат атауларын үйренеміз. Chair бұрын кездескен — бұл қайталау."
+      },
+      "examples": [
+        {
+          "en": "phone",
+          "ru": "телефон",
+          "kk": "телефон"
+        },
+        {
+          "en": "key",
+          "ru": "ключ",
+          "kk": "кілт"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M03-L14-E01",
+      "EN-PREA1-M03-L14-E02",
+      "EN-PREA1-M03-L14-E03",
+      "EN-PREA1-M03-L14-E04",
+      "EN-PREA1-M03-L14-E05",
+      "EN-PREA1-M03-L14-E06",
+      "EN-PREA1-M03-L14-E07",
+      "EN-PREA1-M03-L14-E08",
+      "EN-PREA1-M03-L14-E09",
+      "EN-PREA1-M03-L14-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-14"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M03-L14-E09",
+        "EN-PREA1-M03-L14-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M03-L14-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "phone"
+          },
+          {
+            "id": "l1",
+            "text": "key"
+          },
+          {
+            "id": "l2",
+            "text": "table"
+          },
+          {
+            "id": "l3",
+            "text": "chair"
+          }
+        ],
+        "right": [
+          {
+            "id": "r0",
+            "text": {
+              "ru": "телефон",
+              "kk": "телефон"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "стол",
+              "kk": "үстел"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "ключ",
+              "kk": "кілт"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "phone — телефон; key — ключ; table — стол; chair — стул",
+        "kk": "phone — телефон; key — кілт; table — үстел; chair — орындық"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает phone? ",
+        "kk": "phone нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "ключ",
+              "kk": "кілт"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "телефон",
+              "kk": "телефон"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "стол",
+              "kk": "үстел"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "стул",
+              "kk": "орындық"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "phone — телефон",
+        "kk": "phone — телефон"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: ключ?",
+        "kk": "Ағылшынша қалай айтылады: кілт?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "chair"
+          },
+          {
+            "id": "2",
+            "text": "phone"
+          },
+          {
+            "id": "3",
+            "text": "table"
+          },
+          {
+            "id": "4",
+            "text": "key"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "key — ключ",
+        "kk": "key — кілт"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "key"
+          },
+          {
+            "id": "2",
+            "text": "phone"
+          },
+          {
+            "id": "3",
+            "text": "chair"
+          },
+          {
+            "id": "4",
+            "text": "table"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "table — стол",
+        "kk": "table — үстел"
+      },
+      "asset_ids": [
+        "AUD-PREA1-14-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "phone"
+          },
+          {
+            "id": "2",
+            "text": "table"
+          },
+          {
+            "id": "3",
+            "text": "chair"
+          },
+          {
+            "id": "4",
+            "text": "key"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "chair — стул",
+        "kk": "chair — орындық"
+      },
+      "asset_ids": [
+        "AUD-PREA1-14-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "phone = ключ",
+          "kk": "phone = кілт"
+        }
+      },
+      "answer": {
+        "value": false
+      },
+      "feedback": {
+        "ru": "phone — телефон",
+        "kk": "phone — телефон"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: телефон",
+        "kk": "Сөзді құрастыр: телефон"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "o"
+          },
+          {
+            "id": "t3",
+            "text": "n"
+          },
+          {
+            "id": "t0",
+            "text": "p"
+          },
+          {
+            "id": "t1",
+            "text": "h"
+          },
+          {
+            "id": "t4",
+            "text": "e"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3",
+          "t4"
+        ]
+      },
+      "feedback": {
+        "ru": "phone — телефон",
+        "kk": "phone — телефон"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Чем обычно открывают замок?",
+        "kk": "Құлыпты әдетте немен ашады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "phone"
+          },
+          {
+            "id": "2",
+            "text": "key"
+          },
+          {
+            "id": "3",
+            "text": "chair"
+          },
+          {
+            "id": "4",
+            "text": "table"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "Key — ключ.",
+        "kk": "Key — кілт."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши по-английски «стол».",
+        "kk": "«Үстел» сөзін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "table",
+        "accepted_patterns": [
+          "table"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: table",
+        "kk": "Үлгі: table"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L14-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Назови по-английски ключ и телефон.",
+        "kk": "Кілт пен телефонды ағылшынша ата."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "key, phone",
+        "accepted_patterns": [
+          "key, phone"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: key, phone",
+        "kk": "Үлгі: key, phone"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-14",
+      "type": "word_match",
+      "lesson_id": "EN-PREA1-M03-L14",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "left": "phone",
+              "right": {
+                "ru": "телефон",
+                "kk": "телефон"
+              }
+            },
+            {
+              "left": "key",
+              "right": {
+                "ru": "ключ",
+                "kk": "кілт"
+              }
+            },
+            {
+              "left": "table",
+              "right": {
+                "ru": "стол",
+                "kk": "үстел"
+              }
+            },
+            {
+              "left": "chair",
+              "right": {
+                "ru": "стул",
+                "kk": "орындық"
+              }
+            }
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-14-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "table",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: table",
+        "kk": "Мәтіндік режимде оқы: table"
+      }
+    },
+    {
+      "id": "AUD-PREA1-14-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "chair",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: chair",
+        "kk": "Мәтіндік режимде оқы: chair"
+      }
+    },
+    {
+      "id": "AUD-PREA1-14-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "phone",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: phone",
+        "kk": "Мәтіндік режимде оқы: phone"
+      }
+    },
+    {
+      "id": "AUD-PREA1-14-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "key",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: key",
+        "kk": "Мәтіндік режимде оқы: key"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Назвать телефон, ключ, стол и стул.",
+        "kk": "Сабақ мақсаты: Телефон, кілт, үстел және орындықты атау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Назвать телефон, ключ, стол и стул.",
+        "kk": "Жаңа миссия! Телефон, кілт, үстел және орындықты атау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Назвать телефон, ключ, стол и стул.",
+        "kk": "Міндет: Телефон, кілт, үстел және орындықты атау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}
