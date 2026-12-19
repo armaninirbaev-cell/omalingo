@@ -1,44 +1,52 @@
 /**
  * OMALINGO design tokens.
- * Status: PROPOSED (spec §13) — not an approved brand book.
- * Dark game aesthetic, cyan/purple accents. Shared by mobile and admin.
+ * Palette of the Master Integration Package UI Kit 1.0 (owner decision D36, 19.12.2026):
+ * navy #0F172A base, yellow #FFD400 primary, blue #3B82F6 accent, Playful Premium 2D.
+ * Softer tints are used only where text needs WCAG AA contrast on dark surfaces. Shared by mobile and admin.
  */
 export const palette = {
-  midnight: '#0B1020',
-  midnightRaised: '#121933',
+  navy: '#0F172A',
+  navyRaised: '#16213A',
   surface: '#1E293B',
   surfaceHigh: '#273449',
   border: '#334155',
-  purple: '#7C3AED',
-  purpleSoft: '#A78BFA',
-  cyan: '#06B6D4',
-  cyanSoft: '#67E8F9',
-  gold: '#F59E0B',
-  success: '#22C55E',
-  error: '#F43F5E',
-  white: '#F8FAFC',
-  muted: '#94A3B8',
+  yellow: '#FFD400',
+  blue: '#3B82F6',
+  blueSoft: '#60A5FA',
+  purple: '#A855F7',
+  purpleSoft: '#C084FC',
+  red: '#FF5353',
+  redSoft: '#FCA5A5',
+  redDeep: '#9F1239',
+  green: '#22C55E',
+  cream: '#FFF7E6',
+  lightBlue: '#EEF2FF',
+  gray: '#94A3B8',
+  orange: '#FB923C',
+  warningDeep: '#7C2D12',
 } as const;
 
 export const colors = {
-  background: palette.midnight,
-  backgroundRaised: palette.midnightRaised,
+  background: palette.navy,
+  backgroundRaised: palette.navyRaised,
   surface: palette.surface,
   surfaceHigh: palette.surfaceHigh,
   border: palette.border,
-  text: palette.white,
-  textMuted: palette.muted,
-  primary: palette.purple,
-  onPrimary: palette.white,
-  accent: palette.cyan,
-  accentText: palette.cyanSoft,
+  text: palette.lightBlue,
+  textMuted: palette.gray,
+  primary: palette.yellow,
+  onPrimary: palette.navy,
+  accent: palette.blue,
+  accentText: palette.blueSoft,
   xp: palette.purpleSoft,
-  lingo: palette.gold,
-  streak: '#FB923C',
-  success: palette.success,
-  error: palette.error,
-  errorText: '#FDA4AF',
-  focus: palette.cyanSoft,
+  lingo: palette.yellow,
+  streak: palette.orange,
+  success: palette.green,
+  error: palette.red,
+  errorText: palette.redSoft,
+  danger: palette.redDeep,
+  warning: palette.warningDeep,
+  focus: palette.yellow,
 } as const;
 
 export const spacing = { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, xxxl: 48 } as const;
@@ -56,15 +64,16 @@ export const typography = {
 /** Minimum touch target (Apple HIG 44pt, Material 48dp → use 48). */
 export const minTouchTarget = 48;
 
+/** World accent colours; also used as heading text on surfaces, so each meets WCAG AA there. */
 export const worldColors: Record<string, string> = {
-  NOVA: '#06B6D4',
-  LEXORA: '#8B5CF6',
-  SONARA: '#3B82F6',
-  VERBIA: '#10B981',
-  DIALOGA: '#EC4899',
-  VIVORA: '#F59E0B',
-  FLUENTA: '#14B8A6',
-  OMNIA: '#EAB308',
+  NOVA: '#FFD400',
+  LEXORA: '#C084FC',
+  SONARA: '#60A5FA',
+  VERBIA: '#34D399',
+  DIALOGA: '#F472B6',
+  VIVORA: '#FB923C',
+  FLUENTA: '#2DD4BF',
+  OMNIA: '#FDE68A',
 };
 
 // ---------------------------------------------------------------- a11y utils

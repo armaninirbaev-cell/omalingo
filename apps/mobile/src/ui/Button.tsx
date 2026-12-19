@@ -9,8 +9,8 @@ export function Button({
   title, kind = 'primary', loading = false, disabled, style, ...rest
 }: Omit<PressableProps, 'style' | 'children'> & { title: string; kind?: Kind; loading?: boolean; style?: ViewStyle }) {
   const isDisabled = disabled || loading;
-  const bg = kind === 'primary' ? colors.primary : kind === 'danger' ? '#9F1239' : kind === 'secondary' ? colors.surfaceHigh : 'transparent';
-  const fg = kind === 'ghost' ? colors.accentText : colors.onPrimary;
+  const bg = kind === 'primary' ? colors.primary : kind === 'danger' ? colors.danger : kind === 'secondary' ? colors.surfaceHigh : 'transparent';
+  const fg = kind === 'primary' ? colors.onPrimary : kind === 'ghost' ? colors.accentText : colors.text;
   return (
     <Pressable
       accessibilityRole="button"

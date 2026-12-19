@@ -26,7 +26,7 @@ export function OfflineBanner() {
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={{ backgroundColor: '#7C2D12', paddingTop: insets.top + spacing.xs, paddingBottom: spacing.xs, paddingHorizontal: spacing.lg }}>
+      style={{ backgroundColor: colors.warning, paddingTop: insets.top + spacing.xs, paddingBottom: spacing.xs, paddingHorizontal: spacing.lg }}>
       <AppText variant="label" color={colors.text}>⚠ {t('common.offline')}</AppText>
     </View>
   );
