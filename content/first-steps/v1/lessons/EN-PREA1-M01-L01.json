@@ -1,0 +1,1221 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M01-L01",
+    "module_id": "EN-PREA1-M01",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Letters and names",
+      "ru": "Буквы и имена",
+      "kk": "Әріптер мен есімдер"
+    },
+    "goal": {
+      "ru": "Назвать и распознать изученные буквы.",
+      "kk": "Үйренген әріптерді тану және атау."
+    },
+    "duration_minutes": 8,
+    "prerequisite_ids": [],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-001",
+        "role": "new",
+        "text": {
+          "en": "A",
+          "ru": "буква A",
+          "kk": "A әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-002",
+        "role": "new",
+        "text": {
+          "en": "B",
+          "ru": "буква B",
+          "kk": "B әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-003",
+        "role": "new",
+        "text": {
+          "en": "C",
+          "ru": "буква C",
+          "kk": "C әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-004",
+        "role": "new",
+        "text": {
+          "en": "D",
+          "ru": "буква D",
+          "kk": "D әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-005",
+        "role": "new",
+        "text": {
+          "en": "E",
+          "ru": "буква E",
+          "kk": "E әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-006",
+        "role": "new",
+        "text": {
+          "en": "F",
+          "ru": "буква F",
+          "kk": "F әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-007",
+        "role": "new",
+        "text": {
+          "en": "G",
+          "ru": "буква G",
+          "kk": "G әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-008",
+        "role": "new",
+        "text": {
+          "en": "H",
+          "ru": "буква H",
+          "kk": "H әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-009",
+        "role": "new",
+        "text": {
+          "en": "I",
+          "ru": "буква I",
+          "kk": "I әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-010",
+        "role": "new",
+        "text": {
+          "en": "J",
+          "ru": "буква J",
+          "kk": "J әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-011",
+        "role": "new",
+        "text": {
+          "en": "K",
+          "ru": "буква K",
+          "kk": "K әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-012",
+        "role": "new",
+        "text": {
+          "en": "L",
+          "ru": "буква L",
+          "kk": "L әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-013",
+        "role": "new",
+        "text": {
+          "en": "M",
+          "ru": "буква M",
+          "kk": "M әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-014",
+        "role": "new",
+        "text": {
+          "en": "N",
+          "ru": "буква N",
+          "kk": "N әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-015",
+        "role": "new",
+        "text": {
+          "en": "O",
+          "ru": "буква O",
+          "kk": "O әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-016",
+        "role": "new",
+        "text": {
+          "en": "P",
+          "ru": "буква P",
+          "kk": "P әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-017",
+        "role": "new",
+        "text": {
+          "en": "Q",
+          "ru": "буква Q",
+          "kk": "Q әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-018",
+        "role": "new",
+        "text": {
+          "en": "R",
+          "ru": "буква R",
+          "kk": "R әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-019",
+        "role": "new",
+        "text": {
+          "en": "S",
+          "ru": "буква S",
+          "kk": "S әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-020",
+        "role": "new",
+        "text": {
+          "en": "T",
+          "ru": "буква T",
+          "kk": "T әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-021",
+        "role": "new",
+        "text": {
+          "en": "U",
+          "ru": "буква U",
+          "kk": "U әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-022",
+        "role": "new",
+        "text": {
+          "en": "V",
+          "ru": "буква V",
+          "kk": "V әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-023",
+        "role": "new",
+        "text": {
+          "en": "W",
+          "ru": "буква W",
+          "kk": "W әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-024",
+        "role": "new",
+        "text": {
+          "en": "X",
+          "ru": "буква X",
+          "kk": "X әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-025",
+        "role": "new",
+        "text": {
+          "en": "Y",
+          "ru": "буква Y",
+          "kk": "Y әрпі"
+        }
+      },
+      {
+        "id": "VOC-PREA1-026",
+        "role": "new",
+        "text": {
+          "en": "Z",
+          "ru": "буква Z",
+          "kk": "Z әрпі"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-01",
+      "explanation": {
+        "ru": "У буквы есть название и звук. Сейчас учим названия букв, не правила чтения.",
+        "kk": "Әріптің атауы мен дыбысы бар. Қазір оқу ережесін емес, әріп атауын үйренеміз."
+      },
+      "examples": [
+        {
+          "en": "A B C",
+          "ru": "Первые три буквы",
+          "kk": "Алғашқы үш әріп"
+        },
+        {
+          "en": "O M A R",
+          "ru": "Имя Omar по буквам",
+          "kk": "Omar есімінің әріптері"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M01-L01-E01",
+      "EN-PREA1-M01-L01-E02",
+      "EN-PREA1-M01-L01-E03",
+      "EN-PREA1-M01-L01-E04",
+      "EN-PREA1-M01-L01-E05",
+      "EN-PREA1-M01-L01-E06",
+      "EN-PREA1-M01-L01-E07",
+      "EN-PREA1-M01-L01-E08",
+      "EN-PREA1-M01-L01-E09",
+      "EN-PREA1-M01-L01-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-01"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M01-L01-E09",
+        "EN-PREA1-M01-L01-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M01-L01-E01",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "C"
+          },
+          {
+            "id": "2",
+            "text": "B"
+          },
+          {
+            "id": "3",
+            "text": "H"
+          },
+          {
+            "id": "4",
+            "text": "A"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "H — буква H",
+        "kk": "H — H әрпі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-01-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E02",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "P"
+          },
+          {
+            "id": "2",
+            "text": "C"
+          },
+          {
+            "id": "3",
+            "text": "A"
+          },
+          {
+            "id": "4",
+            "text": "B"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "P — буква P",
+        "kk": "P — P әрпі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-01-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E03",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "C"
+          },
+          {
+            "id": "2",
+            "text": "X"
+          },
+          {
+            "id": "3",
+            "text": "A"
+          },
+          {
+            "id": "4",
+            "text": "B"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "X — буква X",
+        "kk": "X — X әрпі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-01-03"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "C"
+          },
+          {
+            "id": "2",
+            "text": "A"
+          },
+          {
+            "id": "3",
+            "text": "Z"
+          },
+          {
+            "id": "4",
+            "text": "B"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Z — буква Z",
+        "kk": "Z — Z әрпі"
+      },
+      "asset_ids": [
+        "AUD-PREA1-01-04"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E05",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Поставь первые четыре буквы по порядку.",
+        "kk": "Алғашқы төрт әріпті ретімен қой."
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "C"
+          },
+          {
+            "id": "t0",
+            "text": "A"
+          },
+          {
+            "id": "t1",
+            "text": "B"
+          },
+          {
+            "id": "t3",
+            "text": "D"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "A B C D",
+        "kk": "A B C D"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E06",
+      "type": "single_choice",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Какая буква идёт после M?",
+        "kk": "M әрпінен кейін қай әріп келеді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "L"
+          },
+          {
+            "id": "2",
+            "text": "N"
+          },
+          {
+            "id": "3",
+            "text": "P"
+          },
+          {
+            "id": "4",
+            "text": "O"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "M, N, O.",
+        "kk": "M, N, O."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E07",
+      "type": "single_choice",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Какая строчная буква соответствует B?",
+        "kk": "B әрпінің кіші әрпі қайсы?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "d"
+          },
+          {
+            "id": "2",
+            "text": "p"
+          },
+          {
+            "id": "3",
+            "text": "b"
+          },
+          {
+            "id": "4",
+            "text": "a"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "B — b.",
+        "kk": "B — b."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E08",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери имя OMAR из букв.",
+        "kk": "OMAR есімін әріптерден құрастыр."
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "A"
+          },
+          {
+            "id": "t3",
+            "text": "R"
+          },
+          {
+            "id": "t0",
+            "text": "O"
+          },
+          {
+            "id": "t1",
+            "text": "M"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "O M A R",
+        "kk": "O M A R"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши первые три английские буквы по порядку.",
+        "kk": "Ағылшын әліпбиінің алғашқы үш әрпін ретімен жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "A B C",
+        "accepted_patterns": [
+          "A B C"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: A B C",
+        "kk": "Үлгі: A B C"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L01-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Произнеси названия букв A, B, C по порядку.",
+        "kk": "A, B, C әріптерінің атауын ретімен айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "A B C",
+        "accepted_patterns": [
+          "A B C"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: A B C",
+        "kk": "Үлгі: A B C"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-01",
+      "type": "quick_quiz",
+      "lesson_id": "EN-PREA1-M01-L01",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "prompt": {
+            "ru": "Какая буква идёт после M?",
+            "kk": "M әрпінен кейін қай әріп келеді?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "L"
+            },
+            {
+              "id": "2",
+              "text": "N"
+            },
+            {
+              "id": "3",
+              "text": "P"
+            },
+            {
+              "id": "4",
+              "text": "O"
+            }
+          ],
+          "correct_option_id": "2"
+        },
+        {
+          "prompt": {
+            "ru": "Какая строчная буква соответствует B?",
+            "kk": "B әрпінің кіші әрпі қайсы?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "d"
+            },
+            {
+              "id": "2",
+              "text": "p"
+            },
+            {
+              "id": "3",
+              "text": "b"
+            },
+            {
+              "id": "4",
+              "text": "a"
+            }
+          ],
+          "correct_option_id": "3"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-01-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "H",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: H",
+        "kk": "Мәтіндік режимде оқы: H"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "P",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: P",
+        "kk": "Мәтіндік режимде оқы: P"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "X",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: X",
+        "kk": "Мәтіндік режимде оқы: X"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Z",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Z",
+        "kk": "Мәтіндік режимде оқы: Z"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "A",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: A",
+        "kk": "Мәтіндік режимде оқы: A"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "B",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: B",
+        "kk": "Мәтіндік режимде оқы: B"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-07",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "C",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: C",
+        "kk": "Мәтіндік режимде оқы: C"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-08",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "D",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: D",
+        "kk": "Мәтіндік режимде оқы: D"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-09",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "E",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: E",
+        "kk": "Мәтіндік режимде оқы: E"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-10",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "F",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: F",
+        "kk": "Мәтіндік режимде оқы: F"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-11",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "G",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: G",
+        "kk": "Мәтіндік режимде оқы: G"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-12",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I",
+        "kk": "Мәтіндік режимде оқы: I"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-13",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "J",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: J",
+        "kk": "Мәтіндік режимде оқы: J"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-14",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "K",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: K",
+        "kk": "Мәтіндік режимде оқы: K"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-15",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "L",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: L",
+        "kk": "Мәтіндік режимде оқы: L"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-16",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "M",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: M",
+        "kk": "Мәтіндік режимде оқы: M"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-17",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "N",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: N",
+        "kk": "Мәтіндік режимде оқы: N"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-18",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "O",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: O",
+        "kk": "Мәтіндік режимде оқы: O"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-19",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Q",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Q",
+        "kk": "Мәтіндік режимде оқы: Q"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-20",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "R",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: R",
+        "kk": "Мәтіндік режимде оқы: R"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-21",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "S",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: S",
+        "kk": "Мәтіндік режимде оқы: S"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-22",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "T",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: T",
+        "kk": "Мәтіндік режимде оқы: T"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-23",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "U",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: U",
+        "kk": "Мәтіндік режимде оқы: U"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-24",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "V",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: V",
+        "kk": "Мәтіндік режимде оқы: V"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-25",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "W",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: W",
+        "kk": "Мәтіндік режимде оқы: W"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-26",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Y",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Y",
+        "kk": "Мәтіндік режимде оқы: Y"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-27",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "A B C",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: A B C",
+        "kk": "Мәтіндік режимде оқы: A B C"
+      }
+    },
+    {
+      "id": "AUD-PREA1-01-28",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "O M A R",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: O M A R",
+        "kk": "Мәтіндік режимде оқы: O M A R"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Назвать и распознать изученные буквы.",
+        "kk": "Сабақ мақсаты: Үйренген әріптерді тану және атау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Назвать и распознать изученные буквы.",
+        "kk": "Жаңа миссия! Үйренген әріптерді тану және атау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Назвать и распознать изученные буквы.",
+        "kk": "Міндет: Үйренген әріптерді тану және атау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

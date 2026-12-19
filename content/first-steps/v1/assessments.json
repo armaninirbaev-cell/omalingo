@@ -1,0 +1,1439 @@
+[
+  {
+    "id": "TEST-PREA1-MODULE-01",
+    "status": "draft",
+    "closed_min_ratio": 0.8,
+    "open_required": true,
+    "questions": [
+      {
+        "id": "TEST-PREA1-MODULE-01-Q01",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Какая буква идёт после D?",
+          "kk": "D әрпінен кейін қай әріп келеді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "E"
+          },
+          {
+            "id": "2",
+            "text": "G"
+          },
+          {
+            "id": "3",
+            "text": "F"
+          },
+          {
+            "id": "4",
+            "text": "C"
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: E",
+          "kk": "Жауап: E"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q02",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Что означает dog?",
+          "kk": "dog нені білдіреді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "собака",
+              "kk": "ит"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "ручка",
+              "kk": "қалам"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "кошка",
+              "kk": "мысық"
+            }
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: собака",
+          "kk": "Жауап: ит"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q03",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «рыба»?",
+          "kk": "«Балық» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "shop"
+          },
+          {
+            "id": "2",
+            "text": "ship"
+          },
+          {
+            "id": "3",
+            "text": "fish"
+          },
+          {
+            "id": "4",
+            "text": "chair"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: fish",
+          "kk": "Жауап: fish"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q04",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "В каком слове есть ch?",
+          "kk": "Қай сөзде ch бар?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "book"
+          },
+          {
+            "id": "2",
+            "text": "fish"
+          },
+          {
+            "id": "3",
+            "text": "sun"
+          },
+          {
+            "id": "4",
+            "text": "chair"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: chair",
+          "kk": "Жауап: chair"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q05",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «карта»?",
+          "kk": "«Карта» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "bag"
+          },
+          {
+            "id": "2",
+            "text": "cup"
+          },
+          {
+            "id": "3",
+            "text": "map"
+          },
+          {
+            "id": "4",
+            "text": "pen"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: map",
+          "kk": "Жауап: map"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q06",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Какая строчная буква соответствует G?",
+          "kk": "G әрпінің кіші әрпі қайсы?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "j"
+          },
+          {
+            "id": "2",
+            "text": "b"
+          },
+          {
+            "id": "3",
+            "text": "q"
+          },
+          {
+            "id": "4",
+            "text": "g"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: g",
+          "kk": "Жауап: g"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-Q07",
+        "type": "speaking",
+        "prompt": {
+          "ru": "Назови по-английски ручку и сумку.",
+          "kk": "Қалам мен сөмкені ағылшынша ата."
+        },
+        "answer": {
+          "model": "pen, bag",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      }
+    ],
+    "note": "Отдельный формат тестов, не Lesson Schema; текстовый вариант не подтверждает аудирование и произношение.",
+    "listening_draft": [
+      {
+        "id": "TEST-PREA1-MODULE-01-AUD01",
+        "script": "pen",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "pen",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-MODULE-01-AUD02",
+        "script": "shop",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "shop",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "TEST-PREA1-MODULE-02",
+    "status": "draft",
+    "closed_min_ratio": 0.8,
+    "open_required": true,
+    "questions": [
+      {
+        "id": "TEST-PREA1-MODULE-02-Q01",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как поздороваться утром?",
+          "kk": "Таңертең қалай амандасамыз?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Sorry!"
+          },
+          {
+            "id": "2",
+            "text": "Good morning!"
+          },
+          {
+            "id": "3",
+            "text": "See you!"
+          },
+          {
+            "id": "4",
+            "text": "Goodbye!"
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: Good morning!",
+          "kk": "Жауап: Good morning!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q02",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как попросить вежливо?",
+          "kk": "Өтінішті қалай сыпайы айтамыз?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Name."
+          },
+          {
+            "id": "2",
+            "text": "Please."
+          },
+          {
+            "id": "3",
+            "text": "Bye."
+          },
+          {
+            "id": "4",
+            "text": "Hello."
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: Please.",
+          "kk": "Жауап: Please."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q03",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Тебе помогли. Что скажешь?",
+          "kk": "Саған көмектесті. Не айтасың?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Good morning!"
+          },
+          {
+            "id": "2",
+            "text": "Sorry!"
+          },
+          {
+            "id": "3",
+            "text": "Bye!"
+          },
+          {
+            "id": "4",
+            "text": "Thank you!"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: Thank you!",
+          "kk": "Жауап: Thank you!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q04",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Что значит name?",
+          "kk": "name нені білдіреді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "друг",
+              "kk": "дос"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "имя",
+              "kk": "есім"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "цвет",
+              "kk": "түс"
+            }
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: имя",
+          "kk": "Жауап: есім"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q05",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Выбери фразу для прощания.",
+          "kk": "Қоштасу тіркесін таңда."
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Hi!"
+          },
+          {
+            "id": "2",
+            "text": "Good morning!"
+          },
+          {
+            "id": "3",
+            "text": "See you!"
+          },
+          {
+            "id": "4",
+            "text": "Hello!"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: See you!",
+          "kk": "Жауап: See you!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q06",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как ответить на What’s your name?",
+          "kk": "What’s your name? сұрағына қалай жауап береміз?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "My name is Sam."
+          },
+          {
+            "id": "2",
+            "text": "Good morning!"
+          },
+          {
+            "id": "3",
+            "text": "See you!"
+          },
+          {
+            "id": "4",
+            "text": "Thank you!"
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: My name is Sam.",
+          "kk": "Жауап: My name is Sam."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-Q07",
+        "type": "speaking",
+        "prompt": {
+          "ru": "Поздоровайся и представься вымышленным именем.",
+          "kk": "Амандасып, ойдан шығарылған есіммен таныстыр."
+        },
+        "answer": {
+          "model": "Hello! My name is Sam.",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      }
+    ],
+    "note": "Отдельный формат тестов, не Lesson Schema; текстовый вариант не подтверждает аудирование и произношение.",
+    "listening_draft": [
+      {
+        "id": "TEST-PREA1-MODULE-02-AUD01",
+        "script": "Goodbye!",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "Goodbye!",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-MODULE-02-AUD02",
+        "script": "Thank you!",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "Thank you!",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "TEST-PREA1-MODULE-03",
+    "status": "draft",
+    "closed_min_ratio": 0.8,
+    "open_required": true,
+    "questions": [
+      {
+        "id": "TEST-PREA1-MODULE-03-Q01",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Сколько точек: ●●●●●●?",
+          "kk": "Неше нүкте: ●●●●●●?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "five"
+          },
+          {
+            "id": "2",
+            "text": "eight"
+          },
+          {
+            "id": "3",
+            "text": "seven"
+          },
+          {
+            "id": "4",
+            "text": "six"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: six",
+          "kk": "Жауап: six"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q02",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Какой цвет 🟩?",
+          "kk": "🟩 түсі қандай?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "red"
+          },
+          {
+            "id": "2",
+            "text": "blue"
+          },
+          {
+            "id": "3",
+            "text": "black"
+          },
+          {
+            "id": "4",
+            "text": "green"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: green",
+          "kk": "Жауап: green"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q03",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «женщина»?",
+          "kk": "«Әйел» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "man"
+          },
+          {
+            "id": "2",
+            "text": "boy"
+          },
+          {
+            "id": "3",
+            "text": "woman"
+          },
+          {
+            "id": "4",
+            "text": "friend"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: woman",
+          "kk": "Жауап: woman"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q04",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «ключ»?",
+          "kk": "«Кілт» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "chair"
+          },
+          {
+            "id": "2",
+            "text": "table"
+          },
+          {
+            "id": "3",
+            "text": "phone"
+          },
+          {
+            "id": "4",
+            "text": "key"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: key",
+          "kk": "Жауап: key"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q05",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Дай команду «Встань!»",
+          "kk": "«Тұр!» нұсқауын бер."
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Stop!"
+          },
+          {
+            "id": "2",
+            "text": "Sit!"
+          },
+          {
+            "id": "3",
+            "text": "Stand!"
+          },
+          {
+            "id": "4",
+            "text": "Go!"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: Stand!",
+          "kk": "Жауап: Stand!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q06",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «девять»?",
+          "kk": "«Тоғыз» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "nine"
+          },
+          {
+            "id": "2",
+            "text": "five"
+          },
+          {
+            "id": "3",
+            "text": "ten"
+          },
+          {
+            "id": "4",
+            "text": "eight"
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: nine",
+          "kk": "Жауап: nine"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-Q07",
+        "type": "speaking",
+        "prompt": {
+          "ru": "Назови цвета 🟥 🟨 🟦 по порядку.",
+          "kk": "🟥 🟨 🟦 түстерін ретімен ата."
+        },
+        "answer": {
+          "model": "red, yellow, blue",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      }
+    ],
+    "note": "Отдельный формат тестов, не Lesson Schema; текстовый вариант не подтверждает аудирование и произношение.",
+    "listening_draft": [
+      {
+        "id": "TEST-PREA1-MODULE-03-AUD01",
+        "script": "seven",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "seven",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-MODULE-03-AUD02",
+        "script": "Stand!",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "Stand!",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "TEST-PREA1-MODULE-04",
+    "status": "draft",
+    "closed_min_ratio": 0.8,
+    "open_required": true,
+    "questions": [
+      {
+        "id": "TEST-PREA1-MODULE-04-Q01",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «Не сейчас»?",
+          "kk": "«Қазір емес» қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Okay."
+          },
+          {
+            "id": "2",
+            "text": "Hello."
+          },
+          {
+            "id": "3",
+            "text": "Not now."
+          },
+          {
+            "id": "4",
+            "text": "Yes."
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: Not now.",
+          "kk": "Жауап: Not now."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q02",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «Я счастлив(а)»?",
+          "kk": "«Мен бақыттымын» қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "I am ready."
+          },
+          {
+            "id": "2",
+            "text": "I am tired."
+          },
+          {
+            "id": "3",
+            "text": "I like tea."
+          },
+          {
+            "id": "4",
+            "text": "I am happy."
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: I am happy.",
+          "kk": "Жауап: I am happy."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q03",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Что значит I like music?",
+          "kk": "I like music нені білдіреді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "Я готов.",
+              "kk": "Мен дайынмын."
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "Мне нравится чай.",
+              "kk": "Маған шай ұнайды."
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "Мне нравится музыка.",
+              "kk": "Маған музыка ұнайды."
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "Я устал.",
+              "kk": "Мен шаршадым."
+            }
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: Мне нравится музыка.",
+          "kk": "Жауап: Маған музыка ұнайды."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q04",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как спросить «Что это?»",
+          "kk": "«Бұл не?» қалай сұралады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Do you like tea?"
+          },
+          {
+            "id": "2",
+            "text": "What is it?"
+          },
+          {
+            "id": "3",
+            "text": "Are you ready?"
+          },
+          {
+            "id": "4",
+            "text": "What's your name?"
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: What is it?",
+          "kk": "Жауап: What is it?"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q05",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Выбери отрицательный ответ на Do you like tea?",
+          "kk": "Do you like tea? сұрағына теріс жауап таңда."
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Ready."
+          },
+          {
+            "id": "2",
+            "text": "Tea."
+          },
+          {
+            "id": "3",
+            "text": "Yes."
+          },
+          {
+            "id": "4",
+            "text": "No."
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: No.",
+          "kk": "Жауап: No."
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q06",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Что значит tired?",
+          "kk": "tired нені білдіреді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "готовый",
+              "kk": "дайын"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "красный",
+              "kk": "қызыл"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "счастливый",
+              "kk": "бақытты"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "уставший",
+              "kk": "шаршаған"
+            }
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: уставший",
+          "kk": "Жауап: шаршаған"
+        }
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-Q07",
+        "type": "writing",
+        "prompt": {
+          "ru": "Напиши, что тебе нравится музыка.",
+          "kk": "Саған музыка ұнайтынын жаз."
+        },
+        "answer": {
+          "model": "I like music.",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      }
+    ],
+    "note": "Отдельный формат тестов, не Lesson Schema; текстовый вариант не подтверждает аудирование и произношение.",
+    "listening_draft": [
+      {
+        "id": "TEST-PREA1-MODULE-04-AUD01",
+        "script": "I am tired.",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "I am tired.",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-MODULE-04-AUD02",
+        "script": "I like music.",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "I like music.",
+        "status": "planned"
+      }
+    ]
+  },
+  {
+    "id": "TEST-PREA1-FINAL",
+    "status": "draft",
+    "closed_min_ratio": 0.8,
+    "open_required": true,
+    "questions": [
+      {
+        "id": "TEST-PREA1-FINAL-Q01",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Какая буква перед J?",
+          "kk": "J әрпінің алдында қай әріп?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "L"
+          },
+          {
+            "id": "2",
+            "text": "I"
+          },
+          {
+            "id": "3",
+            "text": "H"
+          },
+          {
+            "id": "4",
+            "text": "K"
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: I",
+          "kk": "Жауап: I"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q02",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «солнце»?",
+          "kk": "«Күн» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "sun"
+          },
+          {
+            "id": "2",
+            "text": "ship"
+          },
+          {
+            "id": "3",
+            "text": "pen"
+          },
+          {
+            "id": "4",
+            "text": "cat"
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: sun",
+          "kk": "Жауап: sun"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q03",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «Извини!»?",
+          "kk": "«Кешір!» қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Bye!"
+          },
+          {
+            "id": "2",
+            "text": "Sorry!"
+          },
+          {
+            "id": "3",
+            "text": "Please!"
+          },
+          {
+            "id": "4",
+            "text": "Hello!"
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: Sorry!",
+          "kk": "Жауап: Sorry!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q04",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Что означает My name is Sara?",
+          "kk": "My name is Sara нені білдіреді?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "Меня зовут Сара.",
+              "kk": "Менің есімім Сара."
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "Я готова.",
+              "kk": "Мен дайынмын."
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "До встречи.",
+              "kk": "Кездескенше."
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "Мне нравится чай.",
+              "kk": "Маған шай ұнайды."
+            }
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: Меня зовут Сара.",
+          "kk": "Жауап: Менің есімім Сара."
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q05",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Сколько точек: ●●●●●●●●?",
+          "kk": "Неше нүкте: ●●●●●●●●?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "seven"
+          },
+          {
+            "id": "2",
+            "text": "ten"
+          },
+          {
+            "id": "3",
+            "text": "eight"
+          },
+          {
+            "id": "4",
+            "text": "nine"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: eight",
+          "kk": "Жауап: eight"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q06",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «белый»?",
+          "kk": "«Ақ» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "blue"
+          },
+          {
+            "id": "2",
+            "text": "black"
+          },
+          {
+            "id": "3",
+            "text": "red"
+          },
+          {
+            "id": "4",
+            "text": "white"
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: white",
+          "kk": "Жауап: white"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q07",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как по-английски «телефон»?",
+          "kk": "«Телефон» ағылшынша қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "phone"
+          },
+          {
+            "id": "2",
+            "text": "key"
+          },
+          {
+            "id": "3",
+            "text": "chair"
+          },
+          {
+            "id": "4",
+            "text": "table"
+          }
+        ],
+        "answer": {
+          "option_id": "1"
+        },
+        "feedback": {
+          "ru": "Ответ: phone",
+          "kk": "Жауап: phone"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q08",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как попросить остановиться?",
+          "kk": "Тоқтауды қалай сұраймыз?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Sit!"
+          },
+          {
+            "id": "2",
+            "text": "Stop!"
+          },
+          {
+            "id": "3",
+            "text": "Go!"
+          },
+          {
+            "id": "4",
+            "text": "Stand!"
+          }
+        ],
+        "answer": {
+          "option_id": "2"
+        },
+        "feedback": {
+          "ru": "Ответ: Stop!",
+          "kk": "Жауап: Stop!"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q09",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как сказать «Я готов(а)»?",
+          "kk": "«Мен дайынмын» қалай айтылады?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "I like tea."
+          },
+          {
+            "id": "2",
+            "text": "I am happy."
+          },
+          {
+            "id": "3",
+            "text": "I am tired."
+          },
+          {
+            "id": "4",
+            "text": "I am ready."
+          }
+        ],
+        "answer": {
+          "option_id": "4"
+        },
+        "feedback": {
+          "ru": "Ответ: I am ready.",
+          "kk": "Жауап: I am ready."
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q10",
+        "type": "single_choice",
+        "prompt": {
+          "ru": "Как спросить, нравится ли чай?",
+          "kk": "Шай ұнай ма деп қалай сұраймыз?"
+        },
+        "options": [
+          {
+            "id": "1",
+            "text": "Are you ready?"
+          },
+          {
+            "id": "2",
+            "text": "What's your name?"
+          },
+          {
+            "id": "3",
+            "text": "Do you like tea?"
+          },
+          {
+            "id": "4",
+            "text": "What is it?"
+          }
+        ],
+        "answer": {
+          "option_id": "3"
+        },
+        "feedback": {
+          "ru": "Ответ: Do you like tea?",
+          "kk": "Жауап: Do you like tea?"
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q11",
+        "type": "writing",
+        "prompt": {
+          "ru": "Напиши, что тебе нравится футбол и что ты готов(а).",
+          "kk": "Футбол ұнайтынын және дайын екеніңді жаз."
+        },
+        "answer": {
+          "model": "I like football. I am ready.",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      },
+      {
+        "id": "TEST-PREA1-FINAL-Q12",
+        "type": "speaking",
+        "prompt": {
+          "ru": "Поздоровайся, назови вымышленное имя, скажи, что тебе нравится чай, попрощайся.",
+          "kk": "Амандас, ойдан шығарылған есіміңді айт, шай ұнайтынын білдір, қоштас."
+        },
+        "answer": {
+          "model": "Hello! My name is Sam. I like tea. Bye!",
+          "rubric": {
+            "ru": "Все части выполнены, смысл понятен; эквивалентные ответы допустимы.",
+            "kk": "Барлық бөлігі орындалған, мағынасы түсінікті; балама жауаптар қабылданады."
+          }
+        }
+      }
+    ],
+    "note": "Отдельный формат тестов, не Lesson Schema; текстовый вариант не подтверждает аудирование и произношение.",
+    "listening_draft": [
+      {
+        "id": "TEST-PREA1-FINAL-AUD01",
+        "script": "Good morning!",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "Good morning!",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-FINAL-AUD02",
+        "script": "five",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "five",
+        "status": "planned"
+      },
+      {
+        "id": "TEST-PREA1-FINAL-AUD03",
+        "script": "Are you ready?",
+        "prompt": {
+          "ru": "Прослушай и запиши услышанное.",
+          "kk": "Тыңдап, естігеніңді жаз."
+        },
+        "answer": "Are you ready?",
+        "status": "planned"
+      }
+    ]
+  }
+]

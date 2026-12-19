@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M01-L04",
+    "module_id": "EN-PREA1-M01",
+    "level": "Pre-A1",
+    "title": {
+      "en": "First objects",
+      "ru": "Первые слова",
+      "kk": "Алғашқы сөздер"
+    },
+    "goal": {
+      "ru": "Назвать четыре знакомых предмета.",
+      "kk": "Төрт таныс затты атау."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M01-L03"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-035",
+        "role": "new",
+        "text": {
+          "en": "book",
+          "ru": "книга",
+          "kk": "кітап"
+        }
+      },
+      {
+        "id": "VOC-PREA1-036",
+        "role": "new",
+        "text": {
+          "en": "bag",
+          "ru": "сумка",
+          "kk": "сөмке"
+        }
+      },
+      {
+        "id": "VOC-PREA1-037",
+        "role": "new",
+        "text": {
+          "en": "cup",
+          "ru": "чашка",
+          "kk": "кесе"
+        }
+      },
+      {
+        "id": "VOC-PREA1-038",
+        "role": "new",
+        "text": {
+          "en": "map",
+          "ru": "карта",
+          "kk": "карта"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-04",
+      "explanation": {
+        "ru": "Пока называем отдельные предметы без артикля. Слова запоминаем вместе со значением.",
+        "kk": "Әзірге заттарды артикльсіз атаймыз. Сөздерді мағынасымен бірге жаттаймыз."
+      },
+      "examples": [
+        {
+          "en": "book",
+          "ru": "книга",
+          "kk": "кітап"
+        },
+        {
+          "en": "cup",
+          "ru": "чашка",
+          "kk": "кесе"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M01-L04-E01",
+      "EN-PREA1-M01-L04-E02",
+      "EN-PREA1-M01-L04-E03",
+      "EN-PREA1-M01-L04-E04",
+      "EN-PREA1-M01-L04-E05",
+      "EN-PREA1-M01-L04-E06",
+      "EN-PREA1-M01-L04-E07",
+      "EN-PREA1-M01-L04-E08",
+      "EN-PREA1-M01-L04-E09",
+      "EN-PREA1-M01-L04-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-04"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M01-L04-E09",
+        "EN-PREA1-M01-L04-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M01-L04-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "book"
+          },
+          {
+            "id": "l1",
+            "text": "bag"
+          },
+          {
+            "id": "l2",
+            "text": "cup"
+          },
+          {
+            "id": "l3",
+            "text": "map"
+          }
+        ],
+        "right": [
+          {
+            "id": "r3",
+            "text": {
+              "ru": "карта",
+              "kk": "карта"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "чашка",
+              "kk": "кесе"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "сумка",
+              "kk": "сөмке"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "book — книга; bag — сумка; cup — чашка; map — карта",
+        "kk": "book — кітап; bag — сөмке; cup — кесе; map — карта"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает book? ",
+        "kk": "book нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "карта",
+              "kk": "карта"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "сумка",
+              "kk": "сөмке"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "чашка",
+              "kk": "кесе"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "книга",
+              "kk": "кітап"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "book — книга",
+        "kk": "book — кітап"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: сумка?",
+        "kk": "Ағылшынша қалай айтылады: сөмке?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "cup"
+          },
+          {
+            "id": "2",
+            "text": "map"
+          },
+          {
+            "id": "3",
+            "text": "bag"
+          },
+          {
+            "id": "4",
+            "text": "book"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "bag — сумка",
+        "kk": "bag — сөмке"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "cup"
+          },
+          {
+            "id": "2",
+            "text": "map"
+          },
+          {
+            "id": "3",
+            "text": "book"
+          },
+          {
+            "id": "4",
+            "text": "bag"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "cup — чашка",
+        "kk": "cup — кесе"
+      },
+      "asset_ids": [
+        "AUD-PREA1-04-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "cup"
+          },
+          {
+            "id": "2",
+            "text": "map"
+          },
+          {
+            "id": "3",
+            "text": "book"
+          },
+          {
+            "id": "4",
+            "text": "bag"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "map — карта",
+        "kk": "map — карта"
+      },
+      "asset_ids": [
+        "AUD-PREA1-04-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "book = сумка",
+          "kk": "book = сөмке"
+        }
+      },
+      "answer": {
+        "value": false
+      },
+      "feedback": {
+        "ru": "book — книга",
+        "kk": "book — кітап"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: книга",
+        "kk": "Сөзді құрастыр: кітап"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "o"
+          },
+          {
+            "id": "t0",
+            "text": "b"
+          },
+          {
+            "id": "t3",
+            "text": "k"
+          },
+          {
+            "id": "t2",
+            "text": "o"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "book — книга",
+        "kk": "book — кітап"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E08",
+      "type": "single_choice",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Что берут, чтобы пить из него?",
+        "kk": "Неден сусын ішеді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "bag"
+          },
+          {
+            "id": "2",
+            "text": "map"
+          },
+          {
+            "id": "3",
+            "text": "book"
+          },
+          {
+            "id": "4",
+            "text": "cup"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "Cup — чашка.",
+        "kk": "Cup — кесе."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши по-английски «сумка».",
+        "kk": "«Сөмке» сөзін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "bag",
+        "accepted_patterns": [
+          "bag"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: bag",
+        "kk": "Үлгі: bag"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M01-L04-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Назови по-английски книгу и чашку.",
+        "kk": "Кітап пен кесені ағылшынша ата."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "book, cup",
+        "accepted_patterns": [
+          "book, cup"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: book, cup",
+        "kk": "Үлгі: book, cup"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-04",
+      "type": "guess_the_picture",
+      "lesson_id": "EN-PREA1-M01-L04",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "asset_id": "IMG-PREA1-04-01",
+          "options": [
+            {
+              "id": "1",
+              "text": "bag"
+            },
+            {
+              "id": "2",
+              "text": "cup"
+            },
+            {
+              "id": "3",
+              "text": "book"
+            },
+            {
+              "id": "4",
+              "text": "map"
+            }
+          ],
+          "correct_option_id": "3"
+        },
+        {
+          "asset_id": "IMG-PREA1-04-02",
+          "options": [
+            {
+              "id": "1",
+              "text": "map"
+            },
+            {
+              "id": "2",
+              "text": "bag"
+            },
+            {
+              "id": "3",
+              "text": "book"
+            },
+            {
+              "id": "4",
+              "text": "cup"
+            }
+          ],
+          "correct_option_id": "2"
+        },
+        {
+          "asset_id": "IMG-PREA1-04-03",
+          "options": [
+            {
+              "id": "1",
+              "text": "map"
+            },
+            {
+              "id": "2",
+              "text": "bag"
+            },
+            {
+              "id": "3",
+              "text": "book"
+            },
+            {
+              "id": "4",
+              "text": "cup"
+            }
+          ],
+          "correct_option_id": "4"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-04-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "cup",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: cup",
+        "kk": "Мәтіндік режимде оқы: cup"
+      }
+    },
+    {
+      "id": "AUD-PREA1-04-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "map",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: map",
+        "kk": "Мәтіндік режимде оқы: map"
+      }
+    },
+    {
+      "id": "AUD-PREA1-04-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "book",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: book",
+        "kk": "Мәтіндік режимде оқы: book"
+      }
+    },
+    {
+      "id": "AUD-PREA1-04-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "bag",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: bag",
+        "kk": "Мәтіндік режимде оқы: bag"
+      }
+    },
+    {
+      "id": "IMG-PREA1-04-01",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: книга",
+        "kk": "Сурет орнына сипаттама: кітап"
+      }
+    },
+    {
+      "id": "IMG-PREA1-04-02",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: сумка",
+        "kk": "Сурет орнына сипаттама: сөмке"
+      }
+    },
+    {
+      "id": "IMG-PREA1-04-03",
+      "type": "image",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": null,
+      "fallback": {
+        "ru": "Описание вместо изображения: чашка",
+        "kk": "Сурет орнына сипаттама: кесе"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Назвать четыре знакомых предмета.",
+        "kk": "Сабақ мақсаты: Төрт таныс затты атау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Назвать четыре знакомых предмета.",
+        "kk": "Жаңа миссия! Төрт таныс затты атау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Назвать четыре знакомых предмета.",
+        "kk": "Міндет: Төрт таныс затты атау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

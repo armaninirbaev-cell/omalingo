@@ -1,0 +1,744 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M02-L08",
+    "module_id": "EN-PREA1-M02",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Polite words",
+      "ru": "Вежливые слова",
+      "kk": "Сыпайы сөздер"
+    },
+    "goal": {
+      "ru": "Выбрать please, thank you или sorry по ситуации.",
+      "kk": "Жағдайға қарай please, thank you немесе sorry сөзін таңдау."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M02-L07"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-046",
+        "role": "new",
+        "text": {
+          "en": "please",
+          "ru": "пожалуйста (просьба)",
+          "kk": "өтінемін"
+        }
+      },
+      {
+        "id": "VOC-PREA1-047",
+        "role": "new",
+        "text": {
+          "en": "thank you",
+          "ru": "спасибо",
+          "kk": "рақмет"
+        }
+      },
+      {
+        "id": "VOC-PREA1-048",
+        "role": "new",
+        "text": {
+          "en": "sorry",
+          "ru": "извини",
+          "kk": "кешір"
+        }
+      },
+      {
+        "id": "VOC-PREA1-049",
+        "role": "new",
+        "text": {
+          "en": "thanks",
+          "ru": "спасибо (неформально)",
+          "kk": "рақмет (бейресми)"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-08",
+      "explanation": {
+        "ru": "Please делает просьбу вежливее; thank you — благодарность; sorry — извинение.",
+        "kk": "Please өтінішті сыпайы етеді; thank you — алғыс; sorry — кешірім сұрау."
+      },
+      "examples": [
+        {
+          "en": "Thank you!",
+          "ru": "Спасибо!",
+          "kk": "Рақмет!"
+        },
+        {
+          "en": "Sorry!",
+          "ru": "Извини!",
+          "kk": "Кешір!"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M02-L08-E01",
+      "EN-PREA1-M02-L08-E02",
+      "EN-PREA1-M02-L08-E03",
+      "EN-PREA1-M02-L08-E04",
+      "EN-PREA1-M02-L08-E05",
+      "EN-PREA1-M02-L08-E06",
+      "EN-PREA1-M02-L08-E07",
+      "EN-PREA1-M02-L08-E08",
+      "EN-PREA1-M02-L08-E09",
+      "EN-PREA1-M02-L08-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-08"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M02-L08-E09",
+        "EN-PREA1-M02-L08-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M02-L08-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "please"
+          },
+          {
+            "id": "l1",
+            "text": "thank you"
+          },
+          {
+            "id": "l2",
+            "text": "sorry"
+          },
+          {
+            "id": "l3",
+            "text": "thanks"
+          }
+        ],
+        "right": [
+          {
+            "id": "r3",
+            "text": {
+              "ru": "спасибо (неформально)",
+              "kk": "рақмет (бейресми)"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "пожалуйста (просьба)",
+              "kk": "өтінемін"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "спасибо",
+              "kk": "рақмет"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "извини",
+              "kk": "кешір"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "please — пожалуйста (просьба); thank you — спасибо; sorry — извини; thanks — спасибо (неформально)",
+        "kk": "please — өтінемін; thank you — рақмет; sorry — кешір; thanks — рақмет (бейресми)"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает please? ",
+        "kk": "please нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "извини",
+              "kk": "кешір"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "спасибо (неформально)",
+              "kk": "рақмет (бейресми)"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "спасибо",
+              "kk": "рақмет"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "пожалуйста (просьба)",
+              "kk": "өтінемін"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "please — пожалуйста (просьба)",
+        "kk": "please — өтінемін"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: спасибо?",
+        "kk": "Ағылшынша қалай айтылады: рақмет?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "please"
+          },
+          {
+            "id": "2",
+            "text": "sorry"
+          },
+          {
+            "id": "3",
+            "text": "thank you"
+          },
+          {
+            "id": "4",
+            "text": "thanks"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "thank you — спасибо",
+        "kk": "thank you — рақмет"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "sorry"
+          },
+          {
+            "id": "2",
+            "text": "thank you"
+          },
+          {
+            "id": "3",
+            "text": "thanks"
+          },
+          {
+            "id": "4",
+            "text": "please"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "sorry — извини",
+        "kk": "sorry — кешір"
+      },
+      "asset_ids": [
+        "AUD-PREA1-08-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "thank you"
+          },
+          {
+            "id": "2",
+            "text": "thanks"
+          },
+          {
+            "id": "3",
+            "text": "sorry"
+          },
+          {
+            "id": "4",
+            "text": "please"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "thanks — спасибо (неформально)",
+        "kk": "thanks — рақмет (бейресми)"
+      },
+      "asset_ids": [
+        "AUD-PREA1-08-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "please = спасибо",
+          "kk": "please = рақмет"
+        }
+      },
+      "answer": {
+        "value": false
+      },
+      "feedback": {
+        "ru": "please — пожалуйста (просьба)",
+        "kk": "please — өтінемін"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: Спасибо!",
+        "kk": "Құрастыр: Рақмет!"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t0",
+            "text": "Thank"
+          },
+          {
+            "id": "t1",
+            "text": "you!"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1"
+        ]
+      },
+      "feedback": {
+        "ru": "Thank you! — Спасибо!",
+        "kk": "Thank you! — Рақмет!"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Ты случайно задел человека. Что скажешь?",
+        "kk": "Байқамай біреуге соғылдың. Не айтасың?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Sorry!"
+          },
+          {
+            "id": "2",
+            "text": "Thank you!"
+          },
+          {
+            "id": "3",
+            "text": "Please!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "Sorry — извинение.",
+        "kk": "Sorry — кешірім сұрау."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Тебе помогли. Напиши вежливую благодарность.",
+        "kk": "Саған көмектесті. Сыпайы алғыс жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "Thank you!",
+        "accepted_patterns": [
+          "Thank you!",
+          "Thanks!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Thank you!",
+        "kk": "Үлгі: Thank you!"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L08-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Ты случайно задел человека. Извинись по-английски.",
+        "kk": "Байқамай біреуге соғылып кеттің. Ағылшынша кешірім сұра."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "Sorry!",
+        "accepted_patterns": [
+          "Sorry!"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Sorry!",
+        "kk": "Үлгі: Sorry!"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-08",
+      "type": "word_match",
+      "lesson_id": "EN-PREA1-M02-L08",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "left": "please",
+              "right": {
+                "ru": "пожалуйста (просьба)",
+                "kk": "өтінемін"
+              }
+            },
+            {
+              "left": "thank you",
+              "right": {
+                "ru": "спасибо",
+                "kk": "рақмет"
+              }
+            },
+            {
+              "left": "sorry",
+              "right": {
+                "ru": "извини",
+                "kk": "кешір"
+              }
+            },
+            {
+              "left": "thanks",
+              "right": {
+                "ru": "спасибо (неформально)",
+                "kk": "рақмет (бейресми)"
+              }
+            }
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-08-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "sorry",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: sorry",
+        "kk": "Мәтіндік режимде оқы: sorry"
+      }
+    },
+    {
+      "id": "AUD-PREA1-08-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "thanks",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: thanks",
+        "kk": "Мәтіндік режимде оқы: thanks"
+      }
+    },
+    {
+      "id": "AUD-PREA1-08-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "please",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: please",
+        "kk": "Мәтіндік режимде оқы: please"
+      }
+    },
+    {
+      "id": "AUD-PREA1-08-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "thank you",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: thank you",
+        "kk": "Мәтіндік режимде оқы: thank you"
+      }
+    },
+    {
+      "id": "AUD-PREA1-08-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Thank you!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Thank you!",
+        "kk": "Мәтіндік режимде оқы: Thank you!"
+      }
+    },
+    {
+      "id": "AUD-PREA1-08-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Sorry!",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Sorry!",
+        "kk": "Мәтіндік режимде оқы: Sorry!"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Выбрать please, thank you или sorry по ситуации.",
+        "kk": "Сабақ мақсаты: Жағдайға қарай please, thank you немесе sorry сөзін таңдау."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Выбрать please, thank you или sorry по ситуации.",
+        "kk": "Жаңа миссия! Жағдайға қарай please, thank you немесе sorry сөзін таңдау."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Выбрать please, thank you или sorry по ситуации.",
+        "kk": "Міндет: Жағдайға қарай please, thank you немесе sorry сөзін таңдау."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

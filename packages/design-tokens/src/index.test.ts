@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { colors, contrastRatio } from './index';
+import { colors, contrastRatio, worldColors } from './index';
 
 // Text pairs actually used in the UI must meet WCAG AA (4.5:1 normal text).
 const textPairs: Array<[string, string, string]> = [
@@ -14,11 +14,20 @@ const textPairs: Array<[string, string, string]> = [
   ['errorText on surface', colors.errorText, colors.surface],
   ['success on background', colors.success, colors.background],
   ['streak on surface', colors.streak, colors.surface],
+  ['text on danger', colors.text, colors.danger],
+  ['text on warning', colors.text, colors.warning],
+  ['text on surfaceHigh', colors.text, colors.surfaceHigh],
+  ['primary on background (links, focus)', colors.primary, colors.background],
+  ['accentText on surface', colors.accentText, colors.surface],
 ];
 
 describe('design tokens contrast (WCAG AA)', () => {
   it.each(textPairs)('%s >= 4.5', (_name, fg, bg) => {
     expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(Object.entries(worldColors))('world %s colour on surface >= 4.5', (_w, c) => {
+    expect(contrastRatio(c, colors.surface)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('computes known ratio black/white = 21', () => {

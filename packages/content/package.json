@@ -1,0 +1,28 @@
+{
+  "name": "@omalingo/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "content:import": "node --experimental-strip-types src/cli.ts",
+    "content:media": "node --experimental-strip-types src/media-cli.ts",
+    "content:test-setup": "node --experimental-strip-types src/test-setup.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "@supabase/supabase-js": "2.120.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.3",
+    "vitest": "5.1.2"
+  }
+}

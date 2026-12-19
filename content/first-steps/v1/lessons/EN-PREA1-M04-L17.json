@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M04-L17",
+    "module_id": "EN-PREA1-M04",
+    "level": "Pre-A1",
+    "title": {
+      "en": "I am",
+      "ru": "Я…",
+      "kk": "Мен…"
+    },
+    "goal": {
+      "ru": "Сообщить простое состояние через I am.",
+      "kk": "I am арқылы қарапайым күйді білдіру."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M04-L16"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-087",
+        "role": "new",
+        "text": {
+          "en": "I am",
+          "ru": "я (перед описанием состояния)",
+          "kk": "мен (күйді білдіруде)"
+        }
+      },
+      {
+        "id": "VOC-PREA1-088",
+        "role": "new",
+        "text": {
+          "en": "happy",
+          "ru": "счастливый",
+          "kk": "бақытты"
+        }
+      },
+      {
+        "id": "VOC-PREA1-089",
+        "role": "new",
+        "text": {
+          "en": "tired",
+          "ru": "уставший",
+          "kk": "шаршаған"
+        }
+      },
+      {
+        "id": "VOC-PREA1-090",
+        "role": "new",
+        "text": {
+          "en": "ready",
+          "ru": "готовый",
+          "kk": "дайын"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-17",
+      "explanation": {
+        "ru": "После I am ставим слово состояния: happy, tired, ready.",
+        "kk": "I am тіркесінен кейін күйді білдіретін happy, tired, ready сөздерін қоямыз."
+      },
+      "examples": [
+        {
+          "en": "I am happy.",
+          "ru": "Я счастлив(а).",
+          "kk": "Мен бақыттымын."
+        },
+        {
+          "en": "I am tired.",
+          "ru": "Я устал(а).",
+          "kk": "Мен шаршадым."
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M04-L17-E01",
+      "EN-PREA1-M04-L17-E02",
+      "EN-PREA1-M04-L17-E03",
+      "EN-PREA1-M04-L17-E04",
+      "EN-PREA1-M04-L17-E05",
+      "EN-PREA1-M04-L17-E06",
+      "EN-PREA1-M04-L17-E07",
+      "EN-PREA1-M04-L17-E08",
+      "EN-PREA1-M04-L17-E09",
+      "EN-PREA1-M04-L17-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-17"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M04-L17-E09",
+        "EN-PREA1-M04-L17-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M04-L17-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "I am"
+          },
+          {
+            "id": "l1",
+            "text": "happy"
+          },
+          {
+            "id": "l2",
+            "text": "tired"
+          },
+          {
+            "id": "l3",
+            "text": "ready"
+          }
+        ],
+        "right": [
+          {
+            "id": "r2",
+            "text": {
+              "ru": "уставший",
+              "kk": "шаршаған"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "счастливый",
+              "kk": "бақытты"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "я (перед описанием состояния)",
+              "kk": "мен (күйді білдіруде)"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "готовый",
+              "kk": "дайын"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "I am — я (перед описанием состояния); happy — счастливый; tired — уставший; ready — готовый",
+        "kk": "I am — мен (күйді білдіруде); happy — бақытты; tired — шаршаған; ready — дайын"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E02",
+      "type": "fill_gap",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Выбери пропущенное слово.",
+        "kk": "Түсіп қалған сөзді таңда."
+      },
+      "payload": {
+        "sentence": "I ___ ready.",
+        "options": [
+          {
+            "id": "1",
+            "text": "like"
+          },
+          {
+            "id": "2",
+            "text": "am"
+          },
+          {
+            "id": "3",
+            "text": "name"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "Правильно: I am ready.",
+        "kk": "Дұрысы: I am ready."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: счастливый?",
+        "kk": "Ағылшынша қалай айтылады: бақытты?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "happy"
+          },
+          {
+            "id": "2",
+            "text": "ready"
+          },
+          {
+            "id": "3",
+            "text": "I am"
+          },
+          {
+            "id": "4",
+            "text": "tired"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "happy — счастливый",
+        "kk": "happy — бақытты"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "tired"
+          },
+          {
+            "id": "2",
+            "text": "happy"
+          },
+          {
+            "id": "3",
+            "text": "ready"
+          },
+          {
+            "id": "4",
+            "text": "I am"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "tired — уставший",
+        "kk": "tired — шаршаған"
+      },
+      "asset_ids": [
+        "AUD-PREA1-17-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "I am"
+          },
+          {
+            "id": "2",
+            "text": "tired"
+          },
+          {
+            "id": "3",
+            "text": "ready"
+          },
+          {
+            "id": "4",
+            "text": "happy"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "ready — готовый",
+        "kk": "ready — дайын"
+      },
+      "asset_ids": [
+        "AUD-PREA1-17-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "I am = я (перед описанием состояния)",
+          "kk": "I am = мен (күйді білдіруде)"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "I am — я (перед описанием состояния)",
+        "kk": "I am — мен (күйді білдіруде)"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: Я счастлив(а).",
+        "kk": "Құрастыр: Мен бақыттымын."
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "am"
+          },
+          {
+            "id": "t0",
+            "text": "I"
+          },
+          {
+            "id": "t2",
+            "text": "happy."
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "I am happy. — Я счастлив(а).",
+        "kk": "I am happy. — Мен бақыттымын."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Как сказать «Я готов(а)»?",
+        "kk": "«Мен дайынмын» қалай айтылады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "I am tired."
+          },
+          {
+            "id": "2",
+            "text": "I am happy."
+          },
+          {
+            "id": "3",
+            "text": "I am ready."
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Ready — готовый.",
+        "kk": "Ready — дайын."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши «Я готов(а)».",
+        "kk": "«Мен дайынмын» деп ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "I am ready.",
+        "accepted_patterns": [
+          "I am ready.",
+          "I'm ready."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: I am ready.",
+        "kk": "Үлгі: I am ready."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L17-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Скажи, что ты устал(а), используя I am.",
+        "kk": "I am тіркесімен шаршағаныңды айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "I am tired.",
+        "accepted_patterns": [
+          "I am tired.",
+          "I'm tired."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: I am tired.",
+        "kk": "Үлгі: I am tired."
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-17",
+      "type": "sentence_puzzle",
+      "lesson_id": "EN-PREA1-M04-L17",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "tokens": [
+            "happy.",
+            "I",
+            "am"
+          ],
+          "correct_order": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "tokens": [
+            "I",
+            "tired.",
+            "am"
+          ],
+          "correct_order": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-17-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "tired",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: tired",
+        "kk": "Мәтіндік режимде оқы: tired"
+      }
+    },
+    {
+      "id": "AUD-PREA1-17-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "ready",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: ready",
+        "kk": "Мәтіндік режимде оқы: ready"
+      }
+    },
+    {
+      "id": "AUD-PREA1-17-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I am",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I am",
+        "kk": "Мәтіндік режимде оқы: I am"
+      }
+    },
+    {
+      "id": "AUD-PREA1-17-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "happy",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: happy",
+        "kk": "Мәтіндік режимде оқы: happy"
+      }
+    },
+    {
+      "id": "AUD-PREA1-17-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I am happy.",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I am happy.",
+        "kk": "Мәтіндік режимде оқы: I am happy."
+      }
+    },
+    {
+      "id": "AUD-PREA1-17-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I am tired.",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I am tired.",
+        "kk": "Мәтіндік режимде оқы: I am tired."
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Сообщить простое состояние через I am.",
+        "kk": "Сабақ мақсаты: I am арқылы қарапайым күйді білдіру."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Сообщить простое состояние через I am.",
+        "kk": "Жаңа миссия! I am арқылы қарапайым күйді білдіру."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Сообщить простое состояние через I am.",
+        "kk": "Міндет: I am арқылы қарапайым күйді білдіру."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

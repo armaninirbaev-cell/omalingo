@@ -1,0 +1,802 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M04-L19",
+    "module_id": "EN-PREA1-M04",
+    "level": "Pre-A1",
+    "title": {
+      "en": "Simple questions",
+      "ru": "Простые вопросы",
+      "kk": "Қарапайым сұрақтар"
+    },
+    "goal": {
+      "ru": "Узнать три знакомых вопроса и ответить коротко.",
+      "kk": "Үш таныс сұрақты түсініп, қысқа жауап беру."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M04-L18"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-095",
+        "role": "new",
+        "text": {
+          "en": "what is it?",
+          "ru": "что это?",
+          "kk": "бұл не?"
+        }
+      },
+      {
+        "id": "VOC-PREA1-096",
+        "role": "new",
+        "text": {
+          "en": "are you ready?",
+          "ru": "ты готов(а)?",
+          "kk": "дайынсың ба?"
+        }
+      },
+      {
+        "id": "VOC-PREA1-097",
+        "role": "new",
+        "text": {
+          "en": "do you like tea?",
+          "ru": "тебе нравится чай?",
+          "kk": "саған шай ұнай ма?"
+        }
+      },
+      {
+        "id": "VOC-PREA1-083",
+        "role": "review",
+        "text": {
+          "en": "yes",
+          "ru": "да",
+          "kk": "иә"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-19",
+      "explanation": {
+        "ru": "Запоминаем What is it?, Are you ready?, Do you like tea? целиком. Ответ: название предмета или Yes/No.",
+        "kk": "What is it?, Are you ready?, Do you like tea? тіркестерін тұтас жаттаймыз. Жауап: зат атауы немесе Yes/No."
+      },
+      "examples": [
+        {
+          "en": "What is it?",
+          "ru": "Что это?",
+          "kk": "Бұл не?"
+        },
+        {
+          "en": "Are you ready?",
+          "ru": "Ты готов(а)?",
+          "kk": "Дайынсың ба?"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M04-L19-E01",
+      "EN-PREA1-M04-L19-E02",
+      "EN-PREA1-M04-L19-E03",
+      "EN-PREA1-M04-L19-E04",
+      "EN-PREA1-M04-L19-E05",
+      "EN-PREA1-M04-L19-E06",
+      "EN-PREA1-M04-L19-E07",
+      "EN-PREA1-M04-L19-E08",
+      "EN-PREA1-M04-L19-E09",
+      "EN-PREA1-M04-L19-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-19"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M04-L19-E09",
+        "EN-PREA1-M04-L19-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M04-L19-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "what is it?"
+          },
+          {
+            "id": "l1",
+            "text": "are you ready?"
+          },
+          {
+            "id": "l2",
+            "text": "do you like tea?"
+          },
+          {
+            "id": "l3",
+            "text": "yes"
+          }
+        ],
+        "right": [
+          {
+            "id": "r3",
+            "text": {
+              "ru": "да",
+              "kk": "иә"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "что это?",
+              "kk": "бұл не?"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "ты готов(а)?",
+              "kk": "дайынсың ба?"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "тебе нравится чай?",
+              "kk": "саған шай ұнай ма?"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "what is it? — что это?; are you ready? — ты готов(а)?; do you like tea? — тебе нравится чай?; yes — да",
+        "kk": "what is it? — бұл не?; are you ready? — дайынсың ба?; do you like tea? — саған шай ұнай ма?; yes — иә"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает what is it?? ",
+        "kk": "what is it? нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "ты готов(а)?",
+              "kk": "дайынсың ба?"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "тебе нравится чай?",
+              "kk": "саған шай ұнай ма?"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "да",
+              "kk": "иә"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "что это?",
+              "kk": "бұл не?"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "what is it? — что это?",
+        "kk": "what is it? — бұл не?"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: ты готов(а)??",
+        "kk": "Ағылшынша қалай айтылады: дайынсың ба??"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "do you like tea?"
+          },
+          {
+            "id": "2",
+            "text": "are you ready?"
+          },
+          {
+            "id": "3",
+            "text": "yes"
+          },
+          {
+            "id": "4",
+            "text": "what is it?"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "are you ready? — ты готов(а)?",
+        "kk": "are you ready? — дайынсың ба?"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "do you like tea?"
+          },
+          {
+            "id": "2",
+            "text": "are you ready?"
+          },
+          {
+            "id": "3",
+            "text": "yes"
+          },
+          {
+            "id": "4",
+            "text": "what is it?"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "do you like tea? — тебе нравится чай?",
+        "kk": "do you like tea? — саған шай ұнай ма?"
+      },
+      "asset_ids": [
+        "AUD-PREA1-19-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "are you ready?"
+          },
+          {
+            "id": "2",
+            "text": "what is it?"
+          },
+          {
+            "id": "3",
+            "text": "yes"
+          },
+          {
+            "id": "4",
+            "text": "do you like tea?"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "yes — да",
+        "kk": "yes — иә"
+      },
+      "asset_ids": [
+        "AUD-PREA1-19-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "what is it? = что это?",
+          "kk": "what is it? = бұл не?"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "what is it? — что это?",
+        "kk": "what is it? — бұл не?"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: Что это?",
+        "kk": "Құрастыр: Бұл не?"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t1",
+            "text": "is"
+          },
+          {
+            "id": "t0",
+            "text": "What"
+          },
+          {
+            "id": "t2",
+            "text": "it?"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "What is it? — Что это?",
+        "kk": "What is it? — Бұл не?"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Как ответить на Are you ready? если ты готов?",
+        "kk": "Дайын болсаң, Are you ready? сұрағына қалай жауап бересің?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Tea."
+          },
+          {
+            "id": "2",
+            "text": "No."
+          },
+          {
+            "id": "3",
+            "text": "Yes."
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Yes — да.",
+        "kk": "Yes — иә."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "На вопрос Are you ready? ответь утвердительно.",
+        "kk": "Are you ready? сұрағына болымды жауап жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "Yes.",
+        "accepted_patterns": [
+          "Yes."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Yes.",
+        "kk": "Үлгі: Yes."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L19-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Ответь на Do you like tea? Можно да или нет.",
+        "kk": "Do you like tea? сұрағына иә не жоқ деп жауап бер."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "Yes.",
+        "accepted_patterns": [
+          "Yes.",
+          "No.",
+          "Yes, I do.",
+          "No, I don’t."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: Yes.",
+        "kk": "Үлгі: Yes."
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-19",
+      "type": "quick_quiz",
+      "lesson_id": "EN-PREA1-M04-L19",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "prompt": {
+            "ru": "Что означает what is it?? ",
+            "kk": "what is it? нені білдіреді?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": {
+                "ru": "ты готов(а)?",
+                "kk": "дайынсың ба?"
+              }
+            },
+            {
+              "id": "2",
+              "text": {
+                "ru": "тебе нравится чай?",
+                "kk": "саған шай ұнай ма?"
+              }
+            },
+            {
+              "id": "3",
+              "text": {
+                "ru": "да",
+                "kk": "иә"
+              }
+            },
+            {
+              "id": "4",
+              "text": {
+                "ru": "что это?",
+                "kk": "бұл не?"
+              }
+            }
+          ],
+          "correct_option_id": "4"
+        },
+        {
+          "prompt": {
+            "ru": "Как это по-английски: ты готов(а)??",
+            "kk": "Ағылшынша қалай айтылады: дайынсың ба??"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "do you like tea?"
+            },
+            {
+              "id": "2",
+              "text": "are you ready?"
+            },
+            {
+              "id": "3",
+              "text": "yes"
+            },
+            {
+              "id": "4",
+              "text": "what is it?"
+            }
+          ],
+          "correct_option_id": "2"
+        },
+        {
+          "prompt": {
+            "ru": "Как ответить на Are you ready? если ты готов?",
+            "kk": "Дайын болсаң, Are you ready? сұрағына қалай жауап бересің?"
+          },
+          "options": [
+            {
+              "id": "1",
+              "text": "Tea."
+            },
+            {
+              "id": "2",
+              "text": "No."
+            },
+            {
+              "id": "3",
+              "text": "Yes."
+            }
+          ],
+          "correct_option_id": "3"
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-19-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "do you like tea?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: do you like tea?",
+        "kk": "Мәтіндік режимде оқы: do you like tea?"
+      }
+    },
+    {
+      "id": "AUD-PREA1-19-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "yes",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: yes",
+        "kk": "Мәтіндік режимде оқы: yes"
+      }
+    },
+    {
+      "id": "AUD-PREA1-19-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "what is it?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: what is it?",
+        "kk": "Мәтіндік режимде оқы: what is it?"
+      }
+    },
+    {
+      "id": "AUD-PREA1-19-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "are you ready?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: are you ready?",
+        "kk": "Мәтіндік режимде оқы: are you ready?"
+      }
+    },
+    {
+      "id": "AUD-PREA1-19-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "What is it?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: What is it?",
+        "kk": "Мәтіндік режимде оқы: What is it?"
+      }
+    },
+    {
+      "id": "AUD-PREA1-19-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "Are you ready?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: Are you ready?",
+        "kk": "Мәтіндік режимде оқы: Are you ready?"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Узнать три знакомых вопроса и ответить коротко.",
+        "kk": "Сабақ мақсаты: Үш таныс сұрақты түсініп, қысқа жауап беру."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Узнать три знакомых вопроса и ответить коротко.",
+        "kk": "Жаңа миссия! Үш таныс сұрақты түсініп, қысқа жауап беру."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Узнать три знакомых вопроса и ответить коротко.",
+        "kk": "Міндет: Үш таныс сұрақты түсініп, қысқа жауап беру."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

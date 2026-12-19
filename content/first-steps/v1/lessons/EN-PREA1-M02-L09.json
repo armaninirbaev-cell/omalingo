@@ -1,0 +1,736 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M02-L09",
+    "module_id": "EN-PREA1-M02",
+    "level": "Pre-A1",
+    "title": {
+      "en": "My name",
+      "ru": "Моё имя",
+      "kk": "Менің есімім"
+    },
+    "goal": {
+      "ru": "Назвать имя и понять вопрос о нём.",
+      "kk": "Өз есімін айтып, есім туралы сұрақты түсіну."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M02-L08"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-050",
+        "role": "new",
+        "text": {
+          "en": "name",
+          "ru": "имя",
+          "kk": "есім"
+        }
+      },
+      {
+        "id": "VOC-PREA1-051",
+        "role": "new",
+        "text": {
+          "en": "my name is",
+          "ru": "меня зовут",
+          "kk": "менің есімім"
+        }
+      },
+      {
+        "id": "VOC-PREA1-052",
+        "role": "new",
+        "text": {
+          "en": "what's your name?",
+          "ru": "как тебя зовут?",
+          "kk": "есімің кім?"
+        }
+      },
+      {
+        "id": "VOC-PREA1-053",
+        "role": "new",
+        "text": {
+          "en": "nice to meet you",
+          "ru": "приятно познакомиться",
+          "kk": "танысқаныма қуаныштымын"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-09",
+      "explanation": {
+        "ru": "My name is + имя. What’s your name? — вопрос об имени.",
+        "kk": "My name is + есім. What’s your name? — есімді сұрайтын сұрақ."
+      },
+      "examples": [
+        {
+          "en": "My name is Omar.",
+          "ru": "Меня зовут Омар.",
+          "kk": "Менің есімім Омар."
+        },
+        {
+          "en": "What's your name?",
+          "ru": "Как тебя зовут?",
+          "kk": "Есімің кім?"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M02-L09-E01",
+      "EN-PREA1-M02-L09-E02",
+      "EN-PREA1-M02-L09-E03",
+      "EN-PREA1-M02-L09-E04",
+      "EN-PREA1-M02-L09-E05",
+      "EN-PREA1-M02-L09-E06",
+      "EN-PREA1-M02-L09-E07",
+      "EN-PREA1-M02-L09-E08",
+      "EN-PREA1-M02-L09-E09",
+      "EN-PREA1-M02-L09-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-09"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M02-L09-E09",
+        "EN-PREA1-M02-L09-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M02-L09-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "name"
+          },
+          {
+            "id": "l1",
+            "text": "my name is"
+          },
+          {
+            "id": "l2",
+            "text": "what's your name?"
+          },
+          {
+            "id": "l3",
+            "text": "nice to meet you"
+          }
+        ],
+        "right": [
+          {
+            "id": "r0",
+            "text": {
+              "ru": "имя",
+              "kk": "есім"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "приятно познакомиться",
+              "kk": "танысқаныма қуаныштымын"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "как тебя зовут?",
+              "kk": "есімің кім?"
+            }
+          },
+          {
+            "id": "r1",
+            "text": {
+              "ru": "меня зовут",
+              "kk": "менің есімім"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "name — имя; my name is — меня зовут; what's your name? — как тебя зовут?; nice to meet you — приятно познакомиться",
+        "kk": "name — есім; my name is — менің есімім; what's your name? — есімің кім?; nice to meet you — танысқаныма қуаныштымын"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E02",
+      "type": "fill_gap",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Выбери пропущенное слово.",
+        "kk": "Түсіп қалған сөзді таңда."
+      },
+      "payload": {
+        "sentence": "My ___ is Omar.",
+        "options": [
+          {
+            "id": "1",
+            "text": "you"
+          },
+          {
+            "id": "2",
+            "text": "ready"
+          },
+          {
+            "id": "3",
+            "text": "name"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Правильно: My name is Omar.",
+        "kk": "Дұрысы: My name is Omar."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: меня зовут?",
+        "kk": "Ағылшынша қалай айтылады: менің есімім?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "what's your name?"
+          },
+          {
+            "id": "2",
+            "text": "nice to meet you"
+          },
+          {
+            "id": "3",
+            "text": "name"
+          },
+          {
+            "id": "4",
+            "text": "my name is"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "my name is — меня зовут",
+        "kk": "my name is — менің есімім"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "my name is"
+          },
+          {
+            "id": "2",
+            "text": "nice to meet you"
+          },
+          {
+            "id": "3",
+            "text": "name"
+          },
+          {
+            "id": "4",
+            "text": "what's your name?"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "what's your name? — как тебя зовут?",
+        "kk": "what's your name? — есімің кім?"
+      },
+      "asset_ids": [
+        "AUD-PREA1-09-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "nice to meet you"
+          },
+          {
+            "id": "2",
+            "text": "name"
+          },
+          {
+            "id": "3",
+            "text": "my name is"
+          },
+          {
+            "id": "4",
+            "text": "what's your name?"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "nice to meet you — приятно познакомиться",
+        "kk": "nice to meet you — танысқаныма қуаныштымын"
+      },
+      "asset_ids": [
+        "AUD-PREA1-09-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "name = имя",
+          "kk": "name = есім"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "name — имя",
+        "kk": "name — есім"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: Меня зовут Омар.",
+        "kk": "Құрастыр: Менің есімім Омар."
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t0",
+            "text": "My"
+          },
+          {
+            "id": "t3",
+            "text": "Omar."
+          },
+          {
+            "id": "t1",
+            "text": "name"
+          },
+          {
+            "id": "t2",
+            "text": "is"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2",
+          "t3"
+        ]
+      },
+      "feedback": {
+        "ru": "My name is Omar. — Меня зовут Омар.",
+        "kk": "My name is Omar. — Менің есімім Омар."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Как спросить имя?",
+        "kk": "Есімді қалай сұраймыз?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "What's your name?"
+          },
+          {
+            "id": "2",
+            "text": "My name is Omar."
+          },
+          {
+            "id": "3",
+            "text": "Nice to meet you!"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "Это вопрос об имени.",
+        "kk": "Бұл есім туралы сұрақ."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Представься вымышленным или своим именем.",
+        "kk": "Өз есіміңмен не ойдан шығарылған есіммен таныстыр."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "My name is Alex.",
+        "accepted_patterns": [
+          "My name is <name>.",
+          "I am <name>.",
+          "I'm <name>."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: My name is Alex.",
+        "kk": "Үлгі: My name is Alex."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M02-L09-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Ответь на What’s your name? Можно использовать вымышленное имя.",
+        "kk": "What’s your name? сұрағына жауап бер. Ойдан шығарылған есім қолдануға болады."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "My name is Alex.",
+        "accepted_patterns": [
+          "My name is <name>.",
+          "I am <name>.",
+          "I'm <name>."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: My name is Alex.",
+        "kk": "Үлгі: My name is Alex."
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-09",
+      "type": "sentence_puzzle",
+      "lesson_id": "EN-PREA1-M02-L09",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "tokens": [
+            "name",
+            "My",
+            "is",
+            "Omar."
+          ],
+          "correct_order": [
+            1,
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "tokens": [
+            "your",
+            "name?",
+            "What's"
+          ],
+          "correct_order": [
+            2,
+            0,
+            1
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-09-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "what's your name?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: what's your name?",
+        "kk": "Мәтіндік режимде оқы: what's your name?"
+      }
+    },
+    {
+      "id": "AUD-PREA1-09-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "nice to meet you",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: nice to meet you",
+        "kk": "Мәтіндік режимде оқы: nice to meet you"
+      }
+    },
+    {
+      "id": "AUD-PREA1-09-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "name",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: name",
+        "kk": "Мәтіндік режимде оқы: name"
+      }
+    },
+    {
+      "id": "AUD-PREA1-09-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "my name is",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: my name is",
+        "kk": "Мәтіндік режимде оқы: my name is"
+      }
+    },
+    {
+      "id": "AUD-PREA1-09-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "My name is Omar.",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: My name is Omar.",
+        "kk": "Мәтіндік режимде оқы: My name is Omar."
+      }
+    },
+    {
+      "id": "AUD-PREA1-09-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "What's your name?",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: What's your name?",
+        "kk": "Мәтіндік режимде оқы: What's your name?"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Назвать имя и понять вопрос о нём.",
+        "kk": "Сабақ мақсаты: Өз есімін айтып, есім туралы сұрақты түсіну."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Назвать имя и понять вопрос о нём.",
+        "kk": "Жаңа миссия! Өз есімін айтып, есім туралы сұрақты түсіну."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Назвать имя и понять вопрос о нём.",
+        "kk": "Міндет: Өз есімін айтып, есім туралы сұрақты түсіну."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

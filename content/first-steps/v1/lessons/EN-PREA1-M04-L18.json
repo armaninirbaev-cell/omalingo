@@ -1,0 +1,725 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M04-L18",
+    "module_id": "EN-PREA1-M04",
+    "level": "Pre-A1",
+    "title": {
+      "en": "I like",
+      "ru": "Мне нравится",
+      "kk": "Маған ұнайды"
+    },
+    "goal": {
+      "ru": "Выразить простое предпочтение через I like.",
+      "kk": "I like арқылы қарапайым талғамды білдіру."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M04-L17"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-091",
+        "role": "new",
+        "text": {
+          "en": "I like",
+          "ru": "мне нравится",
+          "kk": "маған ұнайды"
+        }
+      },
+      {
+        "id": "VOC-PREA1-092",
+        "role": "new",
+        "text": {
+          "en": "music",
+          "ru": "музыка",
+          "kk": "музыка"
+        }
+      },
+      {
+        "id": "VOC-PREA1-093",
+        "role": "new",
+        "text": {
+          "en": "tea",
+          "ru": "чай",
+          "kk": "шай"
+        }
+      },
+      {
+        "id": "VOC-PREA1-094",
+        "role": "new",
+        "text": {
+          "en": "football",
+          "ru": "футбол",
+          "kk": "футбол"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-18",
+      "explanation": {
+        "ru": "I like + предмет или занятие: I like music. Здесь не изучаем все формы глагола.",
+        "kk": "I like + зат немесе іс: I like music. Әзірге етістіктің барлық түрін қарастырмаймыз."
+      },
+      "examples": [
+        {
+          "en": "I like music.",
+          "ru": "Мне нравится музыка.",
+          "kk": "Маған музыка ұнайды."
+        },
+        {
+          "en": "I like tea.",
+          "ru": "Мне нравится чай.",
+          "kk": "Маған шай ұнайды."
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M04-L18-E01",
+      "EN-PREA1-M04-L18-E02",
+      "EN-PREA1-M04-L18-E03",
+      "EN-PREA1-M04-L18-E04",
+      "EN-PREA1-M04-L18-E05",
+      "EN-PREA1-M04-L18-E06",
+      "EN-PREA1-M04-L18-E07",
+      "EN-PREA1-M04-L18-E08",
+      "EN-PREA1-M04-L18-E09",
+      "EN-PREA1-M04-L18-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-18"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M04-L18-E09",
+        "EN-PREA1-M04-L18-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M04-L18-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "I like"
+          },
+          {
+            "id": "l1",
+            "text": "music"
+          },
+          {
+            "id": "l2",
+            "text": "tea"
+          },
+          {
+            "id": "l3",
+            "text": "football"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ru": "музыка",
+              "kk": "музыка"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "чай",
+              "kk": "шай"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "мне нравится",
+              "kk": "маған ұнайды"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "футбол",
+              "kk": "футбол"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "I like — мне нравится; music — музыка; tea — чай; football — футбол",
+        "kk": "I like — маған ұнайды; music — музыка; tea — шай; football — футбол"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E02",
+      "type": "fill_gap",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Выбери пропущенное слово.",
+        "kk": "Түсіп қалған сөзді таңда."
+      },
+      "payload": {
+        "sentence": "I ___ music.",
+        "options": [
+          {
+            "id": "1",
+            "text": "am"
+          },
+          {
+            "id": "2",
+            "text": "name"
+          },
+          {
+            "id": "3",
+            "text": "like"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Правильно: I like music.",
+        "kk": "Дұрысы: I like music."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: музыка?",
+        "kk": "Ағылшынша қалай айтылады: музыка?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "football"
+          },
+          {
+            "id": "2",
+            "text": "tea"
+          },
+          {
+            "id": "3",
+            "text": "I like"
+          },
+          {
+            "id": "4",
+            "text": "music"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "music — музыка",
+        "kk": "music — музыка"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "music"
+          },
+          {
+            "id": "2",
+            "text": "I like"
+          },
+          {
+            "id": "3",
+            "text": "football"
+          },
+          {
+            "id": "4",
+            "text": "tea"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "tea — чай",
+        "kk": "tea — шай"
+      },
+      "asset_ids": [
+        "AUD-PREA1-18-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "music"
+          },
+          {
+            "id": "2",
+            "text": "football"
+          },
+          {
+            "id": "3",
+            "text": "tea"
+          },
+          {
+            "id": "4",
+            "text": "I like"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "football — футбол",
+        "kk": "football — футбол"
+      },
+      "asset_ids": [
+        "AUD-PREA1-18-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "I like = музыка",
+          "kk": "I like = музыка"
+        }
+      },
+      "answer": {
+        "value": false
+      },
+      "feedback": {
+        "ru": "I like — мне нравится",
+        "kk": "I like — маған ұнайды"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E07",
+      "type": "order",
+      "skill": "grammar",
+      "prompt": {
+        "ru": "Собери: Мне нравится музыка.",
+        "kk": "Құрастыр: Маған музыка ұнайды."
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "music."
+          },
+          {
+            "id": "t0",
+            "text": "I"
+          },
+          {
+            "id": "t1",
+            "text": "like"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "I like music. — Мне нравится музыка.",
+        "kk": "I like music. — Маған музыка ұнайды."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Как сказать «Мне нравится футбол»?",
+        "kk": "«Маған футбол ұнайды» қалай айтылады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "I like tea."
+          },
+          {
+            "id": "2",
+            "text": "I like music."
+          },
+          {
+            "id": "3",
+            "text": "I like football."
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "3"
+      },
+      "feedback": {
+        "ru": "Football — футбол.",
+        "kk": "Football — футбол."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши «Мне нравится футбол».",
+        "kk": "«Маған футбол ұнайды» деп ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "I like football.",
+        "accepted_patterns": [
+          "I like football."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: I like football.",
+        "kk": "Үлгі: I like football."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M04-L18-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Скажи, что тебе нравится чай.",
+        "kk": "Саған шай ұнайтынын ағылшынша айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "I like tea.",
+        "accepted_patterns": [
+          "I like tea."
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: I like tea.",
+        "kk": "Үлгі: I like tea."
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-18",
+      "type": "sentence_puzzle",
+      "lesson_id": "EN-PREA1-M04-L18",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "tokens": [
+            "music.",
+            "like",
+            "I"
+          ],
+          "correct_order": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "tokens": [
+            "I",
+            "tea.",
+            "like"
+          ],
+          "correct_order": [
+            0,
+            2,
+            1
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-18-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "tea",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: tea",
+        "kk": "Мәтіндік режимде оқы: tea"
+      }
+    },
+    {
+      "id": "AUD-PREA1-18-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "football",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: football",
+        "kk": "Мәтіндік режимде оқы: football"
+      }
+    },
+    {
+      "id": "AUD-PREA1-18-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I like",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I like",
+        "kk": "Мәтіндік режимде оқы: I like"
+      }
+    },
+    {
+      "id": "AUD-PREA1-18-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "music",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: music",
+        "kk": "Мәтіндік режимде оқы: music"
+      }
+    },
+    {
+      "id": "AUD-PREA1-18-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I like music.",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I like music.",
+        "kk": "Мәтіндік режимде оқы: I like music."
+      }
+    },
+    {
+      "id": "AUD-PREA1-18-06",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "I like tea.",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: I like tea.",
+        "kk": "Мәтіндік режимде оқы: I like tea."
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Выразить простое предпочтение через I like.",
+        "kk": "Сабақ мақсаты: I like арқылы қарапайым талғамды білдіру."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Выразить простое предпочтение через I like.",
+        "kk": "Жаңа миссия! I like арқылы қарапайым талғамды білдіру."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Выразить простое предпочтение через I like.",
+        "kk": "Міндет: I like арқылы қарапайым талғамды білдіру."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

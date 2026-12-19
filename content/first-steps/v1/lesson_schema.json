@@ -1,0 +1,1596 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:omalingo:lesson-package:1.0.0",
+  "title": "OMALINGO Lesson Package 1.0",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "content_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_language": {
+      "const": "en"
+    },
+    "locales": {
+      "const": [
+        "ru",
+        "kk"
+      ]
+    },
+    "lesson": {
+      "$ref": "#/$defs/lesson"
+    },
+    "exercises": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exercise"
+      },
+      "minItems": 1
+    },
+    "videos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/video"
+      },
+      "minItems": 0
+    },
+    "games": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/game"
+      },
+      "minItems": 0
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      },
+      "minItems": 0
+    },
+    "styles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/style"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "qa": {
+      "$ref": "#/$defs/qa"
+    }
+  },
+  "required": [
+    "schema_version",
+    "content_version",
+    "source_language",
+    "locales",
+    "lesson",
+    "exercises",
+    "videos",
+    "games",
+    "assets",
+    "styles",
+    "qa"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "localized": {
+      "type": "object",
+      "properties": {
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kk": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "ru",
+        "kk"
+      ],
+      "additionalProperties": false
+    },
+    "trilingual": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kk": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "en",
+        "ru",
+        "kk"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "oneOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "$ref": "#/$defs/localized"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "token": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "rubric": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accepted_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "criteria": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "$ref": "#/$defs/localized"
+              },
+              "points": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "id",
+              "description",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "pass_points": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "model",
+        "accepted_patterns",
+        "criteria",
+        "pass_points"
+      ],
+      "additionalProperties": false
+    },
+    "exercise": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "type": {
+          "enum": [
+            "single_choice",
+            "fill_gap",
+            "match",
+            "order",
+            "true_false",
+            "writing",
+            "speaking",
+            "word_builder",
+            "dictation",
+            "picture_choice"
+          ]
+        },
+        "skill": {
+          "enum": [
+            "vocabulary",
+            "grammar",
+            "listening",
+            "reading",
+            "speaking",
+            "writing",
+            "interaction",
+            "pronunciation",
+            "mediation"
+          ]
+        },
+        "prompt": {
+          "$ref": "#/$defs/localized"
+        },
+        "payload": {
+          "type": "object"
+        },
+        "answer": {
+          "type": "object"
+        },
+        "feedback": {
+          "$ref": "#/$defs/localized"
+        },
+        "asset_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "skill",
+        "prompt",
+        "payload",
+        "answer",
+        "feedback",
+        "asset_ids",
+        "required"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "single_choice"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/option"
+                    },
+                    "minItems": 2
+                  },
+                  "context": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "options"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "option_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "fill_gap"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "sentence": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/option"
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "sentence",
+                  "options"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "option_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "match"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "left": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/option"
+                    },
+                    "minItems": 2
+                  },
+                  "right": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/option"
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "left",
+                  "right"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "pairs": {
+                    "type": "array",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "pairs"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "order"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "tokens": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/token"
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "tokens"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "token_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 2,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "token_ids"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "true_false"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "statement": {
+                    "$ref": "#/$defs/localized"
+                  }
+                },
+                "required": [
+                  "statement"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "writing"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "max_chars": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "max_chars"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "$ref": "#/$defs/rubric"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "speaking"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "max_seconds": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text_fallback": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "max_seconds",
+                  "text_fallback"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "$ref": "#/$defs/rubric"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "word_builder"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "tokens": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/token"
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "tokens"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "token_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 2,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "token_ids"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "dictation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "max_chars": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "max_chars"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "accepted_texts": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  }
+                },
+                "required": [
+                  "accepted_texts"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "picture_choice"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "asset_id": {
+                          "type": "string",
+                          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+                        },
+                        "alt": {
+                          "$ref": "#/$defs/localized"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "asset_id",
+                        "alt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 2
+                  }
+                },
+                "required": [
+                  "options"
+                ],
+                "additionalProperties": false
+              },
+              "answer": {
+                "type": "object",
+                "properties": {
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "option_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "vocab": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "role": {
+          "enum": [
+            "new",
+            "review"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/trilingual"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "grammar": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "explanation": {
+          "$ref": "#/$defs/localized"
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trilingual"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "explanation",
+        "examples"
+      ],
+      "additionalProperties": false
+    },
+    "lesson": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "module_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "level": {
+          "enum": [
+            "Pre-A1",
+            "A1",
+            "A2",
+            "B1",
+            "B2",
+            "C1",
+            "C2"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/trilingual"
+        },
+        "goal": {
+          "$ref": "#/$defs/localized"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 15
+        },
+        "prerequisite_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "published",
+            "archived"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "vocabulary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vocab"
+          },
+          "minItems": 0
+        },
+        "grammar": {
+          "$ref": "#/$defs/grammar"
+        },
+        "exercise_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "video_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "game_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "assessment": {
+          "type": "object",
+          "properties": {
+            "closed_min_ratio": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "min_closed_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "open_required_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+              },
+              "minItems": 0,
+              "uniqueItems": true
+            },
+            "hints_count_as_mastery": {
+              "type": "boolean"
+            },
+            "review_days": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "closed_min_ratio",
+            "min_closed_count",
+            "open_required_ids",
+            "hints_count_as_mastery",
+            "review_days"
+          ],
+          "additionalProperties": false
+        },
+        "reward_xp": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id",
+        "module_id",
+        "level",
+        "title",
+        "goal",
+        "duration_minutes",
+        "prerequisite_ids",
+        "status",
+        "version",
+        "vocabulary",
+        "grammar",
+        "exercise_ids",
+        "video_ids",
+        "game_ids",
+        "assessment",
+        "reward_xp"
+      ],
+      "additionalProperties": false
+    },
+    "asset": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "type": {
+          "enum": [
+            "audio",
+            "video",
+            "image",
+            "subtitle"
+          ]
+        },
+        "locale": {
+          "enum": [
+            "en",
+            "ru",
+            "kk"
+          ]
+        },
+        "uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "ready",
+            "rejected"
+          ]
+        },
+        "rights": {
+          "enum": [
+            "pending",
+            "cleared",
+            "rejected"
+          ]
+        },
+        "transcript": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fallback": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "locale",
+        "uri",
+        "status",
+        "rights",
+        "transcript",
+        "fallback"
+      ],
+      "additionalProperties": false
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "subtitle_asset_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "ready",
+            "rejected"
+          ]
+        },
+        "genre": {
+          "enum": [
+            "animation",
+            "adventure",
+            "comedy",
+            "real_life"
+          ]
+        },
+        "scene_brief": {
+          "$ref": "#/$defs/localized"
+        },
+        "cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "start_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "speaker": {
+                "type": "string",
+                "minLength": 1
+              },
+              "line": {
+                "$ref": "#/$defs/trilingual"
+              }
+            },
+            "required": [
+              "start_ms",
+              "end_ms",
+              "speaker",
+              "line"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "exercise_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "duration_seconds",
+        "asset_id",
+        "subtitle_asset_id",
+        "status",
+        "genre",
+        "scene_brief",
+        "cues",
+        "exercise_ids"
+      ],
+      "additionalProperties": false
+    },
+    "game": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "type": {
+          "enum": [
+            "word_match",
+            "memory",
+            "word_puzzle",
+            "sentence_puzzle",
+            "true_false",
+            "quick_quiz",
+            "sound_hunter",
+            "guess_the_picture"
+          ]
+        },
+        "lesson_id": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+        },
+        "duration_seconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 180
+        },
+        "rounds": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "minItems": 1
+        },
+        "timer_required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "lesson_id",
+        "duration_seconds",
+        "rounds",
+        "timer_required"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "word_match"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pairs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "left": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "right": {
+                            "$ref": "#/$defs/localized"
+                          }
+                        },
+                        "required": [
+                          "left",
+                          "right"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 2
+                    }
+                  },
+                  "required": [
+                    "pairs"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "memory"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pairs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "left": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "right": {
+                            "$ref": "#/$defs/localized"
+                          }
+                        },
+                        "required": [
+                          "left",
+                          "right"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "minItems": 2
+                    }
+                  },
+                  "required": [
+                    "pairs"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "word_puzzle"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tokens": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 2
+                    },
+                    "correct_order": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "tokens",
+                    "correct_order"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sentence_puzzle"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "tokens": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "minItems": 2
+                    },
+                    "correct_order": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "minItems": 2,
+                      "uniqueItems": true
+                    }
+                  },
+                  "required": [
+                    "tokens",
+                    "correct_order"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "true_false"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "statement": {
+                      "$ref": "#/$defs/localized"
+                    },
+                    "correct": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "statement",
+                    "correct"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "quick_quiz"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "prompt": {
+                      "$ref": "#/$defs/localized"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/option"
+                      },
+                      "minItems": 2
+                    },
+                    "correct_option_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "prompt",
+                    "options",
+                    "correct_option_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "sound_hunter"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "asset_id": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/option"
+                      },
+                      "minItems": 2
+                    },
+                    "correct_option_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "asset_id",
+                    "options",
+                    "correct_option_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "guess_the_picture"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rounds": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "asset_id": {
+                      "type": "string",
+                      "pattern": "^[A-Z0-9][A-Z0-9-]+$"
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/option"
+                      },
+                      "minItems": 2
+                    },
+                    "correct_option_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "asset_id",
+                    "options",
+                    "correct_option_id"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "style": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "enum": [
+            "classic",
+            "fun",
+            "focus"
+          ]
+        },
+        "opening": {
+          "$ref": "#/$defs/localized"
+        },
+        "correct": {
+          "$ref": "#/$defs/localized"
+        },
+        "retry": {
+          "$ref": "#/$defs/localized"
+        },
+        "complete": {
+          "$ref": "#/$defs/localized"
+        }
+      },
+      "required": [
+        "id",
+        "opening",
+        "correct",
+        "retry",
+        "complete"
+      ],
+      "additionalProperties": false
+    },
+    "qa": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "published",
+            "archived"
+          ]
+        },
+        "language_review": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "pedagogy_review": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "technical_review": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "media_review": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "approval": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "language_review",
+        "pedagogy_review",
+        "technical_review",
+        "media_review",
+        "approval"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# The Supabase CLI prints well-known LOCAL DEMO keys; they are never used outside `supabase start`.
+[extend]
+useDefault = true

@@ -1,0 +1,748 @@
+{
+  "schema_version": "1.0.0",
+  "content_version": 1,
+  "source_language": "en",
+  "locales": [
+    "ru",
+    "kk"
+  ],
+  "lesson": {
+    "id": "EN-PREA1-M03-L13",
+    "module_id": "EN-PREA1-M03",
+    "level": "Pre-A1",
+    "title": {
+      "en": "People",
+      "ru": "Люди",
+      "kk": "Адамдар"
+    },
+    "goal": {
+      "ru": "Распознать простые слова о людях.",
+      "kk": "Адамдарға қатысты қарапайым сөздерді тану."
+    },
+    "duration_minutes": 6,
+    "prerequisite_ids": [
+      "EN-PREA1-M03-L12"
+    ],
+    "status": "draft",
+    "version": 1,
+    "vocabulary": [
+      {
+        "id": "VOC-PREA1-071",
+        "role": "new",
+        "text": {
+          "en": "man",
+          "ru": "мужчина",
+          "kk": "ер адам"
+        }
+      },
+      {
+        "id": "VOC-PREA1-072",
+        "role": "new",
+        "text": {
+          "en": "woman",
+          "ru": "женщина",
+          "kk": "әйел"
+        }
+      },
+      {
+        "id": "VOC-PREA1-073",
+        "role": "new",
+        "text": {
+          "en": "boy",
+          "ru": "мальчик",
+          "kk": "ұл бала"
+        }
+      },
+      {
+        "id": "VOC-PREA1-074",
+        "role": "new",
+        "text": {
+          "en": "girl",
+          "ru": "девочка",
+          "kk": "қыз бала"
+        }
+      },
+      {
+        "id": "VOC-PREA1-075",
+        "role": "new",
+        "text": {
+          "en": "friend",
+          "ru": "друг или подруга",
+          "kk": "дос"
+        }
+      }
+    ],
+    "grammar": {
+      "id": "GR-PREA1-13",
+      "explanation": {
+        "ru": "Запоминай слова как названия людей, не делая выводов по внешности. Friend — друг или подруга.",
+        "kk": "Сөздерді адам атауы ретінде жатта. Friend — дос. Адам туралы тек сырт келбетіне қарап қорытынды жасама."
+      },
+      "examples": [
+        {
+          "en": "man",
+          "ru": "мужчина",
+          "kk": "ер адам"
+        },
+        {
+          "en": "friend",
+          "ru": "друг или подруга",
+          "kk": "дос"
+        }
+      ]
+    },
+    "exercise_ids": [
+      "EN-PREA1-M03-L13-E01",
+      "EN-PREA1-M03-L13-E02",
+      "EN-PREA1-M03-L13-E03",
+      "EN-PREA1-M03-L13-E04",
+      "EN-PREA1-M03-L13-E05",
+      "EN-PREA1-M03-L13-E06",
+      "EN-PREA1-M03-L13-E07",
+      "EN-PREA1-M03-L13-E08",
+      "EN-PREA1-M03-L13-E09",
+      "EN-PREA1-M03-L13-E10"
+    ],
+    "video_ids": [],
+    "game_ids": [
+      "GAME-PREA1-13"
+    ],
+    "assessment": {
+      "closed_min_ratio": 0.8,
+      "min_closed_count": 8,
+      "open_required_ids": [
+        "EN-PREA1-M03-L13-E09",
+        "EN-PREA1-M03-L13-E10"
+      ],
+      "hints_count_as_mastery": false,
+      "review_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    "reward_xp": 50
+  },
+  "exercises": [
+    {
+      "id": "EN-PREA1-M03-L13-E01",
+      "type": "match",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Найди пары.",
+        "kk": "Жұптарын тап."
+      },
+      "payload": {
+        "left": [
+          {
+            "id": "l0",
+            "text": "man"
+          },
+          {
+            "id": "l1",
+            "text": "woman"
+          },
+          {
+            "id": "l2",
+            "text": "boy"
+          },
+          {
+            "id": "l3",
+            "text": "girl"
+          }
+        ],
+        "right": [
+          {
+            "id": "r1",
+            "text": {
+              "ru": "женщина",
+              "kk": "әйел"
+            }
+          },
+          {
+            "id": "r3",
+            "text": {
+              "ru": "девочка",
+              "kk": "қыз бала"
+            }
+          },
+          {
+            "id": "r2",
+            "text": {
+              "ru": "мальчик",
+              "kk": "ұл бала"
+            }
+          },
+          {
+            "id": "r0",
+            "text": {
+              "ru": "мужчина",
+              "kk": "ер адам"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "pairs": [
+          [
+            "l0",
+            "r0"
+          ],
+          [
+            "l1",
+            "r1"
+          ],
+          [
+            "l2",
+            "r2"
+          ],
+          [
+            "l3",
+            "r3"
+          ]
+        ]
+      },
+      "feedback": {
+        "ru": "man — мужчина; woman — женщина; boy — мальчик; girl — девочка",
+        "kk": "man — ер адам; woman — әйел; boy — ұл бала; girl — қыз бала"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E02",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Что означает man? ",
+        "kk": "man нені білдіреді?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": {
+              "ru": "мальчик",
+              "kk": "ұл бала"
+            }
+          },
+          {
+            "id": "2",
+            "text": {
+              "ru": "мужчина",
+              "kk": "ер адам"
+            }
+          },
+          {
+            "id": "3",
+            "text": {
+              "ru": "женщина",
+              "kk": "әйел"
+            }
+          },
+          {
+            "id": "4",
+            "text": {
+              "ru": "девочка",
+              "kk": "қыз бала"
+            }
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "man — мужчина",
+        "kk": "man — ер адам"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E03",
+      "type": "single_choice",
+      "skill": "vocabulary",
+      "prompt": {
+        "ru": "Как это по-английски: женщина?",
+        "kk": "Ағылшынша қалай айтылады: әйел?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "girl"
+          },
+          {
+            "id": "2",
+            "text": "woman"
+          },
+          {
+            "id": "3",
+            "text": "man"
+          },
+          {
+            "id": "4",
+            "text": "boy"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "woman — женщина",
+        "kk": "woman — әйел"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E04",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "boy"
+          },
+          {
+            "id": "2",
+            "text": "woman"
+          },
+          {
+            "id": "3",
+            "text": "girl"
+          },
+          {
+            "id": "4",
+            "text": "man"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "1"
+      },
+      "feedback": {
+        "ru": "boy — мальчик",
+        "kk": "boy — ұл бала"
+      },
+      "asset_ids": [
+        "AUD-PREA1-13-01"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E05",
+      "type": "single_choice",
+      "skill": "listening",
+      "prompt": {
+        "ru": "Прослушай и выбери услышанное.",
+        "kk": "Тыңдап, естігеніңді таңда."
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "woman"
+          },
+          {
+            "id": "2",
+            "text": "friend"
+          },
+          {
+            "id": "3",
+            "text": "man"
+          },
+          {
+            "id": "4",
+            "text": "boy"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "2"
+      },
+      "feedback": {
+        "ru": "friend — друг или подруга",
+        "kk": "friend — дос"
+      },
+      "asset_ids": [
+        "AUD-PREA1-13-02"
+      ],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E06",
+      "type": "true_false",
+      "skill": "reading",
+      "prompt": {
+        "ru": "Верно ли соответствие?",
+        "kk": "Сәйкестік дұрыс па?"
+      },
+      "payload": {
+        "statement": {
+          "ru": "man = мужчина",
+          "kk": "man = ер адам"
+        }
+      },
+      "answer": {
+        "value": true
+      },
+      "feedback": {
+        "ru": "man — мужчина",
+        "kk": "man — ер адам"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E07",
+      "type": "word_builder",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Собери слово: мужчина",
+        "kk": "Сөзді құрастыр: ер адам"
+      },
+      "payload": {
+        "tokens": [
+          {
+            "id": "t2",
+            "text": "n"
+          },
+          {
+            "id": "t1",
+            "text": "a"
+          },
+          {
+            "id": "t0",
+            "text": "m"
+          }
+        ]
+      },
+      "answer": {
+        "token_ids": [
+          "t0",
+          "t1",
+          "t2"
+        ]
+      },
+      "feedback": {
+        "ru": "man — мужчина",
+        "kk": "man — ер адам"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E08",
+      "type": "single_choice",
+      "skill": "interaction",
+      "prompt": {
+        "ru": "Как сказать «друг или подруга»?",
+        "kk": "«Дос» ағылшынша қалай айтылады?"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "man"
+          },
+          {
+            "id": "2",
+            "text": "girl"
+          },
+          {
+            "id": "3",
+            "text": "woman"
+          },
+          {
+            "id": "4",
+            "text": "friend"
+          }
+        ]
+      },
+      "answer": {
+        "option_id": "4"
+      },
+      "feedback": {
+        "ru": "Friend — друг или подруга.",
+        "kk": "Friend — дос."
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E09",
+      "type": "writing",
+      "skill": "writing",
+      "prompt": {
+        "ru": "Напиши по-английски «друг».",
+        "kk": "«Дос» сөзін ағылшынша жаз."
+      },
+      "payload": {
+        "max_chars": 120
+      },
+      "answer": {
+        "model": "friend",
+        "accepted_patterns": [
+          "friend"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: friend",
+        "kk": "Үлгі: friend"
+      },
+      "asset_ids": [],
+      "required": true
+    },
+    {
+      "id": "EN-PREA1-M03-L13-E10",
+      "type": "speaking",
+      "skill": "speaking",
+      "prompt": {
+        "ru": "Назови по-английски слова «мальчик» и «девочка».",
+        "kk": "«Ұл бала» және «қыз бала» сөздерін ағылшынша айт."
+      },
+      "payload": {
+        "max_seconds": 25,
+        "text_fallback": true
+      },
+      "answer": {
+        "model": "boy, girl",
+        "accepted_patterns": [
+          "boy, girl"
+        ],
+        "criteria": [
+          {
+            "id": "task",
+            "description": {
+              "ru": "Выполнены все части конкретной инструкции; смысл соответствует задаче.",
+              "kk": "Нұсқаудың барлық бөлігі орындалды; мағынасы тапсырмаға сәйкес."
+            },
+            "points": 1
+          },
+          {
+            "id": "form",
+            "description": {
+              "ru": "Английские слова понятны; допустимы регистр, пунктуация и понятный акцент.",
+              "kk": "Ағылшын сөздері түсінікті; бас әріп, тыныс белгісі мен түсінікті акцентке икемділік танытылады."
+            },
+            "points": 1
+          }
+        ],
+        "pass_points": 2
+      },
+      "feedback": {
+        "ru": "Пример: boy, girl",
+        "kk": "Үлгі: boy, girl"
+      },
+      "asset_ids": [],
+      "required": true
+    }
+  ],
+  "videos": [],
+  "games": [
+    {
+      "id": "GAME-PREA1-13",
+      "type": "memory",
+      "lesson_id": "EN-PREA1-M03-L13",
+      "duration_seconds": 90,
+      "rounds": [
+        {
+          "pairs": [
+            {
+              "left": "man",
+              "right": {
+                "ru": "мужчина",
+                "kk": "ер адам"
+              }
+            },
+            {
+              "left": "woman",
+              "right": {
+                "ru": "женщина",
+                "kk": "әйел"
+              }
+            },
+            {
+              "left": "boy",
+              "right": {
+                "ru": "мальчик",
+                "kk": "ұл бала"
+              }
+            },
+            {
+              "left": "girl",
+              "right": {
+                "ru": "девочка",
+                "kk": "қыз бала"
+              }
+            }
+          ]
+        }
+      ],
+      "timer_required": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "AUD-PREA1-13-01",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "boy",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: boy",
+        "kk": "Мәтіндік режимде оқы: boy"
+      }
+    },
+    {
+      "id": "AUD-PREA1-13-02",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "friend",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: friend",
+        "kk": "Мәтіндік режимде оқы: friend"
+      }
+    },
+    {
+      "id": "AUD-PREA1-13-03",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "man",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: man",
+        "kk": "Мәтіндік режимде оқы: man"
+      }
+    },
+    {
+      "id": "AUD-PREA1-13-04",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "woman",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: woman",
+        "kk": "Мәтіндік режимде оқы: woman"
+      }
+    },
+    {
+      "id": "AUD-PREA1-13-05",
+      "type": "audio",
+      "locale": "en",
+      "uri": null,
+      "status": "planned",
+      "rights": "pending",
+      "transcript": "girl",
+      "fallback": {
+        "ru": "Прочитай в текстовом режиме: girl",
+        "kk": "Мәтіндік режимде оқы: girl"
+      }
+    }
+  ],
+  "styles": [
+    {
+      "id": "classic",
+      "opening": {
+        "ru": "Цель урока: Распознать простые слова о людях.",
+        "kk": "Сабақ мақсаты: Адамдарға қатысты қарапайым сөздерді тану."
+      },
+      "correct": {
+        "ru": "Отлично, всё правильно!",
+        "kk": "Жарайсың, бәрі дұрыс!"
+      },
+      "retry": {
+        "ru": "Попробуй ещё раз. Обрати внимание на подсказку.",
+        "kk": "Қайта байқап көр. Көмекке назар аудар."
+      },
+      "complete": {
+        "ru": "Урок завершён. Повтори сложные задания.",
+        "kk": "Сабақ аяқталды. Қиын тапсырмаларды қайтала."
+      }
+    },
+    {
+      "id": "fun",
+      "opening": {
+        "ru": "Новая миссия! Распознать простые слова о людях.",
+        "kk": "Жаңа миссия! Адамдарға қатысты қарапайым сөздерді тану."
+      },
+      "correct": {
+        "ru": "Вот это уровень!",
+        "kk": "Міне, нағыз деңгей!"
+      },
+      "retry": {
+        "ru": "Барс тоже иногда путается. Ещё попытка!",
+        "kk": "Барыс та кейде шатасады. Тағы бір рет!"
+      },
+      "complete": {
+        "ru": "Миссия пройдена! Барыс готов к следующей.",
+        "kk": "Миссия аяқталды! Барыс келесіге дайын."
+      }
+    },
+    {
+      "id": "focus",
+      "opening": {
+        "ru": "Задача: Распознать простые слова о людях.",
+        "kk": "Міндет: Адамдарға қатысты қарапайым сөздерді тану."
+      },
+      "correct": {
+        "ru": "Верно. Следующее задание.",
+        "kk": "Дұрыс. Келесі тапсырма."
+      },
+      "retry": {
+        "ru": "Ответ неверный. Проверь правило и повтори.",
+        "kk": "Жауап қате. Ережені тексеріп, қайтала."
+      },
+      "complete": {
+        "ru": "Урок завершён. Проверь результат.",
+        "kk": "Сабақ аяқталды. Нәтижені тексер."
+      }
+    }
+  ],
+  "qa": {
+    "status": "draft",
+    "language_review": "pending",
+    "pedagogy_review": "pending",
+    "technical_review": "pending",
+    "media_review": "pending",
+    "approval": "pending"
+  }
+}

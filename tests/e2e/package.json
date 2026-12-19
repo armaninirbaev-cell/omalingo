@@ -1,0 +1,23 @@
+{
+  "name": "@omalingo/e2e",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "e2e": "node --experimental-strip-types mobile-web.e2e.ts",
+    "e2e:first-steps": "node --experimental-strip-types first-steps.e2e.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.1",
+    "playwright-core": "1.66.1",
+    "serve": "14.2.5",
+    "@omalingo/content": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "axe-core": "4.14.1",
+    "typescript": "~6.0.3"
+  }
+}

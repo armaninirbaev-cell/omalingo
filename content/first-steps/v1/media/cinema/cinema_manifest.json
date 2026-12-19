@@ -1,0 +1,1079 @@
+{
+  "version": "1.0.0",
+  "status": "draft_animatic",
+  "notes": [
+    "Still illustrations and simple motion, no lip sync.",
+    "Synthetic voices are not Omarito.",
+    "Practice background is temporary.",
+    "Alex and standing Bars are new draft designs.",
+    "Video questions unchanged; subtitles optional during assessment."
+  ],
+  "assets": [
+    {
+      "asset_id": "VID-PREA1-01",
+      "kind": "video",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "content": "First Sounds",
+      "usage": [
+        "VID-PREA1-01-Q01",
+        "VID-PREA1-01-Q02",
+        "VID-PREA1-01-Q03",
+        "VID-PREA1-01-Q04",
+        "VID-PREA1-01-Q05",
+        "VID-PREA1-01"
+      ],
+      "instruction": "Монтаж по shot list, утверждённый голос; субтитры отдельными дорожками. 24 сек.",
+      "format": "MP4 H.264/AAC 1280×720 24 fps",
+      "delivery_path": "video/VID-PREA1-01.mp4",
+      "priority": "P1",
+      "status": "draft_animatic",
+      "rights": "pending",
+      "source": "FIRST STEPS 1.0",
+      "locale": "en",
+      "uri": null,
+      "duration_sec": 24.021,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "audio": "synthetic_en_US",
+      "cover_path": "covers/VID-PREA1-01.webp",
+      "sha256": "1da9e2b3ba4862780029b8ea5525623d11784807802e300e04543bdff13a84c4",
+      "subtitles": [
+        {
+          "asset_id": "VID-PREA1-01-VTT",
+          "locale": "en",
+          "path": "subtitles/VID-PREA1-01.en.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-01-VTT",
+          "locale": "ru",
+          "path": "subtitles/VID-PREA1-01.ru.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-01-VTT",
+          "locale": "kk",
+          "path": "subtitles/VID-PREA1-01.kk.vtt",
+          "status": "draft_vtt"
+        }
+      ]
+    },
+    {
+      "asset_id": "VID-PREA1-02",
+      "kind": "video",
+      "lesson_id": "EN-PREA1-M02-L10",
+      "content": "A New Friend",
+      "usage": [
+        "VID-PREA1-02-Q01",
+        "VID-PREA1-02-Q02",
+        "VID-PREA1-02-Q03",
+        "VID-PREA1-02-Q04",
+        "VID-PREA1-02-Q05",
+        "VID-PREA1-02"
+      ],
+      "instruction": "Монтаж по shot list, утверждённый голос; субтитры отдельными дорожками. 24 сек.",
+      "format": "MP4 H.264/AAC 1280×720 24 fps",
+      "delivery_path": "video/VID-PREA1-02.mp4",
+      "priority": "P1",
+      "status": "draft_animatic",
+      "rights": "pending",
+      "source": "FIRST STEPS 1.0",
+      "locale": "en",
+      "uri": null,
+      "duration_sec": 24.021,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "audio": "synthetic_en_US",
+      "cover_path": "covers/VID-PREA1-02.webp",
+      "sha256": "6bce902c90d39936a76aca5612869cac35e85115cf3034f942e6a84a41cb2547",
+      "subtitles": [
+        {
+          "asset_id": "VID-PREA1-02-VTT",
+          "locale": "en",
+          "path": "subtitles/VID-PREA1-02.en.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-02-VTT",
+          "locale": "ru",
+          "path": "subtitles/VID-PREA1-02.ru.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-02-VTT",
+          "locale": "kk",
+          "path": "subtitles/VID-PREA1-02.kk.vtt",
+          "status": "draft_vtt"
+        }
+      ]
+    },
+    {
+      "asset_id": "VID-PREA1-03",
+      "kind": "video",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "content": "Find It!",
+      "usage": [
+        "VID-PREA1-03-Q01",
+        "VID-PREA1-03-Q02",
+        "VID-PREA1-03-Q03",
+        "VID-PREA1-03-Q04",
+        "VID-PREA1-03-Q05",
+        "VID-PREA1-03"
+      ],
+      "instruction": "Монтаж по shot list, утверждённый голос; субтитры отдельными дорожками. 30 сек.",
+      "format": "MP4 H.264/AAC 1280×720 24 fps",
+      "delivery_path": "video/VID-PREA1-03.mp4",
+      "priority": "P1",
+      "status": "draft_animatic",
+      "rights": "pending",
+      "source": "FIRST STEPS 1.0",
+      "locale": "en",
+      "uri": null,
+      "duration_sec": 30.021,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "audio": "synthetic_en_US",
+      "cover_path": "covers/VID-PREA1-03.webp",
+      "sha256": "36d04cbfb4975ec9a8f5eadcbee30c256a127c108f6a2e7f976000d90750c032",
+      "subtitles": [
+        {
+          "asset_id": "VID-PREA1-03-VTT",
+          "locale": "en",
+          "path": "subtitles/VID-PREA1-03.en.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-03-VTT",
+          "locale": "ru",
+          "path": "subtitles/VID-PREA1-03.ru.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-03-VTT",
+          "locale": "kk",
+          "path": "subtitles/VID-PREA1-03.kk.vtt",
+          "status": "draft_vtt"
+        }
+      ]
+    },
+    {
+      "asset_id": "VID-PREA1-04",
+      "kind": "video",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "content": "My First Conversation",
+      "usage": [
+        "VID-PREA1-04-Q01",
+        "VID-PREA1-04-Q02",
+        "VID-PREA1-04-Q03",
+        "VID-PREA1-04-Q04",
+        "VID-PREA1-04-Q05",
+        "VID-PREA1-04"
+      ],
+      "instruction": "Монтаж по shot list, утверждённый голос; субтитры отдельными дорожками. 30 сек.",
+      "format": "MP4 H.264/AAC 1280×720 24 fps",
+      "delivery_path": "video/VID-PREA1-04.mp4",
+      "priority": "P1",
+      "status": "draft_animatic",
+      "rights": "pending",
+      "source": "FIRST STEPS 1.0",
+      "locale": "en",
+      "uri": null,
+      "duration_sec": 30.021,
+      "width": 1280,
+      "height": 720,
+      "fps": 24,
+      "audio": "synthetic_en_US",
+      "cover_path": "covers/VID-PREA1-04.webp",
+      "sha256": "a19609bacfbeb0be85f83699f20cd80f0451804d6f118534bd29ddbab7426ade",
+      "subtitles": [
+        {
+          "asset_id": "VID-PREA1-04-VTT",
+          "locale": "en",
+          "path": "subtitles/VID-PREA1-04.en.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-04-VTT",
+          "locale": "ru",
+          "path": "subtitles/VID-PREA1-04.ru.vtt",
+          "status": "draft_vtt"
+        },
+        {
+          "asset_id": "VID-PREA1-04-VTT",
+          "locale": "kk",
+          "path": "subtitles/VID-PREA1-04.kk.vtt",
+          "status": "draft_vtt"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "shot_id": "VID-PREA1-01-S01",
+      "video_id": "VID-PREA1-01",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "start_ms": 0,
+      "end_ms": 5700,
+      "speaker": "Omar",
+      "en": "Cat",
+      "ru": "Кошка",
+      "kk": "Мысық",
+      "action": "Барс смотрит на карточку с кошкой; кошка различима целиком.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс смотрит на карточку с кошкой; кошка различима целиком. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-01-S01.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-01-S01.png"
+    },
+    {
+      "shot_id": "VID-PREA1-01-S02",
+      "video_id": "VID-PREA1-01",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "start_ms": 6000,
+      "end_ms": 11700,
+      "speaker": "Omar",
+      "en": "Ship",
+      "ru": "Корабль",
+      "kk": "Кеме",
+      "action": "Барс поднимает карточку с кораблём на воде.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс поднимает карточку с кораблём на воде. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-01-S02.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-01-S02.png"
+    },
+    {
+      "shot_id": "VID-PREA1-01-S03",
+      "video_id": "VID-PREA1-01",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "start_ms": 12000,
+      "end_ms": 17700,
+      "speaker": "Omar",
+      "en": "Book",
+      "ru": "Книга",
+      "kk": "Кітап",
+      "action": "Барс находит книгу на полке, показывает её.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс находит книгу на полке, показывает её. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-01-S03.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-01-S03.png"
+    },
+    {
+      "shot_id": "VID-PREA1-01-S04",
+      "video_id": "VID-PREA1-01",
+      "lesson_id": "EN-PREA1-M01-L05",
+      "start_ms": 18000,
+      "end_ms": 23700,
+      "speaker": "Omar",
+      "en": "Chair",
+      "ru": "Стул",
+      "kk": "Орындық",
+      "action": "Барс садится рядом со стулом, стул полностью виден.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс садится рядом со стулом, стул полностью виден. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-01-S04.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-01-S04.png"
+    },
+    {
+      "shot_id": "VID-PREA1-02-S01",
+      "video_id": "VID-PREA1-02",
+      "lesson_id": "EN-PREA1-M02-L10",
+      "start_ms": 0,
+      "end_ms": 5700,
+      "speaker": "Omar",
+      "en": "Hello! My name is Omar. What's your name?",
+      "ru": "Привет! Меня зовут Омар. Как тебя зовут?",
+      "kk": "Сәлем! Менің есімім Омар. Есімің кім?",
+      "action": "Омар подходит к Алексу в парке, оба в среднем плане, Омар говорит.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Омар подходит к Алексу в парке, оба в среднем плане, Омар говорит. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-02-S01.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-02-S01.png"
+    },
+    {
+      "shot_id": "VID-PREA1-02-S02",
+      "video_id": "VID-PREA1-02",
+      "lesson_id": "EN-PREA1-M02-L10",
+      "start_ms": 6000,
+      "end_ms": 11700,
+      "speaker": "Alex",
+      "en": "Hi! My name is Alex.",
+      "ru": "Привет! Меня зовут Алекс.",
+      "kk": "Сәлем! Менің есімім Алекс.",
+      "action": "Алекс отвечает; Омар слушает, выражение лица дружелюбное.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Алекс отвечает; Омар слушает, выражение лица дружелюбное. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-02-S02.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-02-S02.png"
+    },
+    {
+      "shot_id": "VID-PREA1-02-S03",
+      "video_id": "VID-PREA1-02",
+      "lesson_id": "EN-PREA1-M02-L10",
+      "start_ms": 12000,
+      "end_ms": 17700,
+      "speaker": "Omar",
+      "en": "Nice to meet you!",
+      "ru": "Приятно познакомиться!",
+      "kk": "Танысқаныма қуаныштымын!",
+      "action": "Омар машет рукой или протягивает руку; Алекс реагирует.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Омар машет рукой или протягивает руку; Алекс реагирует. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-02-S03.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-02-S03.png"
+    },
+    {
+      "shot_id": "VID-PREA1-02-S04",
+      "video_id": "VID-PREA1-02",
+      "lesson_id": "EN-PREA1-M02-L10",
+      "start_ms": 18000,
+      "end_ms": 23700,
+      "speaker": "Alex",
+      "en": "Nice to meet you, too!",
+      "ru": "Мне тоже приятно познакомиться!",
+      "kk": "Мен де танысқаныма қуаныштымын!",
+      "action": "Алекс отвечает, оба улыбаются, камера плавно отъезжает.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Алекс отвечает, оба улыбаются, камера плавно отъезжает. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-02-S04.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-02-S04.png"
+    },
+    {
+      "shot_id": "VID-PREA1-03-S01",
+      "video_id": "VID-PREA1-03",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "start_ms": 0,
+      "end_ms": 5700,
+      "speaker": "Omar",
+      "en": "Go!",
+      "ru": "Иди!",
+      "kk": "Бар!",
+      "action": "Барс идёт вперёд, Омар даёт команду.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс идёт вперёд, Омар даёт команду. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-03-S01.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-03-S01.png"
+    },
+    {
+      "shot_id": "VID-PREA1-03-S02",
+      "video_id": "VID-PREA1-03",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "start_ms": 6000,
+      "end_ms": 11700,
+      "speaker": "Omar",
+      "en": "Red. Two. Key.",
+      "ru": "Красный. Два. Ключ.",
+      "kk": "Қызыл. Екі. Кілт.",
+      "action": "Ровно две красные карточки, на каждой один ключ; кадр статичен.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Ровно две красные карточки, на каждой один ключ; кадр статичен. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-03-S02.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-03-S02.png"
+    },
+    {
+      "shot_id": "VID-PREA1-03-S03",
+      "video_id": "VID-PREA1-03",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "start_ms": 12000,
+      "end_ms": 17700,
+      "speaker": "Omar",
+      "en": "Stop!",
+      "ru": "Остановись!",
+      "kk": "Тоқта!",
+      "action": "Барс останавливается, четыре лапы на земле.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс останавливается, четыре лапы на земле. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-03-S03.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-03-S03.png"
+    },
+    {
+      "shot_id": "VID-PREA1-03-S04",
+      "video_id": "VID-PREA1-03",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "start_ms": 18000,
+      "end_ms": 23700,
+      "speaker": "Omar",
+      "en": "Sit!",
+      "ru": "Сядь!",
+      "kk": "Отыр!",
+      "action": "Барс садится на задние лапы.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс садится на задние лапы. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-03-S04.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-03-S04.png"
+    },
+    {
+      "shot_id": "VID-PREA1-03-S05",
+      "video_id": "VID-PREA1-03",
+      "lesson_id": "EN-PREA1-M03-L15",
+      "start_ms": 24000,
+      "end_ms": 29700,
+      "speaker": "Omar",
+      "en": "Stand!",
+      "ru": "Встань!",
+      "kk": "Тұр!",
+      "action": "Барс встаёт на четыре лапы и улыбается.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс встаёт на четыре лапы и улыбается. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-03-S05.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-03-S05.png"
+    },
+    {
+      "shot_id": "VID-PREA1-04-S01",
+      "video_id": "VID-PREA1-04",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "start_ms": 0,
+      "end_ms": 5700,
+      "speaker": "Omar",
+      "en": "Hello! Are you ready?",
+      "ru": "Привет! Ты готов?",
+      "kk": "Сәлем! Дайынсың ба?",
+      "action": "Омар обращается к барсу, барс слушает.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Омар обращается к барсу, барс слушает. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-04-S01.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-04-S01.png"
+    },
+    {
+      "shot_id": "VID-PREA1-04-S02",
+      "video_id": "VID-PREA1-04",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "start_ms": 6000,
+      "end_ms": 11700,
+      "speaker": "Bars",
+      "en": "Yes. I am ready.",
+      "ru": "Да. Я готов.",
+      "kk": "Иә. Мен дайынмын.",
+      "action": "Барс кивает, отвечает; Омар молчит.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс кивает, отвечает; Омар молчит. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-04-S02.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-04-S02.png"
+    },
+    {
+      "shot_id": "VID-PREA1-04-S03",
+      "video_id": "VID-PREA1-04",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "start_ms": 12000,
+      "end_ms": 17700,
+      "speaker": "Omar",
+      "en": "Do you like tea?",
+      "ru": "Тебе нравится чай?",
+      "kk": "Саған шай ұнай ма?",
+      "action": "Омар показывает чашку чая, обращается к барсу.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Омар показывает чашку чая, обращается к барсу. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-04-S03.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-04-S03.png"
+    },
+    {
+      "shot_id": "VID-PREA1-04-S04",
+      "video_id": "VID-PREA1-04",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "start_ms": 18000,
+      "end_ms": 23700,
+      "speaker": "Bars",
+      "en": "Yes. I like tea.",
+      "ru": "Да. Мне нравится чай.",
+      "kk": "Иә. Маған шай ұнайды.",
+      "action": "Барс отвечает, улыбается, чашка остаётся в кадре.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Барс отвечает, улыбается, чашка остаётся в кадре. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-04-S04.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-04-S04.png"
+    },
+    {
+      "shot_id": "VID-PREA1-04-S05",
+      "video_id": "VID-PREA1-04",
+      "lesson_id": "EN-PREA1-M04-L20",
+      "start_ms": 24000,
+      "end_ms": 29700,
+      "speaker": "Omar",
+      "en": "Bye!",
+      "ru": "Пока!",
+      "kk": "Көріскенше!",
+      "action": "Омар машет рукой, барс смотрит на него.",
+      "prompt": "Approved OMALINGO character sheets only; same identity, proportions, costume, fur markings and palette across shots; Playful Premium 2D, navy hoodie and yellow backpack for Omar, red bandana for Bars, restrained expressions, uncluttered scene, no text/logos, no imitation of existing franchises. Shot: Омар машет рукой, барс смотрит на него. Camera eye-level, locked or gentle movement. 16:9. No generated captions. Dialogue recorded separately.",
+      "voice_file": "voice/VID-PREA1-04-S05.wav",
+      "status": "draft_animatic_keyframe",
+      "keyframe_path": "keyframes/VID-PREA1-04-S05.png"
+    }
+  ],
+  "video_questions": [
+    {
+      "video_id": "VID-PREA1-01",
+      "exercise_id": "VID-PREA1-01-Q01",
+      "prompt_ru": "Что назвал Омар первым?",
+      "prompt_kk": "Омар бірінші нені атады?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Cat"
+          },
+          {
+            "id": "2",
+            "text": "Ship"
+          },
+          {
+            "id": "3",
+            "text": "Book"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-01",
+      "exercise_id": "VID-PREA1-01-Q02",
+      "prompt_ru": "Какое слово прозвучало вторым?",
+      "prompt_kk": "Екінші қандай сөз айтылды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Ship"
+          },
+          {
+            "id": "2",
+            "text": "Cat"
+          },
+          {
+            "id": "3",
+            "text": "Chair"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-01",
+      "exercise_id": "VID-PREA1-01-Q03",
+      "prompt_ru": "Какое слово прозвучало третьим?",
+      "prompt_kk": "Үшінші қандай сөз айтылды?",
+      "answer": {
+        "option_id": "3"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Ship"
+          },
+          {
+            "id": "2",
+            "text": "Chair"
+          },
+          {
+            "id": "3",
+            "text": "Book"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-01",
+      "exercise_id": "VID-PREA1-01-Q04",
+      "prompt_ru": "Какое слово прозвучало последним?",
+      "prompt_kk": "Соңғы қандай сөз айтылды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Chair"
+          },
+          {
+            "id": "2",
+            "text": "Book"
+          },
+          {
+            "id": "3",
+            "text": "Cat"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-01",
+      "exercise_id": "VID-PREA1-01-Q05",
+      "prompt_ru": "В каком услышанном слове есть sh?",
+      "prompt_kk": "Естіген қай сөзде sh бар?",
+      "answer": {
+        "option_id": "3"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Book"
+          },
+          {
+            "id": "2",
+            "text": "Chair"
+          },
+          {
+            "id": "3",
+            "text": "Ship"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-02",
+      "exercise_id": "VID-PREA1-02-Q01",
+      "prompt_ru": "Как зовут нового друга?",
+      "prompt_kk": "Жаңа достың есімі кім?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Omar"
+          },
+          {
+            "id": "2",
+            "text": "Alex"
+          },
+          {
+            "id": "3",
+            "text": "Sam"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-02",
+      "exercise_id": "VID-PREA1-02-Q02",
+      "prompt_ru": "Как Омар поздоровался?",
+      "prompt_kk": "Омар қалай амандасты?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Sorry!"
+          },
+          {
+            "id": "2",
+            "text": "Hello!"
+          },
+          {
+            "id": "3",
+            "text": "Bye!"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-02",
+      "exercise_id": "VID-PREA1-02-Q03",
+      "prompt_ru": "Какой вопрос задал Омар?",
+      "prompt_kk": "Омар қандай сұрақ қойды?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "What is it?"
+          },
+          {
+            "id": "2",
+            "text": "What's your name?"
+          },
+          {
+            "id": "3",
+            "text": "Are you ready?"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-02",
+      "exercise_id": "VID-PREA1-02-Q04",
+      "prompt_ru": "Какая реплика прозвучала третьей?",
+      "prompt_kk": "Үшінші қандай реплика айтылды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Nice to meet you!"
+          },
+          {
+            "id": "2",
+            "text": "Hi!"
+          },
+          {
+            "id": "3",
+            "text": "See you!"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-02",
+      "exercise_id": "VID-PREA1-02-Q05",
+      "prompt_ru": "Что Алекс сказал в конце?",
+      "prompt_kk": "Алекс соңында не айтты?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Nice to meet you, too!"
+          },
+          {
+            "id": "2",
+            "text": "Goodbye!"
+          },
+          {
+            "id": "3",
+            "text": "Thank you!"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-03",
+      "exercise_id": "VID-PREA1-03-Q01",
+      "prompt_ru": "Какая команда была первой?",
+      "prompt_kk": "Бірінші қандай нұсқау болды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Go!"
+          },
+          {
+            "id": "2",
+            "text": "Sit!"
+          },
+          {
+            "id": "3",
+            "text": "Stop!"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-03",
+      "exercise_id": "VID-PREA1-03-Q02",
+      "prompt_ru": "Какой цвет назвали?",
+      "prompt_kk": "Қай түс аталды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Red"
+          },
+          {
+            "id": "2",
+            "text": "Blue"
+          },
+          {
+            "id": "3",
+            "text": "Green"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-03",
+      "exercise_id": "VID-PREA1-03-Q03",
+      "prompt_ru": "Какое число назвали?",
+      "prompt_kk": "Қай сан аталды?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "One"
+          },
+          {
+            "id": "2",
+            "text": "Two"
+          },
+          {
+            "id": "3",
+            "text": "Three"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-03",
+      "exercise_id": "VID-PREA1-03-Q04",
+      "prompt_ru": "Какой предмет назвали?",
+      "prompt_kk": "Қай зат аталды?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Chair"
+          },
+          {
+            "id": "2",
+            "text": "Key"
+          },
+          {
+            "id": "3",
+            "text": "Phone"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-03",
+      "exercise_id": "VID-PREA1-03-Q05",
+      "prompt_ru": "Какая команда была последней?",
+      "prompt_kk": "Соңғы нұсқау қандай болды?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Stand!"
+          },
+          {
+            "id": "2",
+            "text": "Stop!"
+          },
+          {
+            "id": "3",
+            "text": "Go!"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-04",
+      "exercise_id": "VID-PREA1-04-Q01",
+      "prompt_ru": "Что Омар спросил первым?",
+      "prompt_kk": "Омар бірінші не сұрады?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Are you ready?"
+          },
+          {
+            "id": "2",
+            "text": "What's your name?"
+          },
+          {
+            "id": "3",
+            "text": "What is it?"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-04",
+      "exercise_id": "VID-PREA1-04-Q02",
+      "prompt_ru": "Барс готов?",
+      "prompt_kk": "Барыс дайын ба?",
+      "answer": {
+        "option_id": "2"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Not now"
+          },
+          {
+            "id": "2",
+            "text": "Yes"
+          },
+          {
+            "id": "3",
+            "text": "No"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-04",
+      "exercise_id": "VID-PREA1-04-Q03",
+      "prompt_ru": "Какой напиток упоминается?",
+      "prompt_kk": "Қай сусын аталды?",
+      "answer": {
+        "option_id": "3"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Water"
+          },
+          {
+            "id": "2",
+            "text": "Coffee"
+          },
+          {
+            "id": "3",
+            "text": "Tea"
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-04",
+      "exercise_id": "VID-PREA1-04-Q04",
+      "prompt_ru": "Что ответил барс о чае?",
+      "prompt_kk": "Барыс шай туралы не деді?",
+      "answer": {
+        "option_id": "1"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "I like tea."
+          },
+          {
+            "id": "2",
+            "text": "I like music."
+          },
+          {
+            "id": "3",
+            "text": "I am tired."
+          }
+        ]
+      }
+    },
+    {
+      "video_id": "VID-PREA1-04",
+      "exercise_id": "VID-PREA1-04-Q05",
+      "prompt_ru": "Как Омар попрощался?",
+      "prompt_kk": "Омар қалай қоштасты?",
+      "answer": {
+        "option_id": "3"
+      },
+      "payload": {
+        "options": [
+          {
+            "id": "1",
+            "text": "Please!"
+          },
+          {
+            "id": "2",
+            "text": "Hello!"
+          },
+          {
+            "id": "3",
+            "text": "Bye!"
+          }
+        ]
+      }
+    }
+  ],
+  "subtitle_tracks": [
+    {
+      "asset_id": "VID-PREA1-01-VTT",
+      "locale": "en",
+      "path": "subtitles/VID-PREA1-01.en.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-01-VTT",
+      "locale": "ru",
+      "path": "subtitles/VID-PREA1-01.ru.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-01-VTT",
+      "locale": "kk",
+      "path": "subtitles/VID-PREA1-01.kk.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-02-VTT",
+      "locale": "en",
+      "path": "subtitles/VID-PREA1-02.en.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-02-VTT",
+      "locale": "ru",
+      "path": "subtitles/VID-PREA1-02.ru.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-02-VTT",
+      "locale": "kk",
+      "path": "subtitles/VID-PREA1-02.kk.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-03-VTT",
+      "locale": "en",
+      "path": "subtitles/VID-PREA1-03.en.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-03-VTT",
+      "locale": "ru",
+      "path": "subtitles/VID-PREA1-03.ru.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-03-VTT",
+      "locale": "kk",
+      "path": "subtitles/VID-PREA1-03.kk.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-04-VTT",
+      "locale": "en",
+      "path": "subtitles/VID-PREA1-04.en.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-04-VTT",
+      "locale": "ru",
+      "path": "subtitles/VID-PREA1-04.ru.vtt",
+      "status": "draft_vtt"
+    },
+    {
+      "asset_id": "VID-PREA1-04-VTT",
+      "locale": "kk",
+      "path": "subtitles/VID-PREA1-04.kk.vtt",
+      "status": "draft_vtt"
+    }
+  ]
+}

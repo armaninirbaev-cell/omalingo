@@ -16,19 +16,34 @@
 | `supabase/functions` | Edge Functions (AI-наставник) |
 | `supabase/seed.sql` | Локальные тестовые данные (помечены как SEED) |
 | `tests/integration` | Интеграционные тесты против локального Supabase |
+| `tests/e2e` | Сквозные браузерные сценарии (веб-сборка приложения, админка) |
 | `docs/` | Проектная документация |
 
 ## Быстрый старт (локально)
 
-Требования: Node 22+, pnpm 10+, Docker, Supabase CLI.
+Требования: Node 22+, pnpm 10+, Docker, Supabase CLI 3.x, Google Chrome (для E2E).
 
 ```bash
 pnpm install
-supabase start                 # локальный Postgres/Auth в Docker
-supabase db reset              # применить миграции и seed
-cp .env.example .env           # заполнить значениями из `supabase status`
-pnpm check                     # lint + typecheck + unit-тесты
-pnpm test:integration          # сквозные проверки бэкенда
-pnpm --filter mobile start     # Expo dev server
-pnpm --filter admin dev        # админ-панель на http://localhost:3000
+supabase start                         # локальный Postgres/Auth в Docker
+supabase db reset                      # миграции + seed (тестовый курс NOVA)
+supabase status                        # публичные URL и ключи ЛОКАЛЬНОГО стека
+cp .env.example apps/mobile/.env       # вписать EXPO_PUBLIC_* из `supabase status`
+cp .env.example apps/admin/.env.local  # вписать NEXT_PUBLIC_* из `supabase status`
+
+pnpm check                             # lint + typecheck + unit-тесты
+printf 'AI_PROVIDER=mock\n' > supabase/functions/.env
+supabase functions serve --env-file supabase/functions/.env   # AI в помеченном тестовом режиме
+pnpm test:integration                  # 48 проверок бэкенда
+
+pnpm --filter mobile start             # Expo dev server (Expo Go / симулятор / web)
+pnpm --filter admin dev                # админ-панель http://localhost:3000
 ```
+
+AI по умолчанию выключен (`ai_config.enabled = false`). Для локальной проверки тестового режима:
+`update ai_config set enabled = true;` в SQL-консоли локальной базы.
+
+Доступ в админку: выдать роль владельцу — см. [docs/DATABASE_SCHEMA.md](docs/DATABASE_SCHEMA.md#как-выдать-первую-роль-владельца-локальноstaging).
+
+## Документация
+[PRODUCT_SPEC](docs/PRODUCT_SPEC.md) · [ARCHITECTURE](docs/ARCHITECTURE.md) · [DATABASE_SCHEMA](docs/DATABASE_SCHEMA.md) · [DESIGN_SYSTEM](docs/DESIGN_SYSTEM.md) · [ROADMAP](docs/ROADMAP.md) · [DECISIONS](docs/DECISIONS.md) · [TEST_PLAN](docs/TEST_PLAN.md) · [SECURITY](docs/SECURITY.md) · [CONTENT_GUIDE](docs/CONTENT_GUIDE.md)

@@ -318,6 +318,8 @@ describe('admin content workflow (draft → review → publish)', () => {
   let editor: Awaited<ReturnType<typeof newUser>>;
   let reviewer: Awaited<ReturnType<typeof newUser>>;
   let draftId = '';
+  let baseVersion = 0;
+  let draftVersion = 0;
 
   beforeAll(async () => {
     editor = await newUser('editor');
@@ -326,6 +328,8 @@ describe('admin content workflow (draft → review → publish)', () => {
       { user_id: editor.id, role: 'content_editor' },
       { user_id: reviewer.id, role: 'reviewer' },
     ]);
+    // Re-runnability: archive unfinished drafts left by an earlier interrupted run.
+    await admin.from('lesson_versions').update({ status: 'archived' }).eq('lesson_id', lessonIds[0]!).in('status', ['draft', 'review']);
   });
 
   it('learners cannot create drafts', async () => {
@@ -333,10 +337,14 @@ describe('admin content workflow (draft → review → publish)', () => {
   });
 
   it('editor creates a draft copy with exercises and keys, edits it and submits for review', async () => {
+    const cur = startLessonResponse.parse(await rpc(A.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: `att_base_${run}` }));
+    baseVersion = cur.lesson.version;
     draftId = await rpc<string>(editor.client, 'create_lesson_draft', { p_lesson_id: lessonIds[0] });
-    const upd = await editor.client.from('lesson_versions').update({ title: 'Hello! (v2)' }).eq('id', draftId).select('title, version');
+    const upd = await editor.client.from('lesson_versions').update({ title: `Hello! (${run})` }).eq('id', draftId).select('title, version');
     expect(upd.error).toBeNull();
-    expect(upd.data?.[0]).toMatchObject({ title: 'Hello! (v2)', version: 2 });
+    expect(upd.data?.[0]?.title).toBe(`Hello! (${run})`);
+    draftVersion = upd.data![0]!.version as number;
+    expect(draftVersion).toBeGreaterThan(baseVersion);
     const { data: ex } = await editor.client.from('exercises').select('id').eq('lesson_version_id', draftId);
     expect(ex!.length).toBeGreaterThan(0);
     const { data: keys } = await editor.client.from('exercise_keys').select('exercise_id').in('exercise_id', ex!.map((e) => e.id));
@@ -350,14 +358,14 @@ describe('admin content workflow (draft → review → publish)', () => {
   it('editor cannot publish; reviewer can; learner receives the published version', async () => {
     await expect(rpc(editor.client, 'publish_lesson_version', { p_version_id: draftId })).rejects.toThrow(/forbidden/);
     const before = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_before_publish' }));
-    expect(before.lesson.version).toBe(1);
+    expect(before.lesson.version).toBe(baseVersion);
     await rpc(reviewer.client, 'publish_lesson_version', { p_version_id: draftId });
     const after = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_after_publish' }));
-    expect(after.lesson.version).toBe(2);
-    expect(after.lesson.title).toBe('Hello! (v2)');
+    expect(after.lesson.version).toBe(draftVersion);
+    expect(after.lesson.title).toBe(`Hello! (${run})`);
     // in-flight attempt keeps its original version
     const resumed = startLessonResponse.parse(await rpc(B.client, 'start_lesson', { p_lesson_id: lessonIds[0], p_client_key: 'att_before_publish' }));
-    expect(resumed.lesson.version).toBe(1);
+    expect(resumed.lesson.version).toBe(baseVersion);
     const { data: audit } = await admin.from('audit_logs').select('action').eq('entity_id', draftId);
     expect(audit!.map((a) => a.action)).toEqual(expect.arrayContaining(['submit_for_review', 'publish']));
   });
@@ -394,13 +402,45 @@ describe('answer normalisation parity (SQL vs TS)', () => {
 describe('account deletion', () => {
   it('requires explicit confirmation and removes all user data', async () => {
     await expect(rpc(B.client, 'delete_my_account', { p_confirm: 'yes' })).rejects.toThrow(/confirmation_required/);
+    const marker = `del-${run}`;
+    await rpc(B.client, 'track_event', { p_name: 'app_open', p_props: { platform: marker } });
     await rpc(B.client, 'delete_my_account', { p_confirm: 'DELETE' });
-    for (const table of ['wallets', 'lesson_attempts', 'language_profiles', 'streaks', 'avatars', 'transactions']) {
+    const analytics = await admin.from('analytics_events').select('id', { count: 'exact', head: true }).eq('props->>platform', marker);
+    expect(analytics.count, 'pseudonymous analytics of the deleted account').toBe(0);
+    for (const table of ['wallets', 'lesson_attempts', 'exercise_attempts', 'language_profiles', 'streaks', 'avatars',
+      'transactions', 'daily_activity', 'user_mission_claims', 'user_lesson_progress', 'user_mistakes', 'review_sessions', 'ai_usage', 'staff_roles']) {
       const { count } = await admin.from(table).select('*', { count: 'exact', head: true }).eq('user_id', B.id);
       expect(count, table).toBe(0);
     }
     const relog = await createClient(env.url, env.anon, { auth: { persistSession: false } })
       .auth.signInWithPassword({ email: B.email, password: B.password });
     expect(relog.error).toBeTruthy();
+  });
+
+  it('staff with audit history can delete their account; the audit entry stays, anonymised', async () => {
+    const S = await newUser('staffdel');
+    expect((await admin.from('staff_roles').insert({ user_id: S.id, role: 'content_editor' })).error).toBeNull();
+    const ins = await admin.from('audit_logs').insert({ actor_id: S.id, action: 'probe_delete', entity_type: 'test', entity_id: run })
+      .select('id').single();
+    expect(ins.error).toBeNull();
+    await rpc(S.client, 'delete_my_account', { p_confirm: 'DELETE' });
+    const row = await admin.from('audit_logs').select('actor_id, action').eq('id', ins.data!.id).single();
+    expect(row.data).toEqual({ actor_id: null, action: 'probe_delete' });
+    const roles = await admin.from('staff_roles').select('*', { count: 'exact', head: true }).eq('user_id', S.id);
+    expect(roles.count).toBe(0);
+  });
+
+  it('audit log stays append-only outside account deletion', async () => {
+    const { data } = await admin.from('audit_logs').select('id').limit(1).single();
+    const upd = await admin.from('audit_logs').update({ action: 'tampered' }).eq('id', data!.id);
+    expect(upd.error?.message).toMatch(/append-only/);
+    const nulling = await admin.from('audit_logs').update({ actor_id: null }).eq('id', data!.id);
+    expect(nulling.error?.message).toMatch(/append-only/);
+  });
+
+  it('the owner cannot delete themselves', async () => {
+    const O = await newUser('ownerdel');
+    expect((await admin.from('staff_roles').insert({ user_id: O.id, role: 'owner' })).error).toBeNull();
+    await expect(rpc(O.client, 'delete_my_account', { p_confirm: 'DELETE' })).rejects.toThrow(/owner_cannot_self_delete/);
   });
 });
